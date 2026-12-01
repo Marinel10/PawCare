@@ -8,6 +8,9 @@
 
         public string PetName { get; set; } = null!;
 
+        //NEW
+        public string? PetImageUrl{ get; set; }
+
         public DateTime StartTime { get; set; }
 
         public DateTime EndTime { get; set; }

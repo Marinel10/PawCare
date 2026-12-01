@@ -1,0 +1,365 @@
+﻿
+
+/* MAIN CARD */
+
+.pet-edit-card {
+    background: #ffffff;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 14px 50px rgba(27, 81, 104, 0.09);
+    border: 1px solid #e5f0f5;
+}
+
+/* PROFILE HEADER */
+
+.pet-edit-hero {
+    height: 310px;
+    position: relative;
+    overflow: hidden;
+    background: #d7f2fc;
+}
+
+.pet-edit-background {
+    position: absolute;
+    inset: -25px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(24px);
+    transform: scale(1.1);
+}
+
+/* Soft blue overlay */
+
+.pet-edit-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient( 135deg, rgba(226, 247, 255, 0.82), rgba(153, 222, 245, 0.70) );
+}
+
+/* PROFILE CONTENT */
+
+.pet-edit-profile {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+/* AVATAR */
+
+.pet-avatar-wrapper {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.pet-edit-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 8px 28px rgba(14, 67, 94, 0.20);
+    background: #ffffff;
+}
+
+.pet-avatar-paw {
+    position: absolute;
+    bottom: 0;
+    right: -5px;
+    width: 35px;
+    height: 35px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.pet-profile-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #257c9b;
+    margin-bottom: 6px;
+}
+
+.pet-profile-name {
+    font-size: 30px;
+    font-weight: 800;
+    color: #092635;
+    margin: 0 0 5px;
+}
+
+.pet-profile-description {
+    font-size: 14px;
+    color: #416b7c;
+    margin: 0;
+}
+
+/* FORM BODY */
+
+.pet-edit-body {
+    padding: 38px 42px 42px;
+}
+
+.pet-form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+    .pet-form-heading h3 {
+        font-size: 22px;
+        font-weight: 800;
+        color: #092635;
+        margin-bottom: 5px;
+    }
+
+    .pet-form-heading p {
+        font-size: 14px;
+        color: #738c99;
+        margin: 0;
+    }
+
+.pet-heading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #e3f7ff;
+    color: #44bde1;
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+/* INPUTS */
+
+.pet-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #294a5a;
+    margin-bottom: 9px;
+}
+
+.pet-input {
+    min-height: 48px;
+    border-radius: 12px;
+    border: 1px solid #dbe9f0;
+    background: #f9fcfe;
+    color: #092635;
+    padding: 11px 15px;
+    transition: all 0.2s ease;
+}
+
+    .pet-input:focus {
+        border-color: #5bc4e6;
+        box-shadow: 0 0 0 4px rgba(91, 196, 230, 0.14);
+        background: white;
+    }
+
+.pet-optional {
+    font-size: 11px;
+    color: #9aadb6;
+    font-weight: 400;
+    margin-left: 5px;
+}
+
+/* FOOTER */
+
+.pet-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #edf3f6;
+}
+
+.pet-btn-cancel {
+    padding: 11px 26px;
+    background: #f4f9fb;
+    color: #527181;
+    border: 1px solid #e0edf3;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+    .pet-btn-cancel:hover {
+        background: #e8f4f9;
+        color: #092635;
+    }
+
+.pet-btn-save {
+    padding: 11px 28px;
+    background: linear-gradient(135deg, #83daf0, #43b7db);
+    color: #092635;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    box-shadow: 0 5px 16px rgba(67, 183, 219, 0.20);
+    transition: all 0.2s ease;
+}
+
+    .pet-btn-save:hover {
+        transform: translateY(-2px);
+        background: linear-gradient(135deg, #6ecfe9, #2ba9d2);
+        color: #092635;
+    }
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .pet-edit-hero {
+        height: 290px;
+    }
+
+    .pet-edit-body {
+        padding: 26px 20px;
+    }
+
+    .pet-edit-avatar {
+        width: 105px;
+        height: 105px;
+    }
+
+    .pet-profile-name {
+        font-size: 25px;
+    }
+
+    .pet-form-footer {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================
+   FEMALE PET EDIT THEME - PINK
+========================================= */
+
+/* MAIN CARD */
+
+.pet-edit-card.paw-female {
+    border-color: #f8dce9;
+    box-shadow: 0 14px 50px rgba(212, 85, 145, 0.10);
+}
+
+/* PROFILE HEADER */
+
+.paw-female .pet-edit-hero {
+    background: #ffe5f0;
+}
+
+/* PINK OVERLAY */
+
+.paw-female .pet-edit-overlay {
+    background: linear-gradient( 135deg, rgba(255, 235, 244, 0.85), rgba(246, 165, 203, 0.70) );
+}
+
+/* AVATAR */
+
+.paw-female .pet-edit-avatar {
+    box-shadow: 0 8px 28px rgba(212, 85, 145, 0.20);
+}
+
+.paw-female .pet-avatar-paw {
+    color: #db6299;
+    background: #fff3f8;
+}
+
+/* PROFILE CONTENT */
+
+.paw-female .pet-profile-label {
+    color: #db6299;
+}
+
+.paw-female .pet-profile-name {
+    color: #64233e;
+}
+
+.paw-female .pet-profile-description {
+    color: #a05278;
+}
+
+/* FORM HEADING */
+
+.paw-female .pet-form-heading h3 {
+    color: #64233e;
+}
+
+.paw-female .pet-form-heading p {
+    color: #b48a9c;
+}
+
+.paw-female .pet-heading-icon {
+    background: #ffe8f2;
+    color: #db6299;
+}
+
+/* LABELS */
+
+.paw-female .pet-label {
+    color: #64233e;
+}
+
+/* INPUTS */
+
+.paw-female .pet-input {
+    background: #fffafd;
+    border-color: #f3d9e6;
+    color: #64233e;
+}
+
+    .paw-female .pet-input:focus {
+        background: #ffffff;
+        border-color: #ed86b4;
+        box-shadow: 0 0 0 4px rgba(237, 134, 180, 0.16);
+    }
+
+/* OPTIONAL TEXT */
+
+.paw-female .pet-optional {
+    color: #b48a9c;
+}
+
+/* FOOTER */
+
+.paw-female .pet-form-footer {
+    border-top-color: #f8dce9;
+}
+
+/* CANCEL BUTTON */
+
+.paw-female .pet-btn-cancel {
+    background: #fff3f8;
+    border-color: #f8dce9;
+    color: #a05278;
+}
+
+    .paw-female .pet-btn-cancel:hover {
+        background: #ffe4ef;
+        color: #702c50;
+    }
+
+/* SAVE BUTTON */
+
+.paw-female .pet-btn-save {
+    background: linear-gradient( 135deg, #ffc0dc, #ed86b4 );
+    color: #64233e;
+    box-shadow: 0 5px 16px rgba(212, 85, 145, 0.20);
+}
+
+    .paw-female .pet-btn-save:hover {
+        background: linear-gradient( 135deg, #f5a5cb, #db6299 );
+        color: #ffffff;
+        transform: translateY(-2px);
+    }

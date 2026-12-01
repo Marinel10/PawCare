@@ -3,21 +3,72 @@
 
 @{
     ViewData["Title"] = "Edit Pet";
+
+ 
+    bool isFemale = Model.Gender == 2;
 }
 
 <div class="container py-5">
     <div class="row justify-content-center">
-        <div class="col-lg-8">
+        <div class="col-lg-9 col-xl-8">
 
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4 p-md-5">
+            <div class="pet-edit-card @(isFemale ? "paw-female" : "")">
 
-                    <div class="text-center mb-4">
-                        <div class="fs-1">🐾</div>
-                        <h2 class="fw-bold">Edit Pet</h2>
-                        <p class="text-muted">
-                            Update your pet's information.
+                @*  Pet Profile Header  *@ 
+                
+                <div class="pet-edit-hero">
+
+                    <div id="petBlurBackground"
+                         class="pet-edit-background"
+                         style="background-image: url('@Model.PetImageUrl')">
+                    </div>
+
+                    <div class="pet-edit-overlay"></div>
+
+                    <div class="pet-edit-profile">
+
+                        <div class="pet-avatar-wrapper">
+                            @if (Model.PetImageUrl != null)
+                            {
+
+                            <img id="petImagePreview"
+                                 src="@Model.PetImageUrl"
+                                 alt="@Model.Name"
+                                 class="pet-edit-avatar" />
+
+                            }
+                            <span class="pet-avatar-paw">🐾</span>
+                        </div>
+
+                        <div class="pet-profile-label">
+                            PAWCARE · PET PROFILE
+                        </div>
+
+                        <h2 id="petNamePreview"
+                            class="pet-profile-name">
+                            @Model.Name
+                        </h2>
+
+                        <p class="pet-profile-description">
+                            Every pet deserves a little extra love.
                         </p>
+
+                    </div>
+                </div>
+
+                @*  Form *@ 
+
+                <div class="pet-edit-body">
+
+                    <div class="pet-form-heading">
+                        <div>
+                            <h3>Edit Pet Details</h3>
+                            <p>
+                                Keep your furry friend's profile up to date.
+                            </p>
+                        </div>
+
+                        <span class="pet-heading-icon">✦</span>
                     </div>
 
                     <form asp-controller="Pets"
@@ -31,119 +82,171 @@
 
                         <div class="row g-4">
 
-                            @* Name *@
+                            @*  Name *@ 
+                           
                             <div class="col-md-6">
                                 <label asp-for="Name"
-                                       class="form-label"></label>
+                                       class="form-label pet-label">
+                                    Pet Name
+                                </label>
 
                                 <input asp-for="Name"
-                                       class="form-control" />
+                                       class="form-control pet-input" />
 
                                 <span asp-validation-for="Name"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
-                            @* Gender *@
+                            @*  Gender *@ 
+                            
                             <div class="col-md-6">
                                 <label asp-for="Gender"
-                                       class="form-label"></label>
+                                       class="form-label pet-label">
+                                    Gender
+                                </label>
 
                                 <select asp-for="Gender"
-                                        class="form-select">
-                                    <option value="">-- Select Gender --</option>
+                                        class="form-select pet-input">
+                                    <option value="">Select Gender</option>
                                     <option value="1">Male</option>
                                     <option value="2">Female</option>
                                 </select>
 
                                 <span asp-validation-for="Gender"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
-                            @* Birth Date *@
+                            @*   Birth Date *@ 
+          
                             <div class="col-md-6">
                                 <label asp-for="BirthDate"
-                                       class="form-label"></label>
+                                       class="form-label pet-label">
+                                    Birth Date
+                                </label>
 
                                 <input asp-for="BirthDate"
                                        type="date"
                                        min="1900-01-01"
                                        max="@DateTime.Today.ToString("yyyy-MM-dd")"
-                                       class="form-control" />
+                                       class="form-control pet-input" />
 
                                 <span asp-validation-for="BirthDate"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
-                            @* Image URL *@
+                            @*  Image URL *@ 
+      
                             <div class="col-md-6">
                                 <label asp-for="PetImageUrl"
-                                       class="form-label"></label>
+                                       class="form-label pet-label">
+                                    Pet Photo URL
+                                </label>
 
                                 <input asp-for="PetImageUrl"
-                                       class="form-control" />
+                                       class="form-control pet-input"
+                                       placeholder="https://example.com/pet.jpg" />
 
                                 <span asp-validation-for="PetImageUrl"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
-                            @* Species *@
+                            @*  Species *@ 
+
                             <div class="col-md-6">
                                 <label asp-for="SpeciesId"
-                                       class="form-label"></label>
+                                       class="form-label pet-label">
+                                    Species
+                                </label>
 
                                 <select asp-for="SpeciesId"
                                         asp-items="@(new SelectList(Model.Species, "Id", "Name"))"
-                                        class="form-select">
-                                    <option value="">-- Select Species --</option>
+                                        class="form-select pet-input">
+                                    <option value="">Select Species</option>
                                 </select>
 
                                 <span asp-validation-for="SpeciesId"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
-                            @* Breed *@
+                            @*  Breed *@ 
+
                             <div class="col-md-6">
                                 <label asp-for="BreedId"
-                                       class="form-label">
-                                    Breed (Optional)
+                                       class="form-label pet-label">
+                                    Breed
+                                    <span class="pet-optional">Optional</span>
                                 </label>
 
                                 <select asp-for="BreedId"
                                         asp-items="@(new SelectList(Model.Breeds, "Id", "Name"))"
-                                        class="form-select">
-                                    <option value="">-- Select Breed --</option>
+                                        class="form-select pet-input">
+                                    <option value="">Select Breed</option>
                                 </select>
 
                                 <span asp-validation-for="BreedId"
-                                      class="text-danger"></span>
+                                      class="text-danger small"></span>
                             </div>
 
                         </div>
 
-                        <hr class="my-4" />
+                        <div class="pet-form-footer">
 
-                        <div class="d-flex justify-content-end gap-3">
                             <a asp-controller="Pets"
                                asp-action="Index"
-                               class="btn btn-light border">
+                               class="btn pet-btn-cancel">
                                 Cancel
                             </a>
 
                             <button type="submit"
-                                    class="btn btn-primary px-4">
-                                Save Changes
+                                    class="btn pet-btn-save">
+                                Save
+                                <span class="ms-2">→</span>
                             </button>
+
                         </div>
 
                     </form>
-
                 </div>
-            </div>
 
+            </div>
         </div>
     </div>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+
+        const editCard = document.querySelector(".pet-edit-card");
+
+        const imageInput = document.getElementById("PetImageUrl");
+        const imagePreview = document.getElementById("petImagePreview");
+        const backgroundPreview = document.getElementById("petBlurBackground");
+        const genderSelect = document.getElementById("Gender");
+
+        imageInput.addEventListener("input", function () {
+            const url = this.value.trim();
+
+            imagePreview.src = url;
+            backgroundPreview.style.backgroundImage =
+                `url("${url.replace(/["\\\r\n]/g, "")}")`;
+        });
+
+        const nameInput = document.getElementById("Name");
+        const namePreview = document.getElementById("petNamePreview");
+
+        nameInput.addEventListener("input", function () {
+            namePreview.textContent = this.value.trim() || "Your Pet";
+        });
+
+
+        genderSelect.addEventListener("change", function () {
+
+            const isFemale = this.value === "2";
+
+            editCard.classList.toggle("paw-female", isFemale);
+
+        });
+    </script>
 }

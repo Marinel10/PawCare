@@ -1,0 +1,281 @@
+﻿
+/* MAIN DETAILS CARD */
+
+.paw-details-card {
+    background: #ffffff;
+    border: 1px solid #e5f0f5;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 14px 45px rgba(27, 81, 104, 0.09);
+    transition: box-shadow 0.3s ease;
+}
+
+    .paw-details-card:hover {
+        box-shadow: 0 20px 55px rgba(27, 81, 104, 0.13);
+    }
+
+
+    /* FEMALE PET THEME */
+
+    .paw-details-card .paw-female {
+        border-color: #f8dce9;
+        box-shadow: 0 14px 45px rgba(212, 85, 145, 0.10);
+    }
+
+        .paw-details-card .paw-female:hover {
+            box-shadow: 0 20px 55px rgba(212, 85, 145, 0.16);
+        }
+
+
+
+/* LEFT IMAGE */
+
+.paw-details-image-wrapper {
+    position: relative;
+    height: 100%;
+    min-height: 580px;
+    overflow: hidden;
+    background: #dff5fc;
+}
+
+    .paw-details-image-wrapper .paw-female {
+        background: #ffe5f0;
+    }
+
+.paw-details-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.paw-details-card:hover .paw-details-image {
+    transform: scale(1.04);
+}
+
+
+
+/* IMAGE BADGE */
+
+.paw-details-image-badge {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    color: #092635;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.10);
+}
+
+    .paw-details-image-badge i {
+        color: #43b7db;
+    }
+
+
+.paw-female .paw-details-image-wrapper {
+    background: #ffe5f0;
+}
+
+.paw-female .paw-details-image-badge i {
+    color: #e875a7;
+}
+
+/* RIGHT CONTENT */
+
+.paw-details-content {
+    padding: 42px 46px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.paw-details-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    color: #36abd0;
+}
+
+.paw-details-name {
+    color: #092635;
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 14px 0 4px;
+}
+
+.paw-details-species {
+    font-size: 16px;
+    color: #78909c;
+    margin: 0;
+}
+
+
+.paw-female .paw-details-eyebrow {
+    color: #db6299;
+}
+
+.paw-female .paw-details-name {
+    color: #64233e;
+}
+
+.paw-female .paw-details-species {
+    color: #b48a9c;
+}
+
+
+/* DIVIDER */
+
+.paw-details-divider {
+    height: 1px;
+    width: 100%;
+    background: #e7f0f5;
+    margin: 26px 0;
+}
+
+.paw-female .paw-details-divider {
+    background: #f8dce9;
+}
+
+/* INFO */
+
+.paw-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.paw-details-info-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.paw-details-info-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #e5f7fd;
+    color: #37afd4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 21px;
+}
+
+.paw-details-info-label {
+    display: block;
+    color: #8aa1ac;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.paw-details-info-value {
+    color: #092635;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+
+.paw-female .paw-details-info-icon {
+    background: #ffe8f2;
+    color: #db6299;
+}
+
+.paw-female .paw-details-info-label {
+    color: #b48a9c;
+}
+
+.paw-female .paw-details-info-value {
+    color: #64233e;
+}
+
+/* ACTIONS */
+
+.paw-details-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 28px;
+    border-top: 1px solid #e7f0f5;
+}
+
+.paw-details-edit-btn {
+    padding: 11px 23px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #83daf0, #43b7db);
+    color: #092635;
+    font-weight: 700;
+    border: none;
+}
+
+    .paw-details-edit-btn:hover {
+        background: #43b7db;
+        color: #092635;
+        transform: translateY(-2px);
+    }
+
+.paw-details-delete-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #fff2f2;
+    border: 1px solid #ffd6d6;
+    color: #e14b4b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .paw-details-delete-btn:hover {
+        background: #ffe4e4;
+        color: #c62828;
+    }
+
+.paw-details-back-btn {
+    padding: 11px 19px;
+    border-radius: 30px;
+    background: #f4f9fb;
+    color: #527181;
+    border: 1px solid #e0edf3;
+    font-weight: 600;
+}
+
+    .paw-details-back-btn:hover {
+        background: #e8f4f9;
+        color: #092635;
+    }
+
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+    .paw-details-image-wrapper {
+        min-height: 320px;
+    }
+
+    .paw-details-content {
+        padding: 30px 24px;
+    }
+
+    .paw-details-name {
+        font-size: 30px;
+    }
+
+    .paw-details-actions {
+        margin-top: 25px;
+    }
+}

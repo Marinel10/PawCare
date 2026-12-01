@@ -15,7 +15,13 @@
         /// <summary>
         /// The appointment has been cancelled.
         /// </summary>
-        Cancelled = 2
+        Cancelled = 2,
+
+
+        /// <summary>
+        /// The appointment is awaiting confirmation.
+        /// </summary>
+        Pandding = 3
 
     }
 }

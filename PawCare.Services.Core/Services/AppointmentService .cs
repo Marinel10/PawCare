@@ -25,11 +25,14 @@ namespace PawCare.Services.Core.Services
                 await dbContext.Appointments
                     .AsNoTracking()
                     .Where(a => a.Pet.OwnerId == userId)
+                    .OrderBy(a => a.Status) 
+                    .ThenBy(a => a.StartTime)
                     .Select(a => new GetAllAppointmentsResponseData()
                     {
                         Id = a.Id,
                         PetId = a.PetId,
                         PetName = a.Pet.Name,
+                        PetImageUrl = a.Pet.PetImageUrl,
                         StartTime = a.StartTime,
                         EndTime = a.EndTime,
                         Reason = a.Reason,

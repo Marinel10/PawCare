@@ -98,14 +98,14 @@
         [HttpPost]
         public async Task<IActionResult> Create(PetAddInputModel inputModel)
         {
-            
-            
-            if (!IsUserAuthenticated())
+            string? userId = GetUserId();
+
+            if (!IsUserAuthenticated() 
+                   || (string.IsNullOrEmpty(userId)))
             {
                 return Challenge();
             }
 
-            string? userId = GetUserId();
 
             if (inputModel.BirthDate.HasValue && !ValidateBirthDate(inputModel.BirthDate))
             {
@@ -143,7 +143,7 @@
                 return View(inputModel);
             }
 
-
+        
 
             AddPetRequestData request = new AddPetRequestData
             {
