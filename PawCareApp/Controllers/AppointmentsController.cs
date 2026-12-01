@@ -41,6 +41,7 @@
                     Id = a.Id,
                     PetId = a.PetId,
                     PetName = a.PetName,
+                    PetImageUrl = a.PetImageUrl,
                     StartTime = a.StartTime,
                     EndTime = a.EndTime,
                     Reason = a.Reason,
@@ -81,10 +82,12 @@
                 Status = appointmentData.Status
             };
 
-            if (model.Status == "Cancelled")
+           
+            /* if (model.Status == "Cancelled")
             {
                 return RedirectToAction(nameof(Index));
             }
+           */
 
             return View(model);
         }

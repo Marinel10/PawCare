@@ -1,34 +1,227 @@
 ﻿@model IEnumerable<AppointmentViewModel>
+
 @{
     ViewData["Title"] = "My Appointments";
+
+    var appointments = Model.ToList();
+
+    var upcoming = appointments.Count(a =>
+        a.Status.ToString() == "Confirmed"
+        && a.StartTime > DateTime.Now);
+
+    var completed = appointments.Count(a =>
+        a.Status.ToString() == "Completed");
+
+    var cancelled = appointments.Count(a =>
+        a.Status.ToString() == "Cancelled");
 }
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold">My Appointments</h2>
-        <a asp-action="Create" class="btn btn-primary">Book Appointment</a>
+
+<section class="appointments-page container py-5">
+    
+    @* PAGE HEADER  *@ 
+
+    <div class="appointments-header">
+
+        <div>
+            <span class="appointments-eyebrow">
+                <i class="bi bi-calendar-heart me-2"></i>
+                YOUR PET'S VISITS
+            </span>
+
+            <h1 class="appointments-title">
+                My Appointments
+            </h1>
+
+            <p class="appointments-subtitle">
+                Keep track of your furry friend's
+                upcoming and past visits.
+            </p>
+        </div>
+
+        <a asp-action="Create"
+           class="btn appointments-book-btn">
+            <i class="bi bi-plus-lg me-2"></i>
+            Book Appointment
+        </a>
+
     </div>
-    @if (!Model.Any())
+   
+    @* STATISTICS  *@ 
+  
+    <div class="row g-3 mb-4">
+       
+        @* UPCOMING  *@ 
+        
+        <div class="col-md-4">
+            <div class="appointment-stat-card">
+
+                <div class="appointment-stat-icon upcoming-icon">
+                    <i class="bi bi-calendar2-week"></i>
+                </div>
+
+                <div>
+                    <span class="appointment-stat-label">
+                        Upcoming Visits
+                    </span>
+
+                    <h3>@upcoming</h3>
+                </div>
+
+            </div>
+        </div>
+
+        @* COMPLETED  *@ 
+        
+        <div class="col-md-4">
+            <div class="appointment-stat-card">
+
+                <div class="appointment-stat-icon completed-icon">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <div>
+                    <span class="appointment-stat-label">
+                        Completed Visits
+                    </span>
+
+                    <h3>@completed</h3>
+                </div>
+
+            </div>
+        </div>
+
+        @* CANCELLED  *@ 
+
+      
+        <div class="col-md-4">
+            <div class="appointment-stat-card">
+
+                <div class="appointment-stat-icon cancelled-icon">
+                    <i class="bi bi-x-circle"></i>
+                </div>
+
+                <div>
+                    <span class="appointment-stat-label">
+                        Cancelled Visits
+                    </span>
+
+                    <h3>@cancelled</h3>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    @if (!appointments.Any())
     {
-        <div class="alert alert-info">You have no appointments yet.</div>
+
+        @* EMPTY STATE  *@
+      
+        <div class="appointments-empty">
+
+            <div class="appointments-empty-icon">
+                <i class="bi bi-calendar-heart"></i>
+            </div>
+
+            <h3>No appointments yet!</h3>
+
+            <p>
+                Your furry friend's next visit
+                is just a click away.
+            </p>
+
+            <a asp-action="Create"
+               class="btn appointments-book-btn">
+                Book Your First Visit
+            </a>
+
+        </div>
     }
     else
     {
-        <div class="table-responsive shadow-sm rounded-3">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light"><tr><th>Pet</th><th>Start</th><th>End</th><th>Status</th><th>Actions</th></tr></thead>
-                <tbody>
-                    @foreach (PawCare.ViewModels.Appointment.AppointmentViewModel appointment in Model)
-                    {
-                        <tr>
-                            <td>@appointment.PetName</td>
-                            <td>@appointment.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
-                            <td>@appointment.EndTime.ToString("dd.MM.yyyy HH:mm")</td>
-                            <td>@appointment.Status</td>
-                            <td><a asp-action="Details" asp-route-id="@appointment.Id" class="btn btn-outline-primary btn-sm">Details</a></td>
-                        </tr>
-                    }
-                </tbody>
-            </table>
+
+        <div class="appointments-grid row g-4">
+
+            @foreach (var appointment in Model)
+            {
+                <div class="col-md-6 col-xl-4">
+
+                    <div class="appointment-card">
+
+                        <div class="appointment-card-content">
+
+                            <h5 class="appointment-card-title">
+                                @(appointment.Reason ?? "Appointment Reason")
+                            </h5>
+
+                            <div class="appointment-card-pet">
+                                <i class="bi bi-heart-pulse"></i>
+                                @appointment.PetName
+                            </div>
+
+                            <div class="appointment-card-date">
+                                <i class="bi bi-calendar3"></i>
+                                @appointment.StartTime.ToString("dd MMM yyyy")
+                            </div>
+
+                            <div class="appointment-card-bottom">
+
+                                @{
+                                    // Add css class for Cancelled
+                                        // TO DO : others ....
+                                    string status = "";
+                                    if (appointment.Status.ToString().ToLower() == "cancelled")
+                                    {
+                                        status = "status-cancelled";
+                                    }
+                                }
+
+                                <span class="appointment-card-status @status">
+                                    @appointment.Status
+                                </span>
+
+                                <a asp-controller="Appointments"
+                                   asp-action="Details"
+                                   asp-route-id="@appointment.Id"
+                                   class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-semibold">
+                                    Details
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        @{
+                            string timeClass = appointment.Status.ToString().ToLower() switch
+                            {
+                                "upcoming" => "time-upcoming",
+                                "confirmed" => "time-upcoming",
+                                "completed" => "time-completed",
+                                "cancelled" => "time-cancelled",
+                                "canceled" => "time-cancelled",
+                                _ => "time-upcoming"
+                            };
+                        }
+
+                        <div class="appointment-card-time @timeClass">
+                            <i class="bi bi-clock"></i>
+
+                            <strong>
+                                @appointment.StartTime.ToString("HH:mm")
+                            </strong>
+
+                            <small>@appointment.Status</small>
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
         </div>
+
     }
-</div>
+
+</section>

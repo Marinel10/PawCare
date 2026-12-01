@@ -285,4 +285,3 @@ Open a pull request to `main`, review the changes, and merge when ready. Do not 
 - More detailed medical records and procedure history.
 
 These items are **in prograss**, not compleated features.
-

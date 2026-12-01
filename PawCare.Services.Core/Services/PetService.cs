@@ -26,7 +26,7 @@ namespace PawCare.Services.Core.Services
                     Id = p.Id,
                     Name = p.Name,
                     GenderName = p.Gender.ToString(),
-                    PetImageUrl = p.PetImageUrl ?? DefaultPetImageUrl,
+                    PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
                     BirthDate = p.BirthDate,
                     OwnerId = p.OwnerId,
                     SpeciesName = p.Species.Name,
@@ -48,7 +48,7 @@ namespace PawCare.Services.Core.Services
                     Id = p.Id,
                     Name = p.Name,
                     GenderName = p.Gender.ToString(),
-                    PetImageUrl = p.PetImageUrl ?? DefaultPetImageUrl,
+                    PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
                     BirthDate = p.BirthDate,
                     OwnerId = p.OwnerId,
                     SpeciesName = p.Species.Name,
@@ -73,6 +73,7 @@ namespace PawCare.Services.Core.Services
                 OwnerId = request.OwnerId,
                 IsDeleted = false
             };
+
             try
             {
                 await dbContext.Pets.AddAsync(newPet);
@@ -91,6 +92,7 @@ namespace PawCare.Services.Core.Services
 
         public async Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId)
         {
+
             GetPetDetailsResponseData? petDetailsAsync = await dbContext.Pets
                 .Where(p => p.Id == petId
                             && p.OwnerId == userId
@@ -101,7 +103,7 @@ namespace PawCare.Services.Core.Services
                     Name = p.Name,
                     Gender = p.Gender.ToString(),
                     BirthDate = p.BirthDate,
-                    PetImageUrl = p.PetImageUrl ?? DefaultPetImageUrl,
+                    PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
                     SpeciesName = p.Species.Name,
                     BreedName = p.Breed != null ? p.Breed.Name  : null!
                 })
