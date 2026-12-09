@@ -106,8 +106,9 @@
                 return Challenge();
             }
 
+            bool isValidBirthDate = inputModel.BirthDate.HasValue && ValidateBirthDate(inputModel.BirthDate);
 
-            if (inputModel.BirthDate.HasValue && !ValidateBirthDate(inputModel.BirthDate))
+            if (!isValidBirthDate)
             {
                 ModelState.AddModelError(
                     nameof(inputModel.BirthDate),
@@ -140,6 +141,11 @@
             if (!ModelState.IsValid)
             {
                 inputModel.Species = await SpeciesDropdownsAsync();
+
+                inputModel.Breeds = validSpecies
+                    ? await BreedDropdownsAsync(inputModel.SpeciesId)
+                    : [];
+
                 return View(inputModel);
             }
 
@@ -167,6 +173,8 @@
 
                 return View(inputModel);
             }
+
+            TempData["SuccessMessage"] = "Pet successfully added!";
 
             return RedirectToAction(nameof(Index));
         }
@@ -306,6 +314,8 @@
                 return NotFound();
             }
 
+            TempData["SuccessMessage"] = "Pet successfully updated!";
+
             return RedirectToAction(nameof(Index));
         }
 
@@ -359,6 +369,8 @@
             {
                 return NotFound();
             }
+
+            TempData["SuccessMessage"] = "Appointment successfully Deleted!";
 
             return RedirectToAction(nameof(Index));
         }

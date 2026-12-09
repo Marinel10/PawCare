@@ -7,8 +7,10 @@
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
     using PawCare.Services.Data.Pet.Response;
+    using PawCare.Services.Data.Procedure.Response;
     using PawCare.ViewModels.Appointment;
     using PawCare.ViewModels.Pet;
+    using PawCare.ViewModels.Procedure;
     using PawCare.Web.Controllers;
 
     [Authorize]
@@ -16,11 +18,13 @@
     {
         private readonly IAppointmentService appointmentService;
         private readonly IPetService petService;
+        private readonly IProcedureService procedureService;
 
-        public AppointmentsController(IAppointmentService appointmentService, IPetService petService)
+        public AppointmentsController(IAppointmentService appointmentService, IPetService petService, IProcedureService procedureService)
         {
             this.appointmentService = appointmentService;
             this.petService = petService;
+            this.procedureService = procedureService;
         }
 
         [HttpGet]
@@ -45,7 +49,9 @@
                     StartTime = a.StartTime,
                     EndTime = a.EndTime,
                     Reason = a.Reason,
-                    Status = a.Status
+                    Status = a.Status,
+
+                    ProcedureName = a.ProcedureName 
                 })
                 .ToArray();
 
@@ -79,15 +85,16 @@
                 EndTime = appointmentData.EndTime,
                 CreatedOn = appointmentData.CreatedOn,
                 Reason = appointmentData.Reason,
-                Status = appointmentData.Status
+                Status = appointmentData.Status,
+                ProcedureName = appointmentData.ProcedureName
             };
 
            
-            /* if (model.Status == "Cancelled")
+            if (model.Status == "Cancelled")
             {
                 return RedirectToAction(nameof(Index));
             }
-           */
+           
 
             return View(model);
         }
@@ -101,9 +108,11 @@
                 return Challenge();
             }
 
+
             AppointmentCreateInputModel model = new AppointmentCreateInputModel()
             {
-                Pets = await PetDropdownsAsync(userId)
+                Pets = await PetDropdownsAsync(userId),
+                Procedures = await ProcedureDropdownsAsync()
             };
 
             return View(model);
@@ -118,33 +127,54 @@
                 return Challenge();
             }
 
-            ValidateTimes(inputModel.StartTime, inputModel.EndTime);
+            if (inputModel.StartTime <= DateTime.Now)
+            {
+                ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime),
+                    "Start time must be in the future.");
+            }
+
 
             if (!ModelState.IsValid)
-            {
+            {                
                 inputModel.Pets = await PetDropdownsAsync(userId);
+                inputModel.Procedures = await ProcedureDropdownsAsync();
+
                 return View(inputModel);
             }
+
+            if(inputModel.ProcedureId < 0)
+            {
+                return Challenge();
+            }
+
 
             AddAppointmentRequestData request = new AddAppointmentRequestData()
             {
                 OwnerId = userId,
                 PetId = inputModel.PetId,
-                StartTime = inputModel.StartTime!.Value,
-                EndTime = inputModel.EndTime!.Value,
+                ProcedureId = inputModel.ProcedureId,
+                StartTime = inputModel.StartTime,
                 Reason = inputModel.Reason
             };
 
             bool isCreated = await appointmentService.CreateAsync(request);
+
             if (!isCreated)
             {
                 ModelState.AddModelError(string.Empty, "Unable to book appointment. Check the selected pet and dates.");
+                ModelState.AddModelError(nameof(inputModel.StartTime), 
+                    "The selected time is already booked. Please choose another available time.");
                 inputModel.Pets = await PetDropdownsAsync(userId);
+                inputModel.Procedures = await ProcedureDropdownsAsync();
                 return View(inputModel);
             }
 
+            TempData["SuccessMessage"] = "Appointment successfully added!";
+
             return RedirectToAction(nameof(Index));
         }
+
+
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
@@ -155,8 +185,7 @@
                 return Challenge();
             }
 
-            GetAppointmentForEditResponseData? appointmentData =
-                await appointmentService.GetAppointmentForEditAsync(id, userId);
+            GetAppointmentForEditResponseData? appointmentData = await appointmentService.GetAppointmentForEditAsync(id, userId);
 
             if (appointmentData == null)
             {
@@ -167,14 +196,18 @@
             {
                 Id = appointmentData.Id,
                 PetId = appointmentData.PetId,
+                ProcedureId = appointmentData.ProcedureId,
                 StartTime = appointmentData.StartTime,
-                EndTime = appointmentData.EndTime,
                 Reason = appointmentData.Reason,
-                Pets = await PetDropdownsAsync(userId)
+
+                Pets = await PetDropdownsAsync(userId),
+                Procedures = await ProcedureDropdownsAsync()
             };
 
             return View(model);
         }
+
+    
 
         [HttpPost]
         public async Task<IActionResult> Edit(int id, AppointmentEditInputModel inputModel)
@@ -190,13 +223,17 @@
                 return BadRequest();
             }
 
-            ValidateTimes(inputModel.StartTime, inputModel.EndTime);
+            ValidateTimes(inputModel.StartTime);
 
             if (!ModelState.IsValid)
             {
                 inputModel.Pets = await PetDropdownsAsync(userId);
+                inputModel.Procedures = await ProcedureDropdownsAsync();
+
                 return View(inputModel);
             }
+
+           
 
             EditAppointmentRequestData request = new EditAppointmentRequestData()
             {
@@ -204,37 +241,30 @@
                 OwnerId = userId,
                 PetId = inputModel.PetId,
                 StartTime = inputModel.StartTime!.Value,
-                EndTime = inputModel.EndTime!.Value,
                 Reason = inputModel.Reason
             };
 
             bool isEdited = await appointmentService.EditAsync(request);
+
             if (!isEdited)
             {
+
                 ModelState.AddModelError(string.Empty, "Unable to edit appointment. Check ownership, status and dates.");
+                ModelState.AddModelError(nameof(inputModel.StartTime),
+                     "The selected time is already booked. Please choose another available time.");
+
+
                 inputModel.Pets = await PetDropdownsAsync(userId);
+
+                inputModel.Procedures = await ProcedureDropdownsAsync();
+
                 return View(inputModel);
             }
 
+
+            TempData["SuccessMessage"] = "Appointment successfully updated!";
+
             return RedirectToAction(nameof(Details), new { id });
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Cancel(int id)
-        {
-            string? userId = GetUserId();
-            if (string.IsNullOrEmpty(userId))
-            {
-                return Challenge();
-            }
-
-            bool isCancelled = await appointmentService.CancelAsync(id, userId);
-            if (!isCancelled)
-            {
-                return NotFound();
-            }
-
-            return RedirectToAction(nameof(Index));
         }
 
         private async Task<IEnumerable<PetViewModel>> PetDropdownsAsync(string userId)
@@ -253,18 +283,33 @@
             return pets;
         }
 
-        private void ValidateTimes(DateTime? startTime, DateTime? endTime)
+        private async Task<IEnumerable<ProcedureViewModel>> ProcedureDropdownsAsync()
+        {
+            IEnumerable<GetAllProceduresResponseData> proceduresData =
+                await procedureService.GetAllProceduresAsync();
+
+            IEnumerable<ProcedureViewModel> procedures = proceduresData
+                .Select(p => new ProcedureViewModel()
+                {
+                    Id = p.Id,
+                    Name = p.Name
+                })
+                .ToArray();
+
+            return procedures;
+        }
+
+
+
+        private void ValidateTimes(DateTime? startTime)
         {
             if (startTime.HasValue && startTime.Value <= DateTime.Now)
             {
                 ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime),
                     "Start time must be in the future.");
-            }
 
-            if (startTime.HasValue && endTime.HasValue && endTime.Value <= startTime.Value)
-            {
-                ModelState.AddModelError(nameof(AppointmentCreateInputModel.EndTime),
-                    "End time must be later than start time.");
+                ModelState.AddModelError(nameof(AppointmentEditInputModel.StartTime),
+                "Start time must be in the future.");
             }
         }
     }

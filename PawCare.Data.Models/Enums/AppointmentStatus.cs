@@ -21,7 +21,7 @@
         /// <summary>
         /// The appointment is awaiting confirmation.
         /// </summary>
-        Pandding = 3
+        Pending = 3
 
     }
 }

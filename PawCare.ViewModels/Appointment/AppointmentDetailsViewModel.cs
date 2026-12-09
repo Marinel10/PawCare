@@ -18,7 +18,7 @@ namespace PawCare.ViewModels.Appointment
         public string? Reason { get; set; }
         public string Status { get; set; } = null!;
 
-        public string Procedure { get; set; } = "Veterinary Examination";
+        public string ProcedureName { get; set; } = null!;
 
        // public AppointmentStatus Status { get; set; }
     }

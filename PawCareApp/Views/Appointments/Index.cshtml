@@ -14,6 +14,14 @@
 
     var cancelled = appointments.Count(a =>
         a.Status.ToString() == "Cancelled");
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
 }
 
 <section class="appointments-page container py-5">
@@ -152,7 +160,7 @@
                         <div class="appointment-card-content">
 
                             <h5 class="appointment-card-title">
-                                @(appointment.Reason ?? "Appointment Reason")
+                                @(appointment.ProcedureName)
                             </h5>
 
                             <div class="appointment-card-pet">
@@ -174,6 +182,18 @@
                                     if (appointment.Status.ToString().ToLower() == "cancelled")
                                     {
                                         status = "status-cancelled";
+                                    }
+                                    else if (appointment.Status.ToString().ToLower() == "completed")
+                                    {
+                                        status = "status-completed";
+                                    }
+                                    else if (appointment.Status.ToString().ToLower() == "confirmed")
+                                    {
+                                        status = "status-confirmed";
+                                    }
+                                    else if(appointment.Status.ToString().ToLower() == "pending")
+                                    {
+                                        status = "status-pending";
                                     }
                                 }
 
@@ -225,3 +245,8 @@
     }
 
 </section>
+
+@section Scripts {
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+}

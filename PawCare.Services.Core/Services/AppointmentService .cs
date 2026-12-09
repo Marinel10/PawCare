@@ -1,11 +1,13 @@
 ﻿
 namespace PawCare.Services.Core.Services
 {
+    using Azure.Core;
     using Contracts;
     using Microsoft.EntityFrameworkCore;
     using PawCare.Data;
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
+    using PawCare.GCommon.Constants;
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
     using System.Collections.Generic;
@@ -19,13 +21,30 @@ namespace PawCare.Services.Core.Services
             this.dbContext = dbContext;
         }
 
-        public async Task<IEnumerable<GetAllAppointmentsResponseData>>GetUserAppointmentsAsync(string userId)
+        public async Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId)
         {
+
+
+            // тест и той се вика само от дадения клиент за момента
+            DateTime now = DateTime.Now;
+
+
+            // Automatically complete finished appointments
+            await dbContext.Appointments
+                .Where(a =>
+                    a.Pet.OwnerId == userId &&
+                    a.Status == AppointmentStatus.Confirmed &&
+                    a.EndTime <= now)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(a => a.Status, AppointmentStatus.Completed));
+           
+
+
             IEnumerable<GetAllAppointmentsResponseData> appointments =
                 await dbContext.Appointments
                     .AsNoTracking()
                     .Where(a => a.Pet.OwnerId == userId)
-                    .OrderBy(a => a.Status) 
+                    .OrderBy(a => a.Status)
                     .ThenBy(a => a.StartTime)
                     .Select(a => new GetAllAppointmentsResponseData()
                     {
@@ -36,15 +55,23 @@ namespace PawCare.Services.Core.Services
                         StartTime = a.StartTime,
                         EndTime = a.EndTime,
                         Reason = a.Reason,
-                        Status = a.Status.ToString()
+                        Status = a.Status.ToString(),
+
+                        ProcedureName = a.AppointmentProcedure
+                        .Select(ap => ap.Procedure.Name)
+                        .FirstOrDefault() ?? "Veterinary Examination"
                     })
                     .ToArrayAsync();
+
+
+
 
             return appointments;
         }
 
         public async Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId)
         {
+
             GetAppointmentDetailsResponseData? appointmentData =
                 await dbContext.Appointments
                     .AsNoTracking()
@@ -59,14 +86,19 @@ namespace PawCare.Services.Core.Services
                         EndTime = a.EndTime,
                         CreatedOn = a.CreatedOn,
                         Reason = a.Reason,
-                        Status = a.Status.ToString()
+                        Status = a.Status.ToString(),
+
+                        ProcedureName = a.AppointmentProcedure
+                        .Select(appointmentProcedure => appointmentProcedure.Procedure.Name)
+                        .FirstOrDefault() ?? "Veterinary Examination"
                     })
                     .FirstOrDefaultAsync();
+
 
             return appointmentData;
         }
 
-        public async Task<GetAppointmentForEditResponseData?>GetAppointmentForEditAsync(int appointmentId, string userId)
+        public async Task<GetAppointmentForEditResponseData?> GetAppointmentForEditAsync(int appointmentId, string userId)
         {
             GetAppointmentForEditResponseData? appointmentData =
                 await dbContext.Appointments
@@ -91,17 +123,44 @@ namespace PawCare.Services.Core.Services
 
         public async Task<bool> CreateAsync(AddAppointmentRequestData request)
         {
+
             bool petExists = await dbContext.Pets
                 .AnyAsync(p => p.Id == request.PetId &&
                                p.OwnerId == request.OwnerId && !p.IsDeleted);
+
 
             if (!petExists)
             {
                 return false;
             }
 
-            if (request.StartTime <= DateTime.Now ||
-                request.EndTime <= request.StartTime)
+            bool procedureExists = await dbContext.Procedures
+                .AnyAsync(p => p.Id == request.ProcedureId);
+
+            if (!procedureExists)
+            {
+                return false;
+            }
+
+
+            bool hourTaken = await dbContext.Appointments
+               .AnyAsync(a =>
+                            a.StartTime == request.StartTime &&
+                            (a.Status == AppointmentStatus.Pending ||
+                             a.Status == AppointmentStatus.Confirmed));
+
+            if (hourTaken)
+            {
+                return false;
+            }
+
+            if (!IsWorkingDay(request.StartTime))
+            {
+                return false;
+            }
+
+
+            if (request.StartTime <= DateTime.Now || request.EndTime <= DateTime.Now)
             {
                 return false;
             }
@@ -111,10 +170,19 @@ namespace PawCare.Services.Core.Services
                 PetId = request.PetId,
                 StartTime = request.StartTime,
                 EndTime = request.EndTime,
-                CreatedOn = DateTime.Now,
+                CreatedOn = request.CreatedOn,
                 Reason = request.Reason?.Trim(),
                 Status = AppointmentStatus.Confirmed
             };
+
+            if (request.ProcedureId > 0)
+            {
+                newAppointment.AppointmentProcedure.Add(
+                    new AppointmentProcedure()
+                    {
+                        ProcedureId = request.ProcedureId
+                    });
+            }
 
             try
             {
@@ -131,6 +199,36 @@ namespace PawCare.Services.Core.Services
         }
         public async Task<bool> EditAsync(EditAppointmentRequestData request)
         {
+            bool petExists = await dbContext.Pets
+                .AnyAsync(p => p.Id == request.PetId &&
+                               p.OwnerId == request.OwnerId &&
+                               !p.IsDeleted);
+
+
+
+            if (!petExists)
+            {
+                return false;
+            }
+
+            bool hourTaken = await dbContext.Appointments
+                .AnyAsync(a =>
+                           a.Id != request.Id &&
+                           a.StartTime == request.StartTime &&
+                            (a.Status == AppointmentStatus.Pending ||
+                                a.Status == AppointmentStatus.Confirmed));
+
+            if (hourTaken)
+            {
+                return false;
+            }
+
+            if (!IsWorkingDay(request.StartTime))
+            {
+                return false;
+            }
+
+
             Appointment? appointment = await dbContext.Appointments
                 .FirstOrDefaultAsync(a =>
                     a.Id == request.Id &&
@@ -138,30 +236,24 @@ namespace PawCare.Services.Core.Services
                     a.Status != AppointmentStatus.Cancelled &&
                     a.Status != AppointmentStatus.Completed);
 
+
+
             if (appointment == null)
             {
                 return false;
             }
 
-            bool petExists = await dbContext.Pets
-                .AnyAsync(p => p.Id == request.PetId &&
-                               p.OwnerId == request.OwnerId &&
-                               !p.IsDeleted);
-
-            if (!petExists)
-            {
-                return false;
-            }
-
-            if (request.StartTime <= DateTime.Now ||
-                request.EndTime <= request.StartTime)
+            
+            if (request.StartTime <= DateTime.Now || request.EndTime <= request.StartTime)
             {
                 return false;
             }
 
             appointment.PetId = request.PetId;
+
             appointment.StartTime = request.StartTime;
             appointment.EndTime = request.EndTime;
+
             appointment.Reason = request.Reason?.Trim();
 
             try
@@ -206,5 +298,64 @@ namespace PawCare.Services.Core.Services
                 return false;
             }
         }
+
+
+        public async Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date)
+        {
+
+            if (!IsWorkingDay(date))
+            {
+                return [];
+            }
+
+            DateTime start = date.Date.AddHours(8);
+            DateTime end = date.Date.AddHours(18);
+            DateTime now = DateTime.Now;
+
+            var bookedAppointments = await dbContext.Appointments
+                .AsNoTracking()
+                .Where(a =>
+                    a.StartTime < end &&
+                    a.EndTime > start &&
+                    (a.Status == AppointmentStatus.Pending ||
+                     a.Status == AppointmentStatus.Confirmed))
+                .Select(a => new
+                {
+                    a.StartTime,
+                    a.EndTime
+                })
+                .ToListAsync();
+
+            List<string> availableHours = new();
+
+            for (DateTime slot = start; slot.AddMinutes(30) < end; slot = slot.AddMinutes(30))
+            {
+                DateTime slotEnd = slot.AddMinutes(30);
+
+                bool isBooked = bookedAppointments.Any(a =>
+                    a.StartTime < slotEnd &&
+                    a.EndTime > slot);
+
+
+                // Not booked and is now or next comming hours and not breake hour
+                if (!isBooked && slot > now 
+                    && ValidationConstants.Appointment.BreakeStartHour  != slot.Hour
+                    && ValidationConstants.Appointment.BreakeEndHour != slot.Hour )
+                {
+                    availableHours.Add(slot.ToString("HH:mm"));
+                }
+            }
+
+
+            return availableHours;
+        }
+
+        public bool IsWorkingDay(DateTime date)
+        {
+            return date.DayOfWeek != DayOfWeek.Saturday &&
+                   date.DayOfWeek != DayOfWeek.Sunday;
+        }
+
+
     }
 }

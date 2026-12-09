@@ -78,7 +78,9 @@
                           class="text-danger"></span>
                 </div>
 
-               
+
+                @*  Species Dropdown  *@
+
                 <div class="col-md-6">
                     <label asp-for="SpeciesId" class="form-label">
                         Species
@@ -94,7 +96,7 @@
                           class="text-danger"></span>
                 </div>
 
-              
+              <!-- 
                 <div class="col-md-6 d-flex align-items-end">
                     <button type="submit"
                             asp-action="LoadBreeds"
@@ -103,9 +105,11 @@
                         Load Breeds
                     </button>
                 </div>
-
+                -->
                
-                <div class="col-12">
+                @*  Breed Dropdown  *@
+
+                <div class="col-md-6">
                     <label asp-for="BreedId" class="form-label">
                         Breed <span class="text-muted fw-normal">(Optional)</span>
                     </label>
@@ -142,6 +146,12 @@
     </div>
 </div>
 
+
+
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/pet-breeds.js"
+            asp-append-version="true"></script>
 }

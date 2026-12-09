@@ -1,0 +1,15 @@
+﻿document.addEventListener("DOMContentLoaded", function () {
+
+    const successMessage = document.getElementById("success-message");
+
+    if (successMessage) {
+        Swal.fire({
+            icon: "success",
+            title: "Success!",
+            text: successMessage.dataset.message,
+            confirmButtonText: "OK",
+            timer: 3000,
+            timerProgressBar: true
+        });
+    }
+});
