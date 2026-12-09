@@ -26,6 +26,8 @@
         public static class Appointment
         {
             public const int ReasonMax = 500;
+            public const int BreakeStartHour = 13;
+            public const int BreakeEndHour = 14;
             public const string AppointmentDateColumnType = "smalldatetime";
         }
 

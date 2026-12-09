@@ -1,9 +1,23 @@
-﻿@{
+﻿@model IEnumerable<PetViewModel>
+
+@{
+
     ViewData["Title"] = "My Pets";
 
-    @model IEnumerable<PetViewModel>
 
 }
+
+
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div id="success-message"
+         data-message="@successMessage"
+         hidden></div>
+}
+
+
+
+
 
 <section class="pets-page container py-5">
 
@@ -76,3 +90,9 @@
         }
     </div>
 </section>
+
+
+@section Scripts {
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+}

@@ -8,9 +8,14 @@
         <div class="col-lg-7">
             <div class="card border-0 shadow-sm rounded-4">
                 <div class="card-body p-4">
+
                     <h2 class="fw-bold mb-4">Book Appointment</h2>
                     <form asp-action="Create" method="post">
+
                         <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        
+                        @* Pet dropdown*@
+
                         <div class="mb-3">
                             <label asp-for="PetId" class="form-label">Pet</label>
                             <select asp-for="PetId"
@@ -19,27 +24,91 @@
                                 <option value="0">Select pet</option>
                             </select>
                             <span asp-validation-for="PetId" class="text-danger"></span>
+
                         </div>
+
+
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label asp-for="StartTime" class="form-label">Start time</label>
-                                <input asp-for="StartTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
+
+                                @* APPOINTMENT DATE *@
+                                <div class="mb-4">
+                                    <label for="appointmentDate" class="form-label fw-semibold">
+                                        <i class="bi bi-calendar-event me-2 text-info"></i>
+                                        Appointment Date
+                                    </label>
+
+                                    <input id="appointmentDate"
+                                           type="date"
+                                           class="form-control"
+                                           min="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                                </div>
+
+                                @* AVAILABLE HOURS *@
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold">
+                                        <i class="bi bi-clock me-2 text-info"></i>
+                                        Available Hours
+                                    </label>
+
+                                    <div id="availableHours" class="d-flex flex-wrap gap-2"></div>
+
+                                    <small id="hoursMessage" class="text-muted d-block mt-2">
+                                        Select a date to view available hours.
+                                    </small>
+                                </div>
+
+                                @* START TIME SENT TO MVC CONTROLLER *@
+                                <input asp-for="StartTime"
+                                       type="hidden"
+                                       asp-format="{0:yyyy-MM-ddTHH:mm}" />
+
                                 <span asp-validation-for="StartTime" class="text-danger"></span>
                             </div>
-                            <div class="col-md-6">
-                                <label asp-for="EndTime" class="form-label">End time</label>
-                                <input asp-for="EndTime" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" class="form-control" />
-                                <span asp-validation-for="EndTime" class="text-danger"></span>
+
+
+                           
+
+                           
+                            <div class="mb-4">
+                                <label asp-for="ProcedureId"
+                                       class="form-label fw-semibold">
+                                    Procedure
+                                    <span class="text-muted fw-normal small">
+                                        (optional)
+                                    </span>
+                                </label>
+
+                                <select asp-for="ProcedureId"
+                                        asp-items="@(new SelectList(Model.Procedures,"Id" , "Name"))"
+                                        class="form-select">
+                                    <option value="">
+                                        Veterinary Examination (default)
+                                    </option>
+                                </select>
+
+                                <span asp-validation-for="ProcedureId"
+                                      class="text-danger small"></span>
                             </div>
+
+
+
+
+
                         </div>
                         <div class="mb-4">
                             <label asp-for="Reason" class="form-label">Reason (optional)</label>
                             <textarea asp-for="Reason" class="form-control" rows="3"></textarea>
                             <span asp-validation-for="Reason" class="text-danger"></span>
                         </div>
+
+
+
                         <button type="submit" class="btn btn-primary">Book</button>
                         <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
                     </form>
+
+
                 </div>
             </div>
         </div>
@@ -47,4 +116,7 @@
 </div>
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/appointment-hours.js"
+            asp-append-version="true"></script>
 }

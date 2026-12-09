@@ -12,5 +12,7 @@
         public DateTime EndTime { get; set; }
         public string? Reason { get; set; }
         public string Status { get; set; } = null!;
+
+        public string ProcedureName { get; set; } = null!;
     }
 }

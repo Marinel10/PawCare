@@ -11,7 +11,7 @@ namespace PawCare.Services.Data.Appointment.Request
 
         public DateTime StartTime { get; set; }
 
-        public DateTime EndTime { get; set; }
+        public DateTime EndTime  => StartTime.AddMinutes(30);
 
         public string? Reason { get; set; }
     }

@@ -7,6 +7,8 @@ namespace PawCare.Services.Data.Appointment.Response
 
         public int PetId { get; set; }
 
+        public int ProcedureId { get; set; }
+
         public DateTime StartTime { get; set; }
 
         public DateTime EndTime { get; set; }

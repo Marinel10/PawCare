@@ -17,5 +17,10 @@
         Task<bool> EditAsync(EditAppointmentRequestData request);
 
         Task<bool> CancelAsync(int appointmentId, string userId);
+
+        Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date);
+
+        bool IsWorkingDay(DateTime date);
+
     }
 }

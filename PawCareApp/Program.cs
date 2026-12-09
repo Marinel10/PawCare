@@ -27,6 +27,7 @@ namespace PawCare
             builder.Services.AddScoped<ISpeciesService, SpeciesService>();
             builder.Services.AddScoped<IBreedService, BreedService>();
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+            builder.Services.AddScoped<IProcedureService, ProcedureService>();
 
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
@@ -67,6 +68,10 @@ namespace PawCare
             app.UseAuthentication();
             app.UseAuthorization();
 
+            // API Controllers
+            app.MapControllers();
+
+            // MVC Controllers
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
