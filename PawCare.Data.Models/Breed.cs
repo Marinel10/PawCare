@@ -1,7 +1,4 @@
-﻿
-
-
-namespace PawCare.Data.Models
+﻿namespace PawCare.Data.Models
 {
     using Microsoft.EntityFrameworkCore;
     using System.ComponentModel.DataAnnotations;

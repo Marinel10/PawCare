@@ -21,6 +21,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PawCare.Services.Data", "..
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PawCare.ViewModels", "..\PawCare.ViewModels\PawCare.ViewModels.csproj", "{48CCD4C2-C9DD-46D8-A0A4-F9C89DBE0D46}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PawCare.Infrastructure", "..\PawCare.Infrastructure\PawCare.Infrastructure.csproj", "{FC03E395-A31C-4CB7-85C9-68644DED56B2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -55,6 +57,10 @@ Global
 		{48CCD4C2-C9DD-46D8-A0A4-F9C89DBE0D46}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{48CCD4C2-C9DD-46D8-A0A4-F9C89DBE0D46}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{48CCD4C2-C9DD-46D8-A0A4-F9C89DBE0D46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC03E395-A31C-4CB7-85C9-68644DED56B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC03E395-A31C-4CB7-85C9-68644DED56B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC03E395-A31C-4CB7-85C9-68644DED56B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC03E395-A31C-4CB7-85C9-68644DED56B2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

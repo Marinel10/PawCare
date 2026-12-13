@@ -139,10 +139,22 @@
                             @* Actions *@
                             <div class="paw-details-actions">
 
+                                <button type="button"
+                                        class="btn btn-outline-info"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#appointmentsModal">
+
+                                    <i class="bi bi-calendar-check me-2"></i>
+                                    Appointments
+                                </button>
+
+                                <partial name="Partials/_AppointmentsModal" model="Model" />
+
+
                                 <a asp-controller="Pets"
                                    asp-action="Edit"
                                    asp-route-id="@Model.Id"
-                                   class="btn paw-details-edit-btn">
+                                   class="btn btn-outline-warning paw-details-edit-btn">
 
                                     <i class="bi bi-pencil-square me-2"></i>
                                     Edit Pet
@@ -151,14 +163,14 @@
                                 <a asp-controller="Pets"
                                    asp-action="Delete"
                                    asp-route-id="@Model.Id"
-                                   class="btn paw-details-delete-btn">
+                                   class="btn btn-outline-danger paw-details-delete-btn">
 
                                     <i class="bi bi-trash3"></i>
                                 </a>
 
                                 <a asp-controller="Pets"
                                    asp-action="Index"
-                                   class="btn paw-details-back-btn">
+                                   class="btn btn-outline-info paw-details-back-btn">
 
                                     <i class="bi bi-arrow-left me-2"></i>
                                     Back
@@ -171,6 +183,79 @@
 
                 </div>
             </div>
+
+
+
+            <div class="modal fade"
+                 id="appointmentsModal"
+                 tabindex="-1"
+                 aria-labelledby="appointmentsModalLabel"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg
+                modal-dialog-centered
+                modal-dialog-scrollable">
+
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title"
+                                id="appointmentsModalLabel">
+                                <i class="bi bi-calendar-check me-2"></i>
+                                @Model.Name's Appointments
+                            </h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+                            <!-- Appointments will be displayed here --><div class="modal-body">
+
+                                @if (!Model.Appointments.Any())
+                                {
+                                    <p class="text-muted text-center">
+                                        No appointments found.
+                                    </p>
+                                }
+                                else
+                                {
+                                    @foreach (var appointment in Model.Appointments)
+                                    {
+                                        <div class="card mb-3">
+                                            <div class="card-body">
+
+                                                <h6>
+                                                    @appointment.StartTime.ToString("dd.MM.yyyy HH:mm")
+                                                </h6>
+
+                                                <span class="badge bg-info">
+                                                    @appointment.Status
+                                                </span>
+
+                                            </div>
+                                        </div>
+                                    }
+                                }
+
+                            </div>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Close
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
 
         </div>
     </div>

@@ -18,7 +18,7 @@
 
         Task<bool> CancelAsync(int appointmentId, string userId);
 
-        Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date);
+        Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date, string userId , int? appointmentId);
 
         bool IsWorkingDay(DateTime date);
 

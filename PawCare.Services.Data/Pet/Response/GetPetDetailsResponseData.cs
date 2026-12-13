@@ -5,6 +5,7 @@ namespace PawCare.Services.Data.Pet.Response
     {
         public int Id { get; set; }
 
+        public string OwnerId { get; set; } = null!;
 
         public string Name { get; set; } = null!;
 
@@ -19,6 +20,8 @@ namespace PawCare.Services.Data.Pet.Response
 
         public string BreedName { get; set; }
 
-        public string OwnerId { get; set; } = null!;
+        public IEnumerable<PetAppointmentResponseData> Appointments { get; set; }
+             = new List<PetAppointmentResponseData>();
+
     }
 }

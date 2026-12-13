@@ -2,6 +2,14 @@
 
 @{
     ViewData["Title"] = "Edit Appointment";
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
 }
 
 <div class="container py-5">
@@ -167,4 +175,8 @@
 
     <script src="~/js/appointment-hours.js"
             asp-append-version="true"></script>
+
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+
 }

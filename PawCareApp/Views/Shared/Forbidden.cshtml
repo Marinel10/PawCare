@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Access Denied";
+
+    ErrorViewModel error = new ErrorViewModel()
+    {
+        StatusCode = 403,
+        Label = "Access Denied",
+        Title = "This area is off-limits.",
+        Message = "You don't have permission to access this page.",
+        Icon = "bi-shield-lock",
+        RequestId = Context.TraceIdentifier
+    };
+}
+
+<partial name="_ErrorLayout" model="@error" />

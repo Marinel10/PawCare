@@ -90,10 +90,7 @@
             };
 
            
-            if (model.Status == "Cancelled")
-            {
-                return RedirectToAction(nameof(Index));
-            }
+            
            
 
             return View(model);
@@ -145,6 +142,11 @@
             if(inputModel.ProcedureId < 0)
             {
                 return Challenge();
+            }
+
+            if (inputModel.PetId <= 0)
+            {
+                ModelState.AddModelError(nameof(inputModel.PetId),"Please select a pet.");
             }
 
 
@@ -225,6 +227,8 @@
 
             ValidateTimes(inputModel.StartTime);
 
+           
+
             if (!ModelState.IsValid)
             {
                 inputModel.Pets = await PetDropdownsAsync(userId);
@@ -250,6 +254,7 @@
             {
 
                 ModelState.AddModelError(string.Empty, "Unable to edit appointment. Check ownership, status and dates.");
+                
                 ModelState.AddModelError(nameof(inputModel.StartTime),
                      "The selected time is already booked. Please choose another available time.");
 

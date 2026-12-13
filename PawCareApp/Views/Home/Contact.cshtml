@@ -1,0 +1,152 @@
+﻿@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container py-5">
+
+    @* HEADER *@
+    <div class="text-center mb-5">
+
+        <span class="badge bg-info-subtle text-info
+                     rounded-pill px-3 py-2 mb-3">
+            <i class="bi bi-envelope-heart me-1"></i>
+            GET IN TOUCH
+        </span>
+
+        <h1 class="display-5 fw-bold">
+            Contact <span class="text-info">PawCare</span>
+        </h1>
+
+        <p class="lead text-muted mx-auto"
+           style="max-width: 600px;">
+            Have questions about appointments or veterinary care?
+            We're here to help.
+        </p>
+
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        @* CONTACT DETAILS *@
+        <div class="col-lg-6">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4 p-md-5">
+
+                    <h3 class="fw-bold mb-4">
+                        Get in Touch
+                    </h3>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+
+                        <div class="bg-info-subtle text-info
+                                    rounded-3 p-3">
+                            <i class="bi bi-envelope fs-4"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">Email</h6>
+
+                            <a href="mailto:contact@pawcare.example"
+                               class="text-decoration-none">
+                                contact@pawcare.example
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3 mb-4">
+
+                        <div class="bg-info-subtle text-info
+                                    rounded-3 p-3">
+                            <i class="bi bi-geo-alt fs-4"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">Location</h6>
+
+                            <p class="text-muted mb-0">
+                                Add your clinic address here
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-start gap-3">
+
+                        <div class="bg-info-subtle text-info
+                                    rounded-3 p-3">
+                            <i class="bi bi-telephone fs-4"></i>
+                        </div>
+
+                        <div>
+                            <h6 class="fw-bold mb-1">Phone</h6>
+
+                            <p class="text-muted mb-0">
+                                Add your clinic phone number here
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        @* WORKING HOURS *@
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm rounded-4 mb-4">
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-clock text-info me-2"></i>
+                        Working Hours
+                    </h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="text-muted">
+                            Monday – Friday
+                        </span>
+                        <strong>08:00 – 18:00</strong>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">
+                            Saturday – Sunday
+                        </span>
+                        <span class="badge bg-danger-subtle
+                                     text-danger rounded-pill">
+                            Closed
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="card bg-info-subtle border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold">
+                        <i class="bi bi-calendar-check me-2 text-info"></i>
+                        Need an Appointment?
+                    </h5>
+
+                    <p class="text-muted">
+                        Choose an available time and schedule
+                        a veterinary visit for your pet.
+                    </p>
+
+                    <a asp-controller="Appointments"
+                       asp-action="Create"
+                       class="btn btn-info rounded-pill px-4">
+                        Book Appointment
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

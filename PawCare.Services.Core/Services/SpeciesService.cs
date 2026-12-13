@@ -2,20 +2,22 @@
 {
     using Microsoft.EntityFrameworkCore;
     using PawCare.Data;
+    using PawCare.Data.Repository;
+    using PawCare.Data.Repository.Contracts;
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Data.Option;
 
     public class SpeciesService : ISpeciesService
     {
-        private readonly PawCareDbContext dbContext;
-        public SpeciesService(PawCareDbContext dbContext)
+        private readonly ISpecieRepository specieRepository;
+        public SpeciesService(ISpecieRepository specieRepository)
         {
-            this.dbContext = dbContext;
+            this.specieRepository = specieRepository;
         } 
 
         public async Task<IEnumerable<SpeciesOptionData>> GetAllForDropdownAsync() 
         {
-            IEnumerable<SpeciesOptionData> speciesOptionDatas = await dbContext.Species
+            IEnumerable<SpeciesOptionData> speciesOptionDatas = await specieRepository.AllAsNoTracking()
                    .OrderBy(s => s.Name)
                    .Select(s => new SpeciesOptionData { Id = s.Id, Name = s.Name })
                    .ToArrayAsync();
@@ -25,7 +27,7 @@
 
         public async Task<bool> SpeciesExistsByIdAsync(int speciesId) 
         {
-            bool speciesIsExists = await dbContext.Species
+            bool speciesIsExists = await specieRepository.AllAsNoTracking()
                 .AnyAsync(s => s.Id == speciesId);
 
             return speciesIsExists;

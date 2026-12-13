@@ -7,20 +7,23 @@ namespace PawCare.Services.Core.Services
     using PawCare.Data;
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
+    using PawCare.Data.Repository.Contracts;
     using PawCare.Services.Data.Pet.Request;
     using System.Collections.Generic;
     using static GCommon.Constants.ApplicationConstatns;
 
     public class PetService : IPetService
     {
-        private readonly PawCareDbContext dbContext;
-        public PetService(PawCareDbContext dbContext)
+
+        private readonly IPetRepository petRepository;
+        public PetService(IPetRepository petRepository)
         {   
-            this.dbContext = dbContext;
+
+            this.petRepository = petRepository;
         }
         public async Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsAsync()
         {
-            IEnumerable<GetAllPetsResponseData> allPetsResponse = await dbContext.Pets
+            IEnumerable<GetAllPetsResponseData> allPetsResponse = await petRepository.AllWithDeletedAsNoTracking()
                 .Select(p => new GetAllPetsResponseData ()
                 {
                     Id = p.Id,
@@ -41,7 +44,7 @@ namespace PawCare.Services.Core.Services
 
         public async Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId)
         {
-            IEnumerable<GetAllPetsResponseData> pets = await dbContext.Pets
+            IEnumerable<GetAllPetsResponseData> pets = await petRepository.AllAsNoTracking()
                 .Where(p => p.OwnerId == userId && !p.IsDeleted)
                 .Select(p => new GetAllPetsResponseData
                 {
@@ -76,8 +79,8 @@ namespace PawCare.Services.Core.Services
 
             try
             {
-                await dbContext.Pets.AddAsync(newPet);
-                await dbContext.SaveChangesAsync();
+                await petRepository.AddAsync(newPet);
+                await petRepository.SaveChangesAsync();
                 return true;
             }
             catch (Exception e)
@@ -93,7 +96,7 @@ namespace PawCare.Services.Core.Services
         public async Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId)
         {
 
-            GetPetDetailsResponseData? petDetailsAsync = await dbContext.Pets
+            GetPetDetailsResponseData? petDetailsAsync = await petRepository.AllAsNoTracking()
                 .Where(p => p.Id == petId
                             && p.OwnerId == userId
                             && !p.IsDeleted)
@@ -105,9 +108,24 @@ namespace PawCare.Services.Core.Services
                     BirthDate = p.BirthDate,
                     PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
                     SpeciesName = p.Species.Name,
-                    BreedName = p.Breed != null ? p.Breed.Name  : null!
+                    BreedName = p.Breed != null ? p.Breed.Name  : null!,
+
+                    Appointments = p.Appointments
+                        .OrderBy(a => a.StartTime < DateTime.Now)
+                        .ThenBy(a => a.StartTime >= DateTime.Now ? a.StartTime : (DateTime?)null)
+                        .ThenByDescending(a => a.StartTime)
+                    .Select(a => new PetAppointmentResponseData()
+                    {
+                        Id = a.Id,
+                        StartTime = a.StartTime,
+                        EndTime = a.EndTime,
+                        Status = a.Status.ToString()
+                    })
+                    .ToArray()
                 })
                 .FirstOrDefaultAsync();
+
+
 
             return petDetailsAsync;
         }
@@ -115,7 +133,7 @@ namespace PawCare.Services.Core.Services
         public async Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId)
         {
 
-            GetPetForEditResponseData? petForEditResponseData = await dbContext.Pets
+            GetPetForEditResponseData? petForEditResponseData = await petRepository.AllAsNoTracking()
                 .Where(p => p.Id == petId
                             && p.OwnerId == userId
                             && !p.IsDeleted)
@@ -136,7 +154,7 @@ namespace PawCare.Services.Core.Services
 
         public async Task<bool> EditAsync(EditPetRequestData request)
         {
-            var pet = await dbContext.Pets
+            var pet = await petRepository.All()
                 .FirstOrDefaultAsync(p =>
                     p.Id == request.Id &&
                     p.OwnerId == request.OwnerId &&
@@ -154,14 +172,14 @@ namespace PawCare.Services.Core.Services
             pet.SpeciesId = request.SpeciesId;
             pet.BreedId = request.BreedId;
 
-            await dbContext.SaveChangesAsync();
+            await petRepository.SaveChangesAsync();
 
             return true;
         }
 
         public async Task<bool> DeleteAsync(int petId, string userId)
         {
-            Pet? pet = await dbContext.Pets
+            Pet? pet = await petRepository.All()
                 .FirstOrDefaultAsync(p =>
                     p.Id == petId &&
                     p.OwnerId == userId && !p.IsDeleted);
@@ -171,9 +189,9 @@ namespace PawCare.Services.Core.Services
                 return false;
             }
 
-            pet.IsDeleted = true;
+            petRepository.SoftDelete(pet);
 
-            await dbContext.SaveChangesAsync();
+            await petRepository.SaveChangesAsync();
 
             return true;
         }

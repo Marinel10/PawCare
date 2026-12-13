@@ -25,6 +25,9 @@
 
         public string BreedName { get; set; }
 
+        public IEnumerable<PetAppointmentViewModel> Appointments { get; set; }
+                    = new List<PetAppointmentViewModel>();
+
 
     }
 }

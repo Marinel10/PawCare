@@ -1,0 +1,194 @@
+﻿@model PetDetailsViewModel
+
+@{
+    var appointments = Model.Appointments
+        .ToArray();
+
+    var upcoming = appointments.Count(a =>
+        a.Status == "Pending" ||
+        a.Status == "Confirmed");
+
+    var completed = appointments.Count(a =>
+        a.Status == "Completed");
+
+
+    DateTime now = DateTime.Now;
+    bool pastAppointmentsStarted = false;
+}
+
+<div class="modal fade"
+     id="appointmentsModal"
+     tabindex="-1"
+     aria-labelledby="appointmentsModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg
+                modal-dialog-centered
+                modal-dialog-scrollable">
+
+        <div class="modal-content appointments-modal">
+
+            <div class="modal-header">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="appointment-header-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="modal-title"
+                            id="appointmentsModalLabel">
+                            @(Model.Name)'s Appointments
+                        </h5>
+
+                        <small class="text-muted">
+                            Manage and review appointment history
+                        </small>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                @* Statistics *@
+
+                <div class="appointment-stats mb-4">
+
+                    <div class="appointment-stat">
+                        <strong>@appointments.Length</strong>
+                        <small>Total visits</small>
+                    </div>
+
+                    <div class="appointment-stat">
+                        <strong class="text-info">@upcoming</strong>
+                        <small>Upcoming</small>
+                    </div>
+
+                    <div class="appointment-stat">
+                        <strong class="text-success">@completed</strong>
+                        <small>Completed</small>
+                    </div>
+
+                </div>
+
+                <h6 class="fw-bold mb-3">
+                    Appointments
+                </h6>
+
+                @if (!appointments.Any())
+                {
+                    <div class="appointment-empty">
+
+                        <i class="bi bi-calendar-x"></i>
+
+                        <h5>No appointments yet</h5>
+
+                        <p class="text-muted">
+                            Your pet's appointments will appear here.
+                        </p>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="appointment-timeline">
+
+                        @foreach (var appointment in appointments)
+                        {
+
+                            var statusClass = appointment.Status switch
+                            {
+                                "Pending" => "pending",
+                                "Confirmed" => "confirmed",
+                                "Completed" => "completed",
+                                "Cancelled" => "cancelled",
+                                _ => "unknown"
+                            };
+
+
+                            @*   Display the separator past appoitmnets *@
+                            if (appointment.EndTime <= now && !pastAppointmentsStarted)
+                            {
+                                <div class="appointment-divider">
+                                    <span>
+                                        <i class="bi bi-clock-history me-2"></i>
+                                        Past Appointments
+                                    </span>
+                                </div>
+
+                                pastAppointmentsStarted = true;
+                            }
+
+
+
+                            <div class="appointment-item @statusClass">
+
+                                <div class="appointment-date">
+
+                                    <strong>
+                                        @appointment.StartTime.ToString("dd")
+                                    </strong>
+
+                                    <small>
+                                        @appointment.StartTime.ToString("MMM")
+                                    </small>
+
+                                    <small>
+                                        @appointment.StartTime.ToString("yyyy")
+                                    </small>
+
+                                </div>
+
+                                <div class="appointment-information">
+
+                                    <h6 class="mb-1">
+                                        Veterinary appointment
+                                    </h6>
+
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock me-1"></i>
+
+                                        @appointment.StartTime.ToString("HH:mm")
+                                        -
+                                        @appointment.EndTime.ToString("HH:mm")
+                                    </small>
+
+                                </div>
+
+                                <span class="appointment-status">
+                                    @appointment.Status
+                                </span>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-outline-secondary"
+                        data-bs-dismiss="modal">
+                    <i class="bi bi-x-lg me-1"></i>
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

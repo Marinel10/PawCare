@@ -15,9 +15,6 @@
         [DataType(DataType.DateTime)]
         public DateTime? StartTime { get; set; }
 
-        [Required]
-        [DataType(DataType.DateTime)]
-        public DateTime? EndTime { get; set; }
 
         public string? Reason { get; set; }
 

@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Page Not Found";
+
+    ErrorViewModel error = new ErrorViewModel()
+    {
+        StatusCode = 404,
+        Label = "Page Not Found",
+        Title = "Looks like you've lost your way.",
+        Message = "The page could not be found.",
+        Icon = "bi-search"
+    };
+}
+
+<partial name="_ErrorLayout" model="@error" />

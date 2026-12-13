@@ -1,9 +1,10 @@
 
 namespace PawCare.Controllers
 {
-    using System.Diagnostics;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
     using PawCare.ViewModels;
+    using System.Diagnostics;
 
     public class HomeController : Controller
     {
@@ -24,9 +25,49 @@ namespace PawCare.Controllers
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        [HttpGet]
+        public IActionResult About()
         {
+            return View();
+        }
+
+        [HttpGet]
+        public IActionResult Contact()
+        {
+            return View();
+        }
+
+        [AllowAnonymous]
+        [HttpGet]
+        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+        public IActionResult Error(int? statusCode)
+        {
+            ViewData["RequestId"] = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
+
+            ViewData["ShowNavbar"] = false;
+
+            Response.StatusCode = statusCode ?? StatusCodes.Status500InternalServerError;
+
+            switch (statusCode)
+            {
+                case StatusCodes.Status400BadRequest:
+                    return View("BadRequest");
+
+                case StatusCodes.Status401Unauthorized:
+                    return View("Unauthorized");
+
+                case StatusCodes.Status403Forbidden:
+                    return View("Forbidden");
+
+                case StatusCodes.Status404NotFound:
+                    return View("NotFound");
+
+                case null:
+                case StatusCodes.Status500InternalServerError:
+                    return View("ServerError");
+            }
+
+
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
