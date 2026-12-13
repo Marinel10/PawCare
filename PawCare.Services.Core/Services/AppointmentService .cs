@@ -199,6 +199,7 @@
                 return false;
             }
         }
+       
         public async Task<bool> EditAsync(EditAppointmentRequestData request)
         {
             bool petExists = await petRepository.AllAsNoTracking()

@@ -22,6 +22,7 @@ namespace PawCare
                 ?? throw new InvalidOperationException("Connection string 'SqlServerConnection' not found.");
 
 
+
             builder.Services.AddDbContext<PawCareDbContext>(options =>
             { 
                 options.UseSqlServer(connectionString);             
@@ -40,7 +41,10 @@ namespace PawCare
             builder.Services.AddScoped<IAppointmentService, AppointmentService>();
             builder.Services.AddScoped<IProcedureService, ProcedureService>();
 
+
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
+
+
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
@@ -49,6 +53,8 @@ namespace PawCare
 
 
             }).AddEntityFrameworkStores<PawCareDbContext>();
+
+
 
             builder.Services.AddControllersWithViews();
 

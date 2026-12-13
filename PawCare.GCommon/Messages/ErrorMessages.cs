@@ -1,0 +1,70 @@
+﻿namespace PawCare.GCommon.Messages
+{
+    public static class ErrorMessages
+    {
+        public static class Pet
+        {
+            public const string NameRequiredMessage = "Pet name is required.";
+
+            public const string NameLengthMessage = "Pet name must be between {2} and {1} characters.";
+
+            public const string GenderRequiredMessage = "Please select a gender.";
+
+            public const string BirthDateRequiredMessage = "Please enter a birth date.";
+
+            public const string ImageUrlMaxLengthMessage = "Image URL cannot exceed {1} characters.";
+
+            public const string InvalidImageUrlMessage = "Please enter a valid image URL.";
+
+            public const string SpeciesRequiredMessage = "Please select a species.";
+
+            public const string SpeciesNameMessage = "Species name is required.";
+
+            public const string BreedRequiredMessage = "This breed does not belong to the selected species.";
+
+            public const string PetNotFoundMessage = "Pet was not found.";
+
+            public const string PetCreateFailedMessage = "Pet could not be created.";
+
+            public const string PetEditFailedMessage = "Pet could not be updated.";
+
+            public const string PetDeleteFailedMessage = "Pet could not be deleted.";
+        }
+
+        public static class Appointment
+        {
+            public const string AppointmentNotFoundMessage = "Appointment was not found.";
+
+            public const string AppointmentCreateFailedMessage = "Appointment could not be created.";
+
+            public const string AppointmentCancelFailedMessage = "Appointment could not be cancelled.";
+
+            public const string ReasonMaxLengthMessage = "Reason cannot exceed {1} characters.";
+
+            public const string PetRequiredMessage = "Please select a pet.";
+
+            public const string ProcedureRequiredMessage = "Please select a procedure.";
+
+            public const string StartTimeRequiredMessage = "Please select an appointment date and time.";
+
+            public const string StartTimeInPastMessage = "Selected date and time must be in the future.";
+
+            public const string TimeUnavailableMessage = "The selected time is unavailable.";
+
+            public const string InvalidStatusMessage = "Invalid appointment status.";
+
+            public const string StatusUpdateFailedMessage = "Appointment status could not be updated.";
+
+            public const string InvalidStatusTransitionMessage = "This appointment status change is not allowed.";
+
+
+            public const string AlreadyCancelledMessage = "This appointment has already been cancelled.";
+
+            public const string AlreadyCompletedMessage = "This appointment has already been completed.";
+
+            public const string PastAppointmentMessage =  "Past appointments cannot be modified.";
+        }
+
+        public const string GeneralErrorMessage = "An unexpected error occurred. Please try again later.";
+    }
+}

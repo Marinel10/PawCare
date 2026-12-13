@@ -1,21 +1,46 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace PawCare.ViewModels.Appointment
+﻿namespace PawCare.ViewModels.Appointment
 {
+
+    using System.ComponentModel.DataAnnotations;
+
+    using static PawCare.GCommon.Constants.ValidationConstants.Appointment;
+    using static PawCare.GCommon.Messages.ErrorMessages.Appointment;
     public class AppointmentDetailsViewModel
     {
+        [Required(ErrorMessage = AppointmentNotFoundMessage)]
         public int Id { get; set; }
+
+
+
+        [Range(1, int.MaxValue, ErrorMessage = PetRequiredMessage)]
         public int PetId { get; set; }
+
+
+
         public string PetName { get; set; } = null!;
 
 
-        [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy HH:mm}")]
+
+        [Required(ErrorMessage = StartTimeRequiredMessage)]
+        [DisplayFormat(DataFormatString = AppointmentDisplayFormat)]
         public DateTime StartTime { get; set; }
 
-        [DisplayFormat(DataFormatString = "{0:dd.MM.yyyy HH:mm}")]
+
+
+        [DisplayFormat(DataFormatString = AppointmentDisplayFormat)]
         public DateTime EndTime { get; set; }
+
+
+
+        [Required(ErrorMessage = AppointmentCreateFailedMessage)]
         public DateTime CreatedOn { get; set; }
+
+
+
+        [StringLength(ReasonMax)]
         public string? Reason { get; set; }
+
+
         public string Status { get; set; } = null!;
 
         public string ProcedureName { get; set; } = null!;

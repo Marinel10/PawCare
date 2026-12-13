@@ -14,7 +14,7 @@ speciesSelect.addEventListener("change", async function () {
 
     try {
         const response = await fetch(
-            `/api/PetsApi/GetBreeds?speciesId=${speciesId}`
+            `/api/PetsApi/GetPetBreeds?speciesId=${speciesId}`
         );
 
         if (!response.ok) {

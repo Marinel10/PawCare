@@ -1,16 +1,29 @@
 ﻿namespace PawCare.Controllers
 {
-    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc.Rendering;
+
     using PawCare.Services.Core.Contracts;
+
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
+
     using PawCare.Services.Data.Pet.Response;
+
     using PawCare.Services.Data.Procedure.Response;
+
+
     using PawCare.ViewModels.Appointment;
     using PawCare.ViewModels.Pet;
     using PawCare.ViewModels.Procedure;
+
+    
+    using static PawCare.GCommon.Messages.ErrorMessages.Appointment;
+    using static PawCare.GCommon.Messages.SuccessMessages.Appointment;
+    using static PawCare.GCommon.Constants.NotificationKeys;
+
+
     using PawCare.Web.Controllers;
 
     [Authorize]
@@ -126,8 +139,7 @@
 
             if (inputModel.StartTime <= DateTime.Now)
             {
-                ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime),
-                    "Start time must be in the future.");
+                ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime), StartTimeInPastMessage);
             }
 
 
@@ -146,7 +158,7 @@
 
             if (inputModel.PetId <= 0)
             {
-                ModelState.AddModelError(nameof(inputModel.PetId),"Please select a pet.");
+                ModelState.AddModelError(nameof(inputModel.PetId), PetRequiredMessage);
             }
 
 
@@ -164,19 +176,16 @@
             if (!isCreated)
             {
                 ModelState.AddModelError(string.Empty, "Unable to book appointment. Check the selected pet and dates.");
-                ModelState.AddModelError(nameof(inputModel.StartTime), 
-                    "The selected time is already booked. Please choose another available time.");
+                ModelState.AddModelError(nameof(inputModel.StartTime),  "The selected time is already booked. Please choose another available time.");
                 inputModel.Pets = await PetDropdownsAsync(userId);
                 inputModel.Procedures = await ProcedureDropdownsAsync();
                 return View(inputModel);
             }
 
-            TempData["SuccessMessage"] = "Appointment successfully added!";
+            TempData[SuccessMessage] = AppointmentCreatedMessage;
 
             return RedirectToAction(nameof(Index));
         }
-
-
 
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
@@ -210,7 +219,6 @@
         }
 
     
-
         [HttpPost]
         public async Task<IActionResult> Edit(int id, AppointmentEditInputModel inputModel)
         {
@@ -267,10 +275,14 @@
             }
 
 
-            TempData["SuccessMessage"] = "Appointment successfully updated!";
+            TempData[SuccessMessage] = AppointmentUpdatedMessage;
 
             return RedirectToAction(nameof(Details), new { id });
         }
+
+
+
+
 
         private async Task<IEnumerable<PetViewModel>> PetDropdownsAsync(string userId)
         {

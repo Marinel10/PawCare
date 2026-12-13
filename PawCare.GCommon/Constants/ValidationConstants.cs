@@ -29,6 +29,8 @@
             public const int BreakeStartHour = 13;
             public const int BreakeEndHour = 14;
             public const string AppointmentDateColumnType = "smalldatetime";
+
+            public const string AppointmentDisplayFormat = "{0:dd.MM.yyyy HH:mm}";
         }
 
         

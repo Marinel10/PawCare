@@ -1,23 +1,32 @@
 ﻿namespace PawCare.ViewModels.Appointment
 {
+    using System.ComponentModel.DataAnnotations;
+
     using PawCare.ViewModels.Pet;
     using PawCare.ViewModels.Procedure;
-    using System.ComponentModel.DataAnnotations;
+
+
+    using static PawCare.GCommon.Constants.ValidationConstants.Appointment;
+    using static PawCare.GCommon.Messages.ErrorMessages.Appointment;
 
     public class AppointmentCreateInputModel
     {
 
-        [Required(ErrorMessage = "Please select a pet.")]
+        [Required(ErrorMessage = PetRequiredMessage)]
         public int PetId { get; set; }
 
-        [Required]
+
+
+        [Required(ErrorMessage = StartTimeRequiredMessage)]
         [DataType(DataType.DateTime)]
         public DateTime StartTime { get; set; }
 
 
+        [StringLength(ReasonMax, ErrorMessage = ReasonMaxLengthMessage)]
         public string? Reason { get; set; }
 
-        [Required(ErrorMessage = "Please select a procedure.")]
+
+        [Required(ErrorMessage = ProcedureRequiredMessage)]
         public int ProcedureId { get; set; }
 
         
