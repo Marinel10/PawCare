@@ -8,22 +8,22 @@ namespace PawCare.Services.Core.Services
 {
     using Microsoft.EntityFrameworkCore;
     using PawCare.Data;
+    using PawCare.Data.Repository.Contracts;
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Data.Procedure.Response;
 
     public class ProcedureService : IProcedureService
     {
-        private readonly PawCareDbContext dbContext;
-
-        public ProcedureService(PawCareDbContext dbContext)
+        private readonly IProcedureRepository procedureRepository;
+        public ProcedureService(IProcedureRepository procedureRepository)
         {
-            this.dbContext = dbContext;
+            this.procedureRepository = procedureRepository;
         }
 
         public async Task<IEnumerable<GetAllProceduresResponseData>> GetAllProceduresAsync()
         {
-            return await dbContext.Procedures
-                .AsNoTracking()
+            return await procedureRepository
+                .AllAsNoTracking()
                 .OrderBy(p => p.Name)
                 .Select(p => new GetAllProceduresResponseData
                 {

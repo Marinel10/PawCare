@@ -2,6 +2,16 @@
 
 @{
     ViewData["Title"] = "Book Appointment";
+
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+
 }
 <div class="container py-5">
     <div class="row justify-content-center">
@@ -17,15 +27,24 @@
                         @* Pet dropdown*@
 
                         <div class="mb-3">
-                            <label asp-for="PetId" class="form-label">Pet</label>
+                            <label asp-for="PetId"
+                                   class="form-label fw-semibold">
+                                Pets
+                            </label>
+
                             <select asp-for="PetId"
                                     asp-items="@(new SelectList(Model.Pets, "Id", "Name"))"
                                     class="form-select">
-                                <option value="0">Select pet</option>
+                                <option value="">
+                                    Select pet  
+                                </option>
                             </select>
-                            <span asp-validation-for="PetId" class="text-danger"></span>
 
+                            <span asp-validation-for="PetId"
+                                  class="text-danger small"></span>
                         </div>
+
+
 
 
                         <div class="row g-3 mb-3">
@@ -67,16 +86,13 @@
                             </div>
 
 
-                           
 
+                            @* Procedures *@
                            
                             <div class="mb-4">
                                 <label asp-for="ProcedureId"
                                        class="form-label fw-semibold">
                                     Procedure
-                                    <span class="text-muted fw-normal small">
-                                        (optional)
-                                    </span>
                                 </label>
 
                                 <select asp-for="ProcedureId"
@@ -118,5 +134,8 @@
     <partial name="_ValidationScriptsPartial" />
 
     <script src="~/js/appointment-hours.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/notifications.js"
             asp-append-version="true"></script>
 }

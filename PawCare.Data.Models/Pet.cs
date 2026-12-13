@@ -3,16 +3,16 @@ namespace PawCare.Data.Models
 {
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
+    using PawCare.Data.Models.Contracts;
+    using PawCare.Data.Models.Enums;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-
-    using PawCare.Data.Models.Enums;
     using static PawCare.GCommon.Constants.ValidationConstants.Pet;
 
     /// <summary>
     /// Represents a pet in the veterinary clinic.
     /// </summary>
-    public class Pet
+    public class Pet : ISoftDeleteableEntity
     {
         /// <summary>
         /// Gets or sets the unique Id of the pet.

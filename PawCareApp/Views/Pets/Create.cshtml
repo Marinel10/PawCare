@@ -1,5 +1,16 @@
 ﻿@model PetAddInputModel
 
+@{
+    ViewData["Title"] = "Add Pet";
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+
+}
 
 <div class="pet-create-page">
     <div class="pet-create-card">
@@ -96,16 +107,7 @@
                           class="text-danger"></span>
                 </div>
 
-              <!-- 
-                <div class="col-md-6 d-flex align-items-end">
-                    <button type="submit"
-                            asp-action="LoadBreeds"
-                            formnovalidate
-                            class="btn btn-outline-primary w-100">
-                        Load Breeds
-                    </button>
-                </div>
-                -->
+            
                
                 @*  Breed Dropdown  *@
 
@@ -153,5 +155,8 @@
     <partial name="_ValidationScriptsPartial" />
 
     <script src="~/js/pet-breeds.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/notifications.js"
             asp-append-version="true"></script>
 }

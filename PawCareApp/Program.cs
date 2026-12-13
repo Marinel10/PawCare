@@ -3,8 +3,12 @@ namespace PawCare
     using Data;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.EntityFrameworkCore;
+    using PawCare.Data.Repository;
+    using PawCare.Data.Repository.Contracts;
+    using PawCare.Infrastructure.Extensions;
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Core.Services;
+
 
     public class Program
     {
@@ -14,8 +18,8 @@ namespace PawCare
 
             // Add services to the container.
             string connectionString = builder.Configuration
-                .GetConnectionString("SqlServerDev")
-                ?? throw new InvalidOperationException("Connection string 'SqlServerDev' not found.");
+                .GetConnectionString("SqlServerConnection")
+                ?? throw new InvalidOperationException("Connection string 'SqlServerConnection' not found.");
 
 
             builder.Services.AddDbContext<PawCareDbContext>(options =>
@@ -23,6 +27,13 @@ namespace PawCare
                 options.UseSqlServer(connectionString);             
             });
 
+
+
+            builder.Services.AutoRegisterRepositoryAssebmly(typeof(PawCareDbContext).Assembly);
+
+
+
+            //Service
             builder.Services.AddScoped<IPetService, PetService>();
             builder.Services.AddScoped<ISpeciesService, SpeciesService>();
             builder.Services.AddScoped<IBreedService, BreedService>();
@@ -34,12 +45,8 @@ namespace PawCare
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
 
-                options.SignIn.RequireConfirmedAccount = false;
+                ConfigureIdentityOptions(builder.Configuration, options);
 
-                options.Password.RequireDigit = false;
-                options.Password.RequireLowercase = false;
-                options.Password.RequireNonAlphanumeric = false;
-                options.Password.RequireUppercase = false;
 
             }).AddEntityFrameworkStores<PawCareDbContext>();
 
@@ -60,10 +67,15 @@ namespace PawCare
                 app.UseHsts();
             }
 
+
             app.UseHttpsRedirection();
             app.UseStaticFiles();
 
             app.UseRouting();
+
+
+            app.UseStatusCodePagesWithReExecute("/Home/Error", "?statusCode={0}");
+
 
             app.UseAuthentication();
             app.UseAuthorization();
@@ -78,6 +90,33 @@ namespace PawCare
             app.MapRazorPages();
 
             app.Run();
+        }
+
+        private static void ConfigureIdentityOptions(ConfigurationManager configuration, IdentityOptions options)
+        {
+            options.SignIn.RequireConfirmedAccount = configuration
+                .GetValue<bool>("IdentitySettings:SignIn:RequireConfirmedAccount");
+
+            options.Password.RequireDigit = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireDigit");
+
+            options.Password.RequireLowercase = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireLowercase");
+
+            options.Password.RequireUppercase = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireUppercase");
+
+            options.Password.RequireNonAlphanumeric = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireNonAlphanumeric");
+
+            options.Password.RequiredLength = configuration
+                .GetValue<int>("IdentitySettings:Password:RequiredLength");
+
+            options.Password.RequiredUniqueChars = configuration
+                .GetValue<int>("IdentitySettings:Password:RequiredUniqueChars");
+
+            options.User.RequireUniqueEmail = configuration
+                .GetValue<bool>("IdentitySettings:User:RequireUniqueEmail");
         }
     }
 }

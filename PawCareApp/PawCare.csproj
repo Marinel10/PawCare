@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PawCare.Infrastructure\PawCare.Infrastructure.csproj" />
     <ProjectReference Include="..\PawCare.Services.Core\PawCare.Services.Core.csproj" />
     <ProjectReference Include="..\PawCare.Services.Data\PawCare.Services.Data.csproj" />
     <ProjectReference Include="..\PawCare.ViewModels\PawCare.ViewModels.csproj" />

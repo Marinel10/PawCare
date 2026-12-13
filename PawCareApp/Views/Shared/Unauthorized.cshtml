@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Unauthorized";
+
+    ErrorViewModel error = new ErrorViewModel()
+    {
+        StatusCode = 401,
+        Label = "Authentication Required",
+        Title = "Let's get to know you first.",
+        Message = "Please sign in to continue your PawCare journey.",
+        Icon = "bi-person-lock",
+        RequestId = Context.TraceIdentifier
+    };
+}
+
+<partial name="_ErrorLayout" model="@error" />

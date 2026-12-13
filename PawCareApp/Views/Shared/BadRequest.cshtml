@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Bad Request";
+
+    ErrorViewModel error = new ErrorViewModel()
+    {
+        StatusCode = 400,
+        Label = "Bad Request",
+        Title = "Something doesn't look right.",
+        Message = "We couldn't process your request. Please check your information and try again.",
+        Icon = "bi-exclamation-triangle",
+        RequestId = Context.TraceIdentifier
+    };
+}
+
+<partial name="_ErrorLayout" model="@error" />

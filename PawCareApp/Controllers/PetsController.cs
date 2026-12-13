@@ -27,6 +27,7 @@
             this.breedService = breedService;
         }
 
+        
         [HttpGet]
         public async Task<IActionResult> Index()
         {
@@ -59,6 +60,7 @@
         }
 
 
+        
         [HttpGet]
         public async Task<IActionResult> Create()
         {
@@ -70,7 +72,8 @@
         }
 
 
-        [HttpPost]
+        // Load breed with button
+        /* [HttpPost]
         public async Task<IActionResult> LoadBreeds(PetAddInputModel inputModel)
         {
             inputModel.BreedId = null;
@@ -92,9 +95,10 @@
 
             return View("Create", inputModel);
         }
+        */
 
 
-
+        
         [HttpPost]
         public async Task<IActionResult> Create(PetAddInputModel inputModel)
         {
@@ -181,7 +185,7 @@
 
 
 
-
+        
         public async Task<IActionResult> Details(int id)
         {
             string? userId = GetUserId();
@@ -194,10 +198,26 @@
             GetPetDetailsResponseData? petData =
                 await petService.GetPetDetailsAsync(id, userId);
 
+
             if (petData == null)
             {
                 return NotFound();
             }
+
+
+            IEnumerable<PetAppointmentViewModel>? petAppointments =
+                petData.Appointments
+                 .Select(p => new PetAppointmentViewModel
+                 {
+                     Id = p.Id,
+                     StartTime = p.StartTime,
+                     EndTime  = p.EndTime,
+                     Status = p.Status
+                 })
+                .ToArray();
+
+
+           
 
             PetDetailsViewModel model = new PetDetailsViewModel
             {
@@ -207,12 +227,15 @@
                 BirthDate = petData.BirthDate,
                 PetImageUrl = petData.PetImageUrl,
                 SpeciesName = petData.SpeciesName,
-                BreedName = petData.BreedName
+                BreedName = petData.BreedName,
+
+               Appointments = petAppointments
             };
 
             return View(model);
         }
 
+        
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
@@ -247,6 +270,7 @@
         }
 
 
+       
         [HttpPost]
         public async Task<IActionResult> Edit(EditPetInputModel inputModel)
         {
@@ -319,7 +343,7 @@
             return RedirectToAction(nameof(Index));
         }
 
-        [Authorize]
+        
         [HttpGet]
         public async Task<IActionResult> Delete(int id)
         {
@@ -352,6 +376,8 @@
             return View(model);
         }
 
+
+       
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)

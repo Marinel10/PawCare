@@ -6,6 +6,7 @@ using System.Security.Claims;
 
 namespace PawCare.Controllers.Api
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class AppointmentApiController : ControllerBase
@@ -20,22 +21,29 @@ namespace PawCare.Controllers.Api
             this.procedureService = procedureService;
         }
 
-        // този метод повече е за Create
-
-        //  api/AppointmentApi/GetAvailableHours?date=2026-12-10
-
-        //Затова за Edit бих разширил метода с optional параметър:  int? appointmentId
 
         [HttpGet("[action]")]
-        public async Task<ActionResult<IEnumerable<string>>>GetAvailableHours(DateTime date)
+        [ProducesResponseType<IEnumerable<string>>(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IEnumerable<string>>>GetAvailableHours(DateTime date, int? appointmentId = null)
         {
+            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
             if (date == default)
             {
                 return BadRequest("Invalid appointment date.");
             }
 
+
+
             var hours = await appointmentService
-                .GetAvailableHoursAsync(date);
+                   .GetAvailableHoursAsync(date, userId, appointmentId);
 
             return Ok(hours);
         }
@@ -44,6 +52,10 @@ namespace PawCare.Controllers.Api
         [Authorize]
         [HttpPost("[action]/{id:int}")]
         [ValidateAntiForgeryToken]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> Cancel(int id)
         {
             string? userId = User.FindFirstValue(

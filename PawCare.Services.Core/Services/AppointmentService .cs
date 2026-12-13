@@ -1,48 +1,49 @@
-﻿
-namespace PawCare.Services.Core.Services
+﻿namespace PawCare.Services.Core.Services
 {
-    using Azure.Core;
+
     using Contracts;
     using Microsoft.EntityFrameworkCore;
     using PawCare.Data;
+
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
+    using PawCare.Data.Repository.Contracts;
+
     using PawCare.GCommon.Constants;
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
     using System.Collections.Generic;
 
+
     public class AppointmentService : IAppointmentService
     {
-        private readonly PawCareDbContext dbContext;
+        private readonly IAppointmentRepository appointmentRepository;
+        private readonly IPetRepository petRepository;
+        private readonly IProcedureRepository procedureRepository;
 
-        public AppointmentService(PawCareDbContext dbContext)
+        public AppointmentService(IAppointmentRepository appointmentRepository, IPetRepository petRepository, IProcedureRepository procedureRepository)
         {
-            this.dbContext = dbContext;
+            this.appointmentRepository = appointmentRepository;
+            this.petRepository = petRepository; 
+            this.procedureRepository = procedureRepository;
         }
 
         public async Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId)
         {
 
-
-            // тест и той се вика само от дадения клиент за момента
-            DateTime now = DateTime.Now;
-
-
             // Automatically complete finished appointments
-            await dbContext.Appointments
+            await appointmentRepository.All()
                 .Where(a =>
                     a.Pet.OwnerId == userId &&
                     a.Status == AppointmentStatus.Confirmed &&
-                    a.EndTime <= now)
+                    a.EndTime <= DateTime.Now)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(a => a.Status, AppointmentStatus.Completed));
            
 
 
             IEnumerable<GetAllAppointmentsResponseData> appointments =
-                await dbContext.Appointments
-                    .AsNoTracking()
+                await appointmentRepository.AllAsNoTracking()
                     .Where(a => a.Pet.OwnerId == userId)
                     .OrderBy(a => a.Status)
                     .ThenBy(a => a.StartTime)
@@ -73,8 +74,7 @@ namespace PawCare.Services.Core.Services
         {
 
             GetAppointmentDetailsResponseData? appointmentData =
-                await dbContext.Appointments
-                    .AsNoTracking()
+                await appointmentRepository.AllAsNoTracking()
                     .Where(a => a.Id == appointmentId &&
                                 a.Pet.OwnerId == userId)
                     .Select(a => new GetAppointmentDetailsResponseData()
@@ -101,8 +101,7 @@ namespace PawCare.Services.Core.Services
         public async Task<GetAppointmentForEditResponseData?> GetAppointmentForEditAsync(int appointmentId, string userId)
         {
             GetAppointmentForEditResponseData? appointmentData =
-                await dbContext.Appointments
-                    .AsNoTracking()
+                await appointmentRepository.AllAsNoTracking()
                     .Where(a => a.Id == appointmentId &&
                                 a.Pet.OwnerId == userId &&
                                 !a.Pet.IsDeleted &&
@@ -114,7 +113,10 @@ namespace PawCare.Services.Core.Services
                         PetId = a.PetId,
                         StartTime = a.StartTime,
                         EndTime = a.EndTime,
-                        Reason = a.Reason
+                        Reason = a.Reason,
+                        ProcedureId = a.AppointmentProcedure
+                            .Select(ap => ap.ProcedureId)
+                            .FirstOrDefault()
                     })
                     .FirstOrDefaultAsync();
 
@@ -124,7 +126,7 @@ namespace PawCare.Services.Core.Services
         public async Task<bool> CreateAsync(AddAppointmentRequestData request)
         {
 
-            bool petExists = await dbContext.Pets
+            bool petExists = await petRepository.AllAsNoTracking()
                 .AnyAsync(p => p.Id == request.PetId &&
                                p.OwnerId == request.OwnerId && !p.IsDeleted);
 
@@ -134,7 +136,7 @@ namespace PawCare.Services.Core.Services
                 return false;
             }
 
-            bool procedureExists = await dbContext.Procedures
+            bool procedureExists = await procedureRepository.AllAsNoTracking()
                 .AnyAsync(p => p.Id == request.ProcedureId);
 
             if (!procedureExists)
@@ -143,7 +145,7 @@ namespace PawCare.Services.Core.Services
             }
 
 
-            bool hourTaken = await dbContext.Appointments
+            bool hourTaken = await appointmentRepository.AllAsNoTracking()
                .AnyAsync(a =>
                             a.StartTime == request.StartTime &&
                             (a.Status == AppointmentStatus.Pending ||
@@ -186,8 +188,8 @@ namespace PawCare.Services.Core.Services
 
             try
             {
-                await dbContext.Appointments.AddAsync(newAppointment);
-                await dbContext.SaveChangesAsync();
+                await appointmentRepository.AddAsync(newAppointment);
+                await appointmentRepository.SaveChangesAsync();
 
                 return true;
             }
@@ -199,7 +201,7 @@ namespace PawCare.Services.Core.Services
         }
         public async Task<bool> EditAsync(EditAppointmentRequestData request)
         {
-            bool petExists = await dbContext.Pets
+            bool petExists = await petRepository.AllAsNoTracking()
                 .AnyAsync(p => p.Id == request.PetId &&
                                p.OwnerId == request.OwnerId &&
                                !p.IsDeleted);
@@ -211,7 +213,7 @@ namespace PawCare.Services.Core.Services
                 return false;
             }
 
-            bool hourTaken = await dbContext.Appointments
+            bool hourTaken = await appointmentRepository.AllAsNoTracking()
                 .AnyAsync(a =>
                            a.Id != request.Id &&
                            a.StartTime == request.StartTime &&
@@ -229,7 +231,7 @@ namespace PawCare.Services.Core.Services
             }
 
 
-            Appointment? appointment = await dbContext.Appointments
+            Appointment? appointment = await appointmentRepository.All()
                 .FirstOrDefaultAsync(a =>
                     a.Id == request.Id &&
                     a.Pet.OwnerId == request.OwnerId && !a.Pet.IsDeleted &&
@@ -258,7 +260,7 @@ namespace PawCare.Services.Core.Services
 
             try
             {
-                await dbContext.SaveChangesAsync();
+                await appointmentRepository.SaveChangesAsync();
 
                 return true;
             }
@@ -271,7 +273,7 @@ namespace PawCare.Services.Core.Services
 
         public async Task<bool> CancelAsync(int appointmentId, string userId)
         {
-            Appointment? appointment = await dbContext.Appointments
+            Appointment? appointment = await appointmentRepository.All()
                 .FirstOrDefaultAsync(a =>
                     a.Id == appointmentId &&
                     a.Pet.OwnerId == userId &&
@@ -288,7 +290,7 @@ namespace PawCare.Services.Core.Services
 
             try
             {
-                await dbContext.SaveChangesAsync();
+                await appointmentRepository.SaveChangesAsync();
 
                 return true;
             }
@@ -300,7 +302,9 @@ namespace PawCare.Services.Core.Services
         }
 
 
-        public async Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date)
+
+
+        public async Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date, string userId , int? appointmentId = null)
         {
 
             if (!IsWorkingDay(date))
@@ -312,9 +316,29 @@ namespace PawCare.Services.Core.Services
             DateTime end = date.Date.AddHours(18);
             DateTime now = DateTime.Now;
 
-            var bookedAppointments = await dbContext.Appointments
+            // Exclude the current appointment only if the user owns it.
+            if (appointmentId.HasValue)
+            {
+                bool canEdit = await appointmentRepository.AllAsNoTracking()
+                    .AnyAsync(a =>
+                        a.Id == appointmentId.Value &&
+                        a.Pet.OwnerId == userId &&
+                        !a.Pet.IsDeleted &&
+                        a.StartTime > now &&
+                        (a.Status == AppointmentStatus.Pending ||
+                         a.Status == AppointmentStatus.Confirmed));
+
+                if (!canEdit)
+                {
+                    return [];
+                }
+            }
+
+
+            var bookedAppointments = await appointmentRepository.AllAsNoTracking()
                 .AsNoTracking()
                 .Where(a =>
+                    a.Id != appointmentId &&
                     a.StartTime < end &&
                     a.EndTime > start &&
                     (a.Status == AppointmentStatus.Pending ||

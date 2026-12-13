@@ -1,0 +1,310 @@
+.error-page {
+    --error-bg: #f5faf9;
+    --error-accent: #147d79;
+    --error-heading: #183b3b;
+    --error-muted: #64748b;
+    --error-circle: #e1f1ed;
+    --error-border: #dbe9e5;
+    --error-button-text: #ffffff;
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    background: var(--error-bg);
+    border-radius: 24px;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+/* =========================
+   Header
+========================= */
+
+.error-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.error-brand {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--error-accent);
+}
+
+.error-brand-label {
+    color: var(--error-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* =========================
+   Content
+========================= */
+
+.error-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+/* =========================
+   Illustration
+========================= */
+
+.error-illustration {
+    position: relative;
+    width: min(100%, 340px);
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    isolation: isolate;
+    margin-bottom: 20px;
+}
+
+.error-circle {
+    position: absolute;
+    width: 235px;
+    height: 235px;
+    border-radius: 50%;
+    background: var(--error-circle);
+    z-index: -1;
+}
+
+.error-circle-secondary {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: var(--error-accent);
+    opacity: .15;
+    border-radius: 50%;
+    right: 12%;
+    top: 10%;
+}
+
+.error-decoration {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--error-accent);
+    opacity: .25;
+    border-radius: 50%;
+    left: 10%;
+    bottom: 20%;
+}
+
+.error-code {
+    font-size: clamp(90px, 15vw, 150px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -9px;
+    color: var(--error-accent);
+}
+
+.error-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10%;
+    font-size: 45px;
+    color: var(--error-accent);
+    transform: rotate(-15deg);
+}
+
+/* =========================
+   Typography
+========================= */
+
+.error-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--error-accent);
+    margin-bottom: 16px;
+}
+
+.error-title {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    color: var(--error-heading);
+    margin-bottom: 18px;
+}
+
+.error-message {
+    max-width: 490px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--error-muted);
+    margin-bottom: 32px;
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.error-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.error-btn-primary,
+.error-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .25s ease;
+}
+
+.error-btn-primary {
+    background: var(--error-accent);
+    color: var(--error-button-text);
+    border: 1px solid var(--error-accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+    .error-btn-primary:hover {
+        color: var(--error-button-text);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, .14);
+    }
+
+.error-btn-secondary {
+    background: transparent;
+    border: 1px solid var(--error-border);
+    color: var(--error-accent);
+}
+
+    .error-btn-secondary:hover {
+        color: var(--error-accent);
+        background: var(--error-circle);
+        transform: translateY(-3px);
+    }
+
+/* =========================
+   Request ID
+========================= */
+
+.error-request-id {
+    margin-top: 40px;
+    font-size: 10px;
+    color: var(--error-muted);
+    overflow-wrap: anywhere;
+}
+
+    .error-request-id code {
+        color: var(--error-muted);
+    }
+
+/* =========================
+   Footer
+========================= */
+
+.error-footer {
+    padding-top: 24px;
+    border-top: 1px solid var(--error-border);
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--error-muted);
+}
+
+/* =========================
+   500 - Premium Dark
+========================= */
+
+.error-500 {
+    --error-bg: #101e26;
+    --error-accent: #5eead4;
+    --error-heading: #f8fafc;
+    --error-muted: #94a3b8;
+    --error-circle: #17323a;
+    --error-border: #30434c;
+    --error-button-text: #10262a;
+}
+
+    .error-500 .error-circle {
+        background: transparent;
+        border: 1px solid #264149;
+        box-shadow: 0 0 0 25px #101e26, 0 0 0 26px #264149, 0 0 0 50px #101e26, 0 0 0 51px #264149;
+    }
+
+    .error-500 .error-code {
+        color: #17323a;
+        -webkit-text-stroke: 1.5px #5eead4;
+    }
+
+    .error-500 .error-icon {
+        font-size: 50px;
+        transform: none;
+        right: 8%;
+    }
+
+    .error-500 .error-btn-primary {
+        box-shadow: 0 8px 30px rgba(94, 234, 212, .1);
+    }
+
+/* =========================
+   Responsive
+========================= */
+
+@media (max-width: 576px) {
+
+    .error-page {
+        min-height: 75vh;
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .error-brand-label {
+        display: none;
+    }
+
+    .error-illustration {
+        height: 210px;
+    }
+
+    .error-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .error-code {
+        letter-spacing: -5px;
+    }
+
+    .error-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .error-btn-primary,
+    .error-btn-secondary {
+        width: 100%;
+    }
+
+    .error-footer {
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}

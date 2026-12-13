@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Internal Server Error";
+
+    ErrorViewModel error = new ErrorViewModel()
+    {
+        StatusCode = 500,
+        Label = "Internal Server Error",
+        Title = "A little technical hiccup.",
+        Message = "Something unexpected happened. Please try again in a moment.",
+        Icon = "bi-heart-pulse",
+        RequestId = Context.TraceIdentifier
+    };
+}
+
+<partial name="_ErrorLayout" model="@error" />

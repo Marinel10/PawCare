@@ -72,6 +72,8 @@
                         Upcoming Visits
                     </span>
 
+
+                    @* Count  *@ 
                     <h3>@upcoming</h3>
                 </div>
 
@@ -92,6 +94,8 @@
                         Completed Visits
                     </span>
 
+
+                    @* Count  *@ 
                     <h3>@completed</h3>
                 </div>
 
@@ -113,7 +117,9 @@
                         Cancelled Visits
                     </span>
 
-                    <h3>@cancelled</h3>
+
+                    @* Count  *@ 
+                    <h3>@cancelled </h3>
                 </div>
 
             </div>
@@ -151,6 +157,8 @@
 
         <div class="appointments-grid row g-4">
 
+            @* Appointments *@
+
             @foreach (var appointment in Model)
             {
                 <div class="col-md-6 col-xl-4">
@@ -159,25 +167,31 @@
 
                         <div class="appointment-card-content">
 
+                            @* Procedure name *@
                             <h5 class="appointment-card-title">
                                 @(appointment.ProcedureName)
                             </h5>
 
+
+                            @* Pet name *@
                             <div class="appointment-card-pet">
                                 <i class="bi bi-heart-pulse"></i>
                                 @appointment.PetName
                             </div>
 
+
+                            @* Appointment Start time *@
                             <div class="appointment-card-date">
                                 <i class="bi bi-calendar3"></i>
                                 @appointment.StartTime.ToString("dd MMM yyyy")
                             </div>
 
+
+
                             <div class="appointment-card-bottom">
 
                                 @{
-                                    // Add css class for Cancelled
-                                        // TO DO : others ....
+
                                     string status = "";
                                     if (appointment.Status.ToString().ToLower() == "cancelled")
                                     {
@@ -197,6 +211,8 @@
                                     }
                                 }
 
+
+                                @* Appointment Status *@ 
                                 <span class="appointment-card-status @status">
                                     @appointment.Status
                                 </span>

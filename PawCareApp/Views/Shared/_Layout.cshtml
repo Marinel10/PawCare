@@ -14,9 +14,13 @@
 
 </head>
 <body>
-    <header>
-        <partial name="_NavBar.cshtml" />
-    </header>
+    @if (ViewData["ShowNavbar"] as bool? != false)
+        {
+            <header>
+                <partial name="_NavBar.cshtml" />
+            </header>
+        }
+ 
 
         <main role="main" class="pb-3">
             @RenderBody()

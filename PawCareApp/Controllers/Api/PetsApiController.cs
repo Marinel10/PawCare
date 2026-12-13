@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PawCare.Services.Core.Contracts;
 using PawCare.Services.Data.Option;
@@ -8,6 +9,7 @@ using PawCare.ViewModels.Species;
 
 namespace PawCare.Controllers.Api
 {
+    [Authorize]
     [Route("api/[controller]")]
     [ApiController]
     public class PetsApiController : ControllerBase
@@ -24,6 +26,8 @@ namespace PawCare.Controllers.Api
         }
 
         [HttpGet("[action]")]
+        [ProducesResponseType<IEnumerable<BreedViewModel>>(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> GetBreeds(int speciesId)
         {
             bool isSpecieExist = speciesId > 0 && await speciesService.SpeciesExistsByIdAsync(speciesId);

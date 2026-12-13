@@ -1,0 +1,82 @@
+@model ErrorViewModel
+
+<div class="error-page error-@Model.StatusCode">
+
+    <div class="error-header">
+
+        <span class="error-brand">
+            PawCare.
+        </span>
+
+        <span class="error-brand-label">
+            Veterinary Clinic
+        </span>
+
+    </div>
+
+    <div class="error-content">
+
+        <div class="error-illustration">
+
+            <div class="error-circle"></div>
+
+            <div class="error-circle-secondary"></div>
+
+            <div class="error-decoration"></div>
+
+            <div class="error-code">
+                @Model.StatusCode
+            </div>
+
+            <i class="bi @Model.Icon error-icon"></i>
+
+        </div>
+
+        <span class="error-label">
+            @Model.Label
+        </span>
+
+        <h1 class="error-title">
+            @Model.Title
+        </h1>
+
+        <p class="error-message">
+            @Model.Message
+        </p>
+
+        <div class="error-actions">
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="error-btn-primary">
+
+                <i class="bi bi-house-door"></i>
+                Back to Home
+
+            </a>
+
+            <a asp-controller="Appointments"
+               asp-action="Index"
+               class="error-btn-secondary">
+
+                <i class="bi bi-calendar-check"></i>
+                Appointments
+
+            </a>
+
+        </div>
+
+        @if (Model.ShowRequestId)
+        {
+            <small class="error-request-id">
+                Request ID: <code>@Model.RequestId</code>
+            </small>
+        }
+
+    </div>
+
+    <div class="error-footer">
+        PAWCARE VETERINARY CLINIC · HERE FOR EVERY PAW
+    </div>
+
+</div>

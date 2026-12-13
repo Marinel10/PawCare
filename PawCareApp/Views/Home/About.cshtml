@@ -1,0 +1,144 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<div class="container py-5">
+
+    @* HERO *@
+    <div class="row align-items-center g-5 mb-5">
+        <div class="col-lg-7">
+
+            <span class="badge bg-info-subtle text-info
+                         rounded-pill px-3 py-2 mb-3">
+                <i class="bi bi-heart-pulse me-1"></i>
+                ABOUT PAWCARE
+            </span>
+
+            <h1 class="display-5 fw-bold mb-4">
+                Caring for Pets,
+                <span class="text-info">Caring for Families.</span>
+            </h1>
+
+            <p class="lead text-muted mb-4">
+                PawCare is a veterinary clinic management platform
+                designed to make pet healthcare more accessible,
+                organized, and convenient.
+            </p>
+
+            <p class="text-muted">
+                Our goal is to help pet owners manage their pets'
+                information, schedule veterinary appointments,
+                and stay connected with their clinic.
+            </p>
+
+            <a asp-controller="Appointments"
+               asp-action="Create"
+               class="btn btn-info rounded-pill px-4 py-2 mt-3">
+                <i class="bi bi-calendar-plus me-2"></i>
+                Book an Appointment
+            </a>
+
+        </div>
+
+        <div class="col-lg-5">
+            <div class="bg-info-subtle rounded-4 p-5 text-center">
+                <i class="bi bi-heart-pulse text-info"
+                   style="font-size: 7rem;"></i>
+
+                <h3 class="fw-bold mt-3">PawCare</h3>
+
+                <p class="text-muted mb-0">
+                    Every paw deserves care.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    @* MISSION *@
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Our Mission</h2>
+
+        <p class="text-muted mx-auto"
+           style="max-width: 650px;">
+            To provide a simple and reliable way for pet owners
+            to organize veterinary care and keep their pets
+            healthy and happy.
+        </p>
+    </div>
+
+    @* FEATURES *@
+    <div class="row g-4 mb-5">
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center">
+
+                    <i class="bi bi-heart text-info fs-1"></i>
+
+                    <h5 class="fw-bold mt-3">Pet Profiles</h5>
+
+                    <p class="text-muted mb-0">
+                        Manage your pets' information in one
+                        convenient place.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center">
+
+                    <i class="bi bi-calendar-check text-info fs-1"></i>
+
+                    <h5 class="fw-bold mt-3">Easy Appointments</h5>
+
+                    <p class="text-muted mb-0">
+                        Book, edit, and manage veterinary
+                        appointments with ease.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4 text-center">
+
+                    <i class="bi bi-clipboard2-pulse text-info fs-1"></i>
+
+                    <h5 class="fw-bold mt-3">Veterinary Services</h5>
+
+                    <p class="text-muted mb-0">
+                        Explore veterinary procedures and
+                        choose the care your pet needs.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    @* CALL TO ACTION *@
+    <div class="bg-info-subtle rounded-4 p-5 text-center">
+
+        <h2 class="fw-bold mb-3">
+            Your Pet's Health Matters
+        </h2>
+
+        <p class="text-muted mb-4">
+            Start managing your pet's veterinary care with PawCare.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Contact"
+           class="btn btn-info rounded-pill px-4">
+            Contact Us
+        </a>
+
+    </div>
+
+</div>

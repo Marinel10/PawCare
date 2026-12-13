@@ -6,6 +6,8 @@
 
     public class AppointmentCreateInputModel
     {
+
+        [Required(ErrorMessage = "Please select a pet.")]
         public int PetId { get; set; }
 
         [Required]
@@ -15,6 +17,7 @@
 
         public string? Reason { get; set; }
 
+        [Required(ErrorMessage = "Please select a procedure.")]
         public int ProcedureId { get; set; }
 
         
