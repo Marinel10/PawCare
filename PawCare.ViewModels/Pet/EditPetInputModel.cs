@@ -1,31 +1,38 @@
 ﻿namespace PawCare.ViewModels.Pet
 {
+    using System.ComponentModel.DataAnnotations;
 
     using PawCare.ViewModels.Breed;
     using PawCare.ViewModels.Species;
-    using System.ComponentModel.DataAnnotations;
+
     using static PawCare.GCommon.Constants.ValidationConstants.Pet;
+    using static PawCare.GCommon.Messages.ErrorMessages.Pet;
 
     public class EditPetInputModel
     {
-        [Required]
+
+        [Required(ErrorMessage = PetNotFoundMessage)]
         public int Id { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = NameRequiredMessage)]
         [StringLength(NameMax, MinimumLength = NameMin)]
         public string Name { get; set; } = null!;
 
-        [Required(ErrorMessage = "Please select a gender.")]
+        [Required(ErrorMessage = GenderRequiredMessage)]
         public int Gender { get; set; }
 
-        [Required(ErrorMessage = "Please enter a birth date.")]
+        [Required(ErrorMessage = BirthDateRequiredMessage)]
         [DataType(DataType.Date)]
         public DateTime? BirthDate { get; set; }
 
-        [StringLength(PetImageUrlMax)]
-        [Url(ErrorMessage = "Please enter a valid image URL.")]
+        [StringLength(PetImageUrlMax,ErrorMessage = ImageUrlMaxLengthMessage)]
+        [Url(ErrorMessage = InvalidImageUrlMessage)]
         public string? PetImageUrl { get; set; }
+
+
+        [Required(ErrorMessage = SpeciesRequiredMessage)]
         public int SpeciesId { get; set; }
+
 
         public int? BreedId { get; set; }
 

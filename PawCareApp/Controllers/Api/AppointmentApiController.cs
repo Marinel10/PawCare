@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using PawCare.Services.Core.Contracts;
-using System.Security.Claims;
-
-namespace PawCare.Controllers.Api
+﻿namespace PawCare.Controllers.Api
 {
+    using Microsoft.AspNetCore.Authorization;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.AspNetCore.Mvc;
+
+    using System.Security.Claims;
+
+    using PawCare.Services.Core.Contracts;
+
+
     [Authorize]
     [Route("api/[controller]")]
     [ApiController]
@@ -68,6 +71,7 @@ namespace PawCare.Controllers.Api
 
             bool isCancelled =
                 await appointmentService.CancelAsync(id, userId);
+
 
             if (!isCancelled)
             {

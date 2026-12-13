@@ -1,17 +1,24 @@
 ﻿namespace PawCare.Controllers
 {
-    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
+    using PawCare.Web.Controllers;
+    using Microsoft.AspNetCore.Authorization;
+    using System.Security.Claims;
+
+
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Data.Option;
     using PawCare.Services.Data.Pet.Request;
     using PawCare.Services.Data.Pet.Response;
+
     using PawCare.ViewModels.Breed;
     using PawCare.ViewModels.Pet;
     using PawCare.ViewModels.Species;
-    using PawCare.Web.Controllers;
-    using System.Security.Claims;
+
+    using static PawCare.GCommon.Constants.NotificationKeys;
     using static PawCare.GCommon.Constants.ValidationConstants;
+    using static PawCare.GCommon.Messages.ErrorMessages.Pet;
+    using static PawCare.GCommon.Messages.SuccessMessages.Pet;
 
     [Authorize] 
     public class PetsController : BaseController
@@ -114,16 +121,14 @@
 
             if (!isValidBirthDate)
             {
-                ModelState.AddModelError(
-                    nameof(inputModel.BirthDate),
-                    "Enter a valid birth date.");
+                ModelState.AddModelError( nameof(inputModel.BirthDate), BirthDateRequiredMessage);
             }
 
             bool validSpecies = await speciesService.SpeciesExistsByIdAsync(inputModel.SpeciesId);
 
             if (!validSpecies || inputModel.SpeciesId <= 0)
             {
-                ModelState.AddModelError(nameof(inputModel.SpeciesId), "Please select an existing species.");
+                ModelState.AddModelError(nameof(inputModel.SpeciesId), SpeciesRequiredMessage);
             }
 
 
@@ -135,9 +140,7 @@
 
                 if (!validBreed)
                 {
-                    ModelState.AddModelError(
-                        nameof(inputModel.BreedId),
-                        "This breed does not belong to the selected species.");
+                    ModelState.AddModelError(nameof(inputModel.BreedId), BreedRequiredMessage);
                 }
             }
 
@@ -178,7 +181,7 @@
                 return View(inputModel);
             }
 
-            TempData["SuccessMessage"] = "Pet successfully added!";
+            TempData[SuccessMessage] = PetCreatedMessage;
 
             return RedirectToAction(nameof(Index));
         }
@@ -274,18 +277,18 @@
         [HttpPost]
         public async Task<IActionResult> Edit(EditPetInputModel inputModel)
         {
-            if (!IsUserAuthenticated())
+            string? userId = GetUserId();
+
+
+            if (!IsUserAuthenticated() || userId == null)
             {
                 return Challenge();
             }
 
-            string? userId = GetUserId();
 
             if (inputModel.BirthDate.HasValue && !ValidateBirthDate(inputModel.BirthDate))
             {
-                ModelState.AddModelError(
-                    nameof(inputModel.BirthDate),
-                    "Enter a valid birth date.");
+                ModelState.AddModelError(nameof(inputModel.BirthDate), BirthDateRequiredMessage);
             }
 
             bool validSpecies = inputModel.SpeciesId > 0 &&
@@ -293,9 +296,7 @@
 
             if (!validSpecies)
             {
-                ModelState.AddModelError(
-                    nameof(inputModel.SpeciesId),
-                    "Please select an existing species.");
+                ModelState.AddModelError(nameof(inputModel.SpeciesId), SpeciesRequiredMessage);
             }
 
             if (validSpecies && inputModel.BreedId.HasValue &&
@@ -303,9 +304,7 @@
                     inputModel.BreedId.Value,
                     inputModel.SpeciesId))
             {
-                ModelState.AddModelError(
-                    nameof(inputModel.BreedId),
-                    "This breed does not belong to the selected species.");
+                ModelState.AddModelError(nameof(inputModel.BreedId),BreedRequiredMessage);
             }
 
             if (!ModelState.IsValid)
@@ -338,7 +337,7 @@
                 return NotFound();
             }
 
-            TempData["SuccessMessage"] = "Pet successfully updated!";
+            TempData[SuccessMessage] = PetUpdatedMessage;
 
             return RedirectToAction(nameof(Index));
         }
@@ -396,7 +395,7 @@
                 return NotFound();
             }
 
-            TempData["SuccessMessage"] = "Appointment successfully Deleted!";
+            TempData[SuccessMessage] = PetDeletedMessage;
 
             return RedirectToAction(nameof(Index));
         }

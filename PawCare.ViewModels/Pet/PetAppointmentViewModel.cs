@@ -1,13 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace PawCare.ViewModels.Pet
+﻿namespace PawCare.ViewModels.Pet
 {
+
+    using System.ComponentModel.DataAnnotations;
+
+    using static PawCare.GCommon.Constants.ValidationConstants.Pet;
+    using static PawCare.GCommon.Messages.ErrorMessages.Pet;
+
+
     public class PetAppointmentViewModel
     {
+
         public int Id { get; set; }
 
         public DateTime StartTime { get; set; }
