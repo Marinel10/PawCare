@@ -1,12 +1,10 @@
 namespace PawCare
 {
-    using PawCare.Infrastructure.Extensions;
-
-
-    using Microsoft.EntityFrameworkCore;
-    using Microsoft.AspNetCore.Identity;
     using Data;
-
+    using Microsoft.AspNetCore.Identity;
+    using Microsoft.CodeAnalysis.CSharp.Syntax;
+    using Microsoft.EntityFrameworkCore;
+    using PawCare.Infrastructure.Extensions;
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Core.Services;
 
@@ -102,7 +100,7 @@ namespace PawCare
             app.MapRazorPages();
 
 
-            app.AddDefaultRoles();
+            app.AddDefaultRoles(app.Configuration);
 
 
             app.Run();
