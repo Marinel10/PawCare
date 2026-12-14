@@ -1,10 +1,14 @@
 
 namespace PawCare.Controllers
 {
-    using Microsoft.AspNetCore.Authorization;
+
     using Microsoft.AspNetCore.Mvc;
-    using PawCare.ViewModels;
+    using Microsoft.AspNetCore.Authorization;
+
     using System.Diagnostics;
+
+    using PawCare.ViewModels;
+
 
     public class HomeController : Controller
     {

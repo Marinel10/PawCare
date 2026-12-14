@@ -1,18 +1,23 @@
 ﻿namespace PawCare.Services.Core.Services
 {
 
-    using Contracts;
+    using System.Collections.Generic;
     using Microsoft.EntityFrameworkCore;
-    using PawCare.Data;
+
 
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
+
     using PawCare.Data.Repository.Contracts;
 
     using PawCare.GCommon.Constants;
-    using PawCare.Services.Data.Appointment.Request;
-    using PawCare.Services.Data.Appointment.Response;
-    using System.Collections.Generic;
+
+
+    using Contracts;
+
+    using Data.Appointment.Response;
+    using Data.Appointment.Request;
+
 
 
     public class AppointmentService : IAppointmentService

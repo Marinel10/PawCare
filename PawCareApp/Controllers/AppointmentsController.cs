@@ -263,8 +263,7 @@
 
                 ModelState.AddModelError(string.Empty, "Unable to edit appointment. Check ownership, status and dates.");
                 
-                ModelState.AddModelError(nameof(inputModel.StartTime),
-                     "The selected time is already booked. Please choose another available time.");
+                ModelState.AddModelError(nameof(inputModel.StartTime), TimeUnavailableMessage);
 
 
                 inputModel.Pets = await PetDropdownsAsync(userId);
@@ -322,11 +321,9 @@
         {
             if (startTime.HasValue && startTime.Value <= DateTime.Now)
             {
-                ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime),
-                    "Start time must be in the future.");
+                ModelState.AddModelError(nameof(AppointmentCreateInputModel.StartTime),StartTimeInPastMessage);
 
-                ModelState.AddModelError(nameof(AppointmentEditInputModel.StartTime),
-                "Start time must be in the future.");
+                ModelState.AddModelError(nameof(AppointmentEditInputModel.StartTime), StartTimeInPastMessage);
             }
         }
     }
