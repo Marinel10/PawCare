@@ -51,6 +51,7 @@
 
             public const string TimeUnavailableMessage = "The selected time is unavailable.";
 
+
             public const string InvalidStatusMessage = "Invalid appointment status.";
 
             public const string StatusUpdateFailedMessage = "Appointment status could not be updated.";

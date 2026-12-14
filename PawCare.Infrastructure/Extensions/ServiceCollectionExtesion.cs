@@ -1,13 +1,15 @@
 ﻿namespace PawCare.Infrastructure.Extensions
 {
     using Microsoft.AspNetCore.Mvc.Diagnostics;
+    using System.Security.AccessControl;
+
     using Microsoft.Extensions.DependencyInjection;
+    using System.Reflection;
+
 
     using PawCare.Data.Repository.Common;
     using PawCare.Data.Repository.Contracts.Common;
-    using System.Reflection;
 
-    using System.Security.AccessControl;
 
     public static class ServiceCollectionExtesion
     {
@@ -46,6 +48,8 @@
 
             return servicecollection;
         }
+
+
 
     }
 }

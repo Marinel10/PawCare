@@ -1,15 +1,19 @@
-﻿
-namespace PawCare.Services.Core.Services
+﻿namespace PawCare.Services.Core.Services
 {
-    using Contracts;
-    using Data.Pet.Response;
+    using System.Collections.Generic;
     using Microsoft.EntityFrameworkCore;
-    using PawCare.Data;
+
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
+
     using PawCare.Data.Repository.Contracts;
-    using PawCare.Services.Data.Pet.Request;
-    using System.Collections.Generic;
+
+
+    using Contracts;
+
+    using Data.Pet.Response;
+    using Data.Pet.Request;
+
     using static GCommon.Constants.ApplicationConstatns;
 
     public class PetService : IPetService
@@ -21,6 +25,9 @@ namespace PawCare.Services.Core.Services
 
             this.petRepository = petRepository;
         }
+
+
+
         public async Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsAsync()
         {
             IEnumerable<GetAllPetsResponseData> allPetsResponse = await petRepository.AllWithDeletedAsNoTracking()
@@ -40,6 +47,7 @@ namespace PawCare.Services.Core.Services
 
             return allPetsResponse;
         }
+
 
 
         public async Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId)
@@ -62,6 +70,8 @@ namespace PawCare.Services.Core.Services
 
             return pets;
         }
+
+
 
         public async Task<bool> CreateAsync(AddPetRequestData request)
         {
@@ -91,6 +101,7 @@ namespace PawCare.Services.Core.Services
            
             return false;
         }
+
 
 
         public async Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId)
@@ -130,6 +141,8 @@ namespace PawCare.Services.Core.Services
             return petDetailsAsync;
         }
 
+
+
         public async Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId)
         {
 
@@ -151,6 +164,8 @@ namespace PawCare.Services.Core.Services
 
             return petForEditResponseData;
         }
+
+
 
         public async Task<bool> EditAsync(EditPetRequestData request)
         {

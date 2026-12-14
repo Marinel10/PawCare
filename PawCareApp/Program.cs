@@ -1,11 +1,12 @@
 namespace PawCare
 {
-    using Data;
-    using Microsoft.AspNetCore.Identity;
-    using Microsoft.EntityFrameworkCore;
-    using PawCare.Data.Repository;
-    using PawCare.Data.Repository.Contracts;
     using PawCare.Infrastructure.Extensions;
+
+
+    using Microsoft.EntityFrameworkCore;
+    using Microsoft.AspNetCore.Identity;
+    using Data;
+
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Core.Services;
 
@@ -46,13 +47,18 @@ namespace PawCare
 
 
 
-            builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+            builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
             {
 
                 ConfigureIdentityOptions(builder.Configuration, options);
 
 
-            }).AddEntityFrameworkStores<PawCareDbContext>();
+            }).AddRoles<IdentityRole>()
+              .AddUserManager<UserManager<IdentityUser>>()
+              .AddSignInManager<SignInManager<IdentityUser>>()
+              .AddDefaultTokenProviders()
+              .AddDefaultUI()
+              .AddEntityFrameworkStores<PawCareDbContext>();
 
 
 
@@ -94,6 +100,10 @@ namespace PawCare
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
             app.MapRazorPages();
+
+
+            app.AddDefaultRoles();
+
 
             app.Run();
         }

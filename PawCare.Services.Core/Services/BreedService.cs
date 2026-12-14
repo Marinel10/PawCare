@@ -2,9 +2,11 @@
 {
 
     using Microsoft.EntityFrameworkCore;
-    using Microsoft.Extensions.Logging;
-    using PawCare.Data;
+
+
     using PawCare.Data.Repository.Contracts;
+
+
     using PawCare.Services.Core.Contracts;
     using PawCare.Services.Data.Option;
 
