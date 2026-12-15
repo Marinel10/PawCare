@@ -6,7 +6,7 @@ namespace PawCare.GCommon.Constants
     {
 
         public const string UserRoleName = "User";
-
+        public const string AdminRoleName = "Admin";
 
 
         public const string DefaultMalePetImageUrl = "/img/default-pet-male-image.png";

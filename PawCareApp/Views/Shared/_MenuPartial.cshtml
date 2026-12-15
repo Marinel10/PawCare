@@ -1,4 +1,7 @@
-﻿@{
+﻿@using static PawCare.GCommon.Constants.ApplicationConstatns;
+
+
+@{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var action = ViewContext.RouteData.Values["action"]?.ToString();
 }
@@ -46,5 +49,125 @@
             Contact
         </a>
     </li>
+
+
+
+    @if (User.IsInRole(AdminRoleName))
+    {
+        <li class="nav-item dropdown">
+
+            <a class="nav-link dropdown-toggle"
+               href="#"
+               id="adminDropdown"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">
+
+                <i class="bi bi-shield-check me-1"></i>
+                Admin
+
+            </a>
+
+            <ul class="dropdown-menu"
+                aria-labelledby="adminDropdown">
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        <i class="bi bi-speedometer2 me-2"></i>
+                        Dashboard
+
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider" /></li>
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="User"
+                       asp-action="Index">
+
+                        <i class="bi bi-people me-2"></i>
+                        Manage Users
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="Veterinarian"
+                       asp-action="Index">
+
+                        <i class="bi bi-person-badge me-2"></i>
+                        Manage Veterinarians
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="Pet"
+                       asp-action="Index">
+
+                        <i class="bi bi-heart me-2"></i>
+                        Manage Pets
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="Appointment"
+                       asp-action="Index">
+
+                        <i class="bi bi-calendar-check me-2"></i>
+                        Manage Appointments
+
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item"
+                       asp-area="Admin"
+                       asp-controller="Procedure"
+                       asp-action="Index">
+
+                        <i class="bi bi-clipboard2-pulse me-2"></i>
+                        Manage Procedures
+
+                    </a>
+                </li>
+
+                <li><hr class="dropdown-divider" /></li>
+
+                <li>
+                    <a class="dropdown-item text-danger"
+                       asp-area="Admin"
+                       asp-controller="Emergency"
+                       asp-action="Index">
+
+                        <i class="bi bi-heart-pulse me-2"></i>
+                        Emergency Requests
+
+                    </a>
+                </li>
+
+            </ul>
+        </li>
+    }
+
+
+    @* TEST *@
+
+
+
+
 
 </ul>
