@@ -25,5 +25,14 @@
 
             public const string StatusUpdatedMessage = "Appointment status successfully updated.";
         }
+
+        public static class UserManagement
+        {
+            public const string RoleAssignedSuccessfully = "The role was successfully assigned to the user.";
+            
+            public const string RoleRemovedSuccessfully = "The role was successfully removed from the user.";
+
+            public const string UserDeletedSuccessfully = "The user was successfully deleted.";
+        }
     }
 }

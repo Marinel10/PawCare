@@ -66,6 +66,29 @@
             public const string PastAppointmentMessage =  "Past appointments cannot be modified.";
         }
 
+        public static class UserManagement
+        {
+            public const string InvalidInput = "Invalid user or role data.";
+
+            public const string UserNotFound = "The selected user was not found.";
+
+            public const string RoleNotFound =  "The selected role does not exist.";
+
+            public const string UserAlreadyInRole =  "The user is already assigned to this role.";
+
+            public const string RoleAssignmentFailed = "An error occurred while assigning the role.";
+
+            public const string AdminAccountProtected = "Administrator accounts cannot be modified.";
+
+            public const string UserNotInRole = "The user is not assigned to this role.";
+
+            public const string RoleRemovalFailed =  "An error occurred while removing the role.";
+
+            public const string DefaultRoleCannotBeRemoved = "The User role cannot be removed when it is the user's only role.";
+
+            public const string UserDeletionFailed = "An error occurred while deleting the user.";
+        }
+
         public const string GeneralErrorMessage = "An unexpected error occurred. Please try again later.";
     }
 }

@@ -51,5 +51,12 @@
 
             public const string MedicalRecordDateColumnType = "smalldatetime";
         }
+
+        public static class UserRole
+        {
+            public const int IdentityUserIdMaxLength = 450;
+            public const int IdentityUserRoleNameMaxLength = 255;
+
+        }
     }
 }
