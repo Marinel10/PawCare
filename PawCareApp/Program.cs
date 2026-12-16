@@ -90,8 +90,11 @@ namespace PawCare
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.UseAdminHomePageRedirect("/Admin/Home");
+
             // API Controllers
             app.MapControllers();
+
 
             // MVC Controllers
             app.MapControllerRoute(
