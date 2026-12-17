@@ -6,18 +6,17 @@ namespace PawCare.Areas.Admin.Controllers
     using Microsoft.EntityFrameworkCore;
 
     using PawCareApp.Data.Seeding.Utilities;
-
-
-    using PawCare.Areas.Admin.ViewModels;
     using PawCare.GCommon.Messages;
 
-
-
-    using static PawCare.GCommon.Constants.ApplicationConstatns;
 
     using static PawCare.GCommon.Constants.NotificationKeys;
     using static PawCare.GCommon.Messages.ErrorMessages.UserManagement;
     using static PawCare.GCommon.Messages.SuccessMessages.UserManagement;
+
+
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
+
+    using PawCare.Areas.Admin.ViewModels.UserManagment;
 
     public class UserManagementController : BaseAdminController
     {

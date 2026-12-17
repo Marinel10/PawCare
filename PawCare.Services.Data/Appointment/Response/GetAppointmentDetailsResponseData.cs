@@ -20,5 +20,7 @@ namespace PawCare.Services.Data.Appointment.Response
         public string Status { get; set; } = null!;
 
         public string ProcedureName { get; set; } = null!;
+
+        public string OwnerEmail { get; set; } = null!;
     }
 }

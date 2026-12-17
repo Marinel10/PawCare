@@ -1,0 +1,349 @@
+﻿@model IEnumerable<AppointmentManagementEntryViewModel>
+
+@{
+    ViewData["Title"] = "Clinic Schedule";
+
+    DateTime selectedDate =
+        ViewData["SelectedDate"] is DateTime date
+            ? date
+            : DateTime.Today;
+
+    int dayOffset = ((int)selectedDate.DayOfWeek + 6) % 7;
+
+    DateTime weekStart = selectedDate.AddDays(-dayOffset);
+
+
+    int confirmed = Model.Count(a => a.Status == "Confirmed");
+    int completed = Model.Count(a => a.Status == "Completed");
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+}
+
+<div class="schedule-page">
+    <div class="schedule-container">
+
+    @* HEADER *@
+        <div class="schedule-header">
+
+            <div class="schedule-header-icon">
+                <i class="bi bi-calendar-week"></i>
+            </div>
+
+            <div>
+                <h1>Clinic Schedule</h1>
+
+                <p>Manage daily veterinary appointments.</p>
+            </div>
+
+        </div>
+
+    @* CALENDAR NAVIGATION *@
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between
+                        align-items-center mb-4">
+
+                <a asp-action="Index"
+                   asp-route-date="@selectedDate.AddDays(-1).ToString("yyyy-MM-dd")"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-chevron-left"></i>
+
+                </a>
+
+                <div class="text-center">
+
+                    <h4 class="fw-bold mb-1">
+                        @selectedDate.ToString("dd MMMM yyyy")
+                    </h4>
+
+                    <span class="text-muted">
+                        @selectedDate.ToString("dddd")
+                    </span>
+
+                </div>
+
+                <a asp-action="Index"
+                   asp-route-date="@selectedDate.AddDays(1).ToString("yyyy-MM-dd")"
+                   class="btn btn-outline-secondary">
+
+                    <i class="bi bi-chevron-right"></i>
+
+                </a>
+
+            </div>
+
+            @* WEEK DAYS *@
+                <div class="schedule-week">
+
+                    @for (int i = 0; i < 7; i++)
+                    {
+                        DateTime currentDay = weekStart.AddDays(i);
+
+                        bool isSelected = currentDay == selectedDate;
+                        bool isToday = currentDay == DateTime.Today;
+
+                        <form method="get" asp-action="Index">
+
+                            <input type="hidden"
+                                   name="date"
+                                   value="@currentDay.ToString("yyyy-MM-dd")" />
+
+                            <button type="submit"
+                                    class="schedule-day @(isSelected ? "selected" : "")">
+
+                                <span class="schedule-day-name">
+                                    @currentDay.ToString("ddd")
+                                </span>
+
+                                <span class="schedule-day-number">
+                                    @currentDay.Day
+                                </span>
+
+                            </button>
+
+                        </form>
+                    }
+
+                </div>
+
+            @* DATE PICKER *@
+            <form method="get"
+                  asp-action="Index"
+                  class="d-flex justify-content-center
+                         align-items-center gap-2 mt-4">
+
+                <input type="date"
+                       name="date"
+                       value="@selectedDate.ToString("yyyy-MM-dd")"
+                       class="form-control w-auto" />
+
+                <button type="submit"
+                        class="btn btn-outline-success">
+                    Go
+                </button>
+
+                <a asp-action="Index"
+                   asp-route-date="@DateTime.Today.ToString("yyyy-MM-dd")"
+                   class="btn btn-light">
+                    Today
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    @* STATISTICS *@
+        <div class="row g-3 mb-4">
+
+            <div class="col-6">
+                <div class="schedule-stat">
+
+                    <div class="schedule-stat-icon stat-blue">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Daily Appointments</span>
+                        <h3>@confirmed</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-6">
+                <div class="schedule-stat">
+
+                    <div class="schedule-stat-icon stat-green">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <span>Completed</span>
+                        <h3>
+                            @completed
+                        </h3>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    @* DAILY SCHEDULE *@
+    <h4 class="fw-bold mb-4">
+        Daily Schedule
+    </h4>
+
+    @foreach (var appointment in Model)
+    {
+        string statusClass = appointment.Status switch
+        {
+            "Confirmed" => "schedule-confirmed",
+            "Pending" => "schedule-pending",
+            "Completed" => "schedule-completed",
+            "Cancelled" => "schedule-cancelled",
+            _ => "schedule-default"
+        };
+
+        <div class="schedule-entry mb-3">
+
+            @* TIME *@
+            <div class="schedule-time">
+
+                <span class="fw-bold fs-5">
+                    @appointment.StartTime.ToString("HH:mm")
+                </span>
+
+                <span class="text-muted small">
+                    @appointment.EndTime.ToString("HH:mm")
+                </span>
+
+            </div>
+
+            @* APPOINTMENT CARD *@
+            <div class="card schedule-card @statusClass
+                            shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                                    align-items-center flex-wrap gap-3">
+
+                        <div class="d-flex align-items-center gap-3">
+
+                            <div class="bg-success bg-opacity-10
+                                            rounded-3 p-3">
+
+                                <i class="bi bi-heart-pulse
+                                              fs-3 text-success"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h5 class="fw-bold mb-1">
+                                    @appointment.PetName
+                                </h5>
+
+                                <span class="text-muted small">
+                                    @appointment.OwnerEmail
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <span class="schedule-status">
+                            @appointment.Status
+                        </span>
+
+                    </div>
+
+                    <div class="mt-3">
+
+                        <i class="bi bi-clipboard2-pulse
+                                      text-muted me-2"></i>
+
+                        @appointment.ProcedureName
+
+                    </div>
+
+                    @* APPOINTMENT ACTIONS *@
+                    <div class="schedule-actions border-top pt-3 mt-3">
+
+                        @* DETAILS *@
+                            <form method="get"
+                                  asp-action="Details"
+                                  class="m-0">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@appointment.Id" />
+
+                                <button type="submit"
+                                        class="btn schedule-btn-details">
+
+                                    <i class="bi bi-eye me-1"></i>
+                                    Details
+
+                                </button>
+
+                            </form>
+
+                        @if (appointment.StartTime > DateTime.Now &&
+                                            appointment.Status != "Cancelled" &&
+                                            appointment.Status != "Completed")
+                        {
+
+                            @* CANCEL *@
+                            <form method="post"
+                                      asp-area="Admin"
+                                  asp-controller="AppointmentManagement"
+                                  asp-action="Cancel"
+                                  asp-route-id="@appointment.Id"
+                                  class="m-0"
+                                  onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+                                <button type="submit"
+                                            class="btn schedule-btn-cancel">
+
+                                    <i class="bi bi-x-circle me-1"></i>
+                                    Cancel
+
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    @* EMPTY STATE *@
+    @if (!Model.Any())
+    {
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body text-center py-5">
+
+                <i class="bi bi-calendar-check display-4
+                              text-muted"></i>
+
+                <h5 class="fw-bold mt-3">
+                    No appointments scheduled
+                </h5>
+
+                <p class="text-muted mb-0">
+                    There are no appointments for the selected date.
+                </p>
+
+            </div>
+
+        </div>
+    }
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+}

@@ -1,4 +1,4 @@
-﻿namespace PawCare.Areas.Admin.ViewModels
+﻿namespace PawCare.Areas.Admin.ViewModels.UserManagment
 {
     public class UserManagementEntryViewModel
     {

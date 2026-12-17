@@ -6,9 +6,11 @@
 
     public interface IAppointmentService
     {
+        Task<IEnumerable<GetAllAppointmentsResponseData>>GetAppointmentsAsync(DateTime? date = null);
+
         Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId);
 
-        Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId);
+        Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId, bool isAdmin = false);
 
         Task<GetAppointmentForEditResponseData?> GetAppointmentForEditAsync(int appointmentId, string userId);
 
@@ -17,6 +19,8 @@
         Task<bool> EditAsync(EditAppointmentRequestData request);
 
         Task<bool> CancelAsync(int appointmentId, string userId);
+
+        Task<bool> CancelForManagementAsync(int appointmentId);
 
         Task<IEnumerable<string>> GetAvailableHoursAsync(DateTime date, string userId , int? appointmentId);
 

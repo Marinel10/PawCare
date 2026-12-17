@@ -1,0 +1,187 @@
+﻿@model AppointmentManagementDetailsViewModel
+
+@{
+    ViewData["Title"] = "Appointment Details";
+
+    string statusClass = Model.Status switch
+    {
+        "Completed" => "bg-success",
+        "Confirmed" => "bg-primary",
+        "Pending" => "bg-warning text-dark",
+        "Cancelled" => "bg-danger",
+        _ => "bg-secondary"
+    };
+
+
+    bool canModify =
+        (Model.Status is "Pending" or "Confirmed")
+        && Model.StartTime > DateTime.Now;
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+}
+
+<div class="details-page">
+    <div class="details-container">
+
+        @* BACK BUTTON *@
+        <a asp-action="Index"
+           asp-route-date="@Model.StartTime.ToString("yyyy-MM-dd")"
+           class="btn btn-outline-secondary btn-sm mb-3">
+
+            <i class="bi bi-arrow-left me-1"></i>
+            Back to Clinic Schedule
+
+        </a>
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body p-4">
+
+                @* HEADER *@
+                <div class="d-flex justify-content-between
+                            align-items-center mb-3">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <div class="details-icon">
+                            <i class="bi bi-clipboard2-pulse"></i>
+                        </div>
+
+                        <div>
+                            <h4 class="fw-bold mb-1">
+                                @Model.ProcedureName
+                            </h4>
+
+                            <small class="text-muted">
+                                Appointment #@Model.Id
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <span class="badge rounded-pill @statusClass">
+                        @Model.Status
+                    </span>
+
+                </div>
+
+                <hr />
+
+                @* PET INFORMATION *@
+                <div class="d-flex align-items-center gap-3 mb-4">
+
+                    <div class="details-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            @Model.PetName
+                        </h5>
+
+                        <small class="text-muted">
+                            @Model.OwnerEmail
+                        </small>
+                        @* <small class="text-muted">
+                            @Model.ProcedureName
+                        </small> *@
+                    </div>
+
+                </div>
+
+                @* APPOINTMENT INFORMATION *@
+                <div class="row g-3">
+
+
+                    @* <div class="col-md-6">
+
+                        <div class="details-info">
+
+                            <small>
+                                <i class="bi bi-clock me-1"></i>
+                                Appointment Time
+                            </small>
+
+                            <strong>
+                                @Model.StartTime.ToString("HH:mm")
+                                -
+                                @Model.EndTime.ToString("HH:mm")
+                            </strong>
+
+                        </div> 
+
+                    </div> *@
+
+                    @* Appoitment Date *@
+                    <div class="col-md-6">
+
+                        <div class="details-info">
+
+                            <small>
+                                <i class="bi bi-calendar-event me-1"></i>
+                                Appointment Date
+                            </small>
+
+                            <strong>
+                                @Model.StartTime.ToString("dd MMMM yyyy") | @Model.StartTime.ToString("HH:mm")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    @* Created Date *@
+                    <div class="col-md-6">
+
+                        <div class="details-info">
+
+                            <small>
+                                <i class="bi bi-calendar-plus me-1"></i>
+                                Created On
+                            </small>
+
+                            <strong>
+                                @Model.CreatedOn.ToString("dd MMMM yyyy")
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                @* REASON *@
+                <div class="mt-4">
+
+                    <h6 class="fw-bold">
+                        Reason for appointment
+                    </h6>
+
+                    <div class="details-info">
+
+                        @(string.IsNullOrWhiteSpace(Model.Reason)
+                                                ? "No reason provided."
+                                                : Model.Reason)
+
+                    </div>
+
+                </div>
+
+
+
+            
+
+            </div>
+
+
+
+        </div>
+
+    </div>
+</div>

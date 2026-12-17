@@ -1,0 +1,293 @@
+﻿@model PetManagementIndexViewModel
+
+@{
+    ViewData["Title"] = "Pet Management";
+
+
+
+    if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+}
+
+<div class="pet-management-page">
+
+    <div class="pet-management-container">
+
+        @* HEADER *@
+        <div class="management-header">
+
+            <div class="management-header-icon">
+                <i class="bi bi-heart-pulse"></i>
+            </div>
+
+            <div>
+                <h1>Pet Management</h1>
+                <p>Manage all registered pets.</p>
+            </div>
+
+        </div>
+
+        @* STATISTICS *@
+        <div class="row g-3 mb-4">
+
+            <div class="col-4">
+                <div class="pet-stat">
+
+                    <i class="bi bi-heart-pulse text-info"></i>
+
+                    <div>
+                        <small>Total Pets</small>
+                        <h3>@Model.TotalPets</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="pet-stat">
+
+                    <i class="bi bi-check-circle text-success"></i>
+
+                    <div>
+                        <small>Active</small>
+                        <h3>@Model.ActivePets</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-4">
+                <div class="pet-stat">
+
+                    <i class="bi bi-trash text-danger"></i>
+
+                    <div>
+                        <small>Deleted</small>
+                        <h3>@Model.DeletedPets</h3>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        @* SEARCH AND FILTER *@
+        <div class="filter-card mb-4">
+
+            <form method="get" asp-action="Index">
+
+                <div class="row g-2">
+
+                    <div class="col-md-7">
+
+                        <input asp-for="SearchTerm"
+                               class="form-control"
+                               placeholder="Search by pet or owner..." />
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <select asp-for="IsDeleted"
+                                class="form-select">
+
+                            <option value="">All Pets</option>
+                            <option value="false">Active</option>
+                            <option value="true">Deleted</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <button type="submit"
+                                class="btn pet-search-btn w-100">
+
+                            <i class="bi bi-search me-1"></i>
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        @* PETS *@
+        @foreach (var pet in Model.Pets)
+        {
+            <div class="pet-management-card">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    @if (!string.IsNullOrWhiteSpace(pet.PetImageUrl))
+                    {
+                        <img src="@pet.PetImageUrl"
+                             alt="@pet.Name"
+                             class="management-pet-image" />
+                    }
+                    else
+                    {
+                        <div class="management-pet-placeholder">
+                            <i class="bi bi-heart-pulse"></i>
+                        </div>
+                    }
+
+                    <div class="flex-grow-1">
+
+                        <h5 class="fw-bold mb-1">
+                            @pet.Name
+                        </h5>
+
+                        <div class="text-muted small">
+                            <i class="bi bi-person me-1"></i>
+                            @pet.OwnerEmail
+                        </div>
+
+                        <div class="text-muted small">
+                            <i class="bi bi-calendar-check me-1"></i>
+                            @pet.AppointmentsCount appointments
+                        </div>
+
+                    </div>
+
+                    <span class="pet-status @(pet.IsDeleted
+                                                  ? "pet-deleted"
+                                                  : "pet-active")">
+
+                    @(pet.IsDeleted ? "Deleted" : "Active")
+
+                    </span>
+
+                </div>
+
+                @* ACTIONS *@
+                <div class="pet-actions">
+
+                    @* DETAILS *@
+                    <form method="get"
+                          asp-area=""
+                          asp-controller="Pets"
+                          asp-action="Details"
+                          asp-route-id="@pet.Id">
+
+                        <button type="submit"
+                                class="btn pet-btn-details">
+
+                            <i class="bi bi-eye me-1"></i>
+                            Details
+
+                        </button>
+
+                    </form>
+
+                @if (!pet.IsDeleted)
+                    {
+                        @* EDIT *@
+                        <form method="get" asp-area="" asp-route-id="@pet.Id" asp-controller="Pets" asp-action="Edit">
+
+                          
+
+                            <button type="submit"
+                                    class="btn pet-btn-edit">
+
+                                <i class="bi bi-pencil me-1"></i>
+                                Edit
+
+                            </button>
+
+                        </form>
+
+                        <button type="button"
+                                class="btn btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal"
+                                data-entity-id="@pet.Id"
+                                data-entity-name="@pet.Name"
+                                data-entity-type="pet"
+                                data-delete-type="soft"
+                                data-delete-url="@Url.Action("DeleteConfirmed", "PetManagement", new { area = "Admin" })">
+
+                            <i class="bi bi-trash me-1"></i>
+                            Delete
+                        </button>
+                    }
+                    else
+                    {
+                        @* RESTORE *@
+                        <form method="post"
+                              asp-action="Restore"
+                              asp-route-id="@pet.Id">
+
+                            <button type="submit"
+                                    class="btn pet-btn-restore">
+
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>
+                                Restore
+
+                            </button>
+
+                        </form>
+
+                        <button type="button"
+                                class="btn btn-outline-danger"
+                                data-bs-toggle="modal"
+                                data-bs-target="#deleteModal"
+                                data-entity-id="@pet.Id"
+                                data-entity-name="@pet.Name"
+                                data-entity-type="pet"
+                                data-delete-type= "hard" 
+                                data-delete-url="@Url.Action( "HardDelete",
+                                            "PetManagement",
+                                            new { area = "Admin" })">
+
+                    <i class="bi bi-trash me-1"></i>
+                        Delete permanently
+
+                        </button>
+                    }
+
+                </div>
+
+            </div>
+        }
+
+        @* EMPTY STATE *@
+        @if (!Model.Pets.Any())
+        {
+            <div class="filter-card text-center py-5">
+
+                <i class="bi bi-search fs-1 text-muted"></i>
+
+                <h5 class="mt-3">No pets found</h5>
+
+                <p class="text-muted mb-0">
+                    Try changing your search or filters.
+                </p>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<partial name="_DeleteModalPartial" />
+
+@section Scripts {
+
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+
+
+    <script src="~/js/delete-modal.js"
+            asp-append-version="true"></script>
+}

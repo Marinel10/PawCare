@@ -1,0 +1,280 @@
+﻿/* Page background */
+
+.container {
+    max-width: 1200px;
+}
+
+    .container::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #dff3fa, #f3fbfd);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+/* Page heading */
+
+h2 {
+    color: #163441;
+    font-weight: 700;
+    font-size: 32px;
+}
+
+/* Add Procedure button */
+
+.container ::deep a.btn-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #269ab5, #218ba5);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(38, 154, 181, 0.20);
+    transition: all 0.2s ease;
+}
+
+    .container ::deep a.btn-info:hover {
+        background: #197f98;
+        transform: translateY(-2px);
+    }
+
+/* Search */
+
+.input-group {
+    background: #ffffff;
+    border: 1px solid #dce8ed;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(38, 154, 181, 0.06);
+}
+
+.input-group-text {
+    background: #ffffff;
+    border: none;
+    padding: 12px 18px;
+}
+
+    .input-group-text i {
+        color: #269ab5 !important;
+    }
+
+.input-group .form-control {
+    border: none;
+    background: #ffffff;
+    padding: 12px 16px;
+    color: #163441;
+    font-size: 15px;
+}
+
+    .input-group .form-control:focus {
+        box-shadow: none;
+    }
+
+.input-group:focus-within {
+    border-color: #269ab5;
+    box-shadow: 0 0 0 3px rgba(38, 154, 181, 0.12);
+}
+
+.input-group .btn-info {
+    background: #269ab5;
+    border: none;
+    border-radius: 0;
+    padding: 12px 24px;
+    font-weight: 500;
+}
+
+    .input-group .btn-info:hover {
+        background: #21859d;
+    }
+
+.input-group ::deep .btn-outline-secondary {
+    background: #f0f6f9;
+    color: #64748b;
+    border: none;
+    border-radius: 0;
+    padding: 12px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+    .input-group ::deep .btn-outline-secondary:hover {
+        background: #e2edf2;
+        color: #334155;
+    }
+
+/* Procedure cards */
+
+.card {
+    background: #ffffff;
+    border: none !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 20px rgba(27, 119, 145, 0.06) !important;
+    transition: box-shadow 0.2s ease;
+}
+
+    .card:hover {
+        box-shadow: 0 6px 25px rgba(27, 119, 145, 0.12) !important;
+    }
+
+.card-body {
+    padding: 20px !important;
+}
+
+/* Procedure icon */
+
+.procedure-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e0f3fa;
+    color: #269ab5;
+    border-radius: 14px;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+/* Procedure name */
+
+.procedure-name {
+    color: #163441;
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Procedure price */
+
+.procedure-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 10px;
+    margin-left: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Card divider */
+
+hr {
+    border: none;
+    border-top: 1px solid #e8eef1;
+    opacity: 1 !important;
+    margin: 16px 0 12px;
+}
+
+/* Action buttons */
+
+.card ::deep .btn {
+    border: none;
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.2s ease;
+}
+
+/* Details */
+
+.card ::deep .btn-outline-info {
+    background: #e4f2f9;
+    color: #277fa7;
+}
+
+    .card ::deep .btn-outline-info:hover {
+        background: #cde7f5;
+        color: #21698b;
+    }
+
+/* Edit */
+
+.card ::deep .btn-outline-primary {
+    background: #dbeafe;
+    color: #2563eb;
+}
+
+    .card ::deep .btn-outline-primary:hover {
+        background: #bfdbfe;
+        color: #1d4ed8;
+    }
+
+/* Delete */
+
+.card ::deep .btn-outline-danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+    .card ::deep .btn-outline-danger:hover {
+        background: #fecaca;
+        color: #b91c1c;
+    }
+
+/* Empty state */
+
+.alert-info {
+    background: #ffffff;
+    color: #277fa7;
+    border: 1px solid #dce8ed;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+/* Responsive design */
+
+@media (max-width: 576px) {
+    h2 {
+        font-size: 24px;
+    }
+
+    .container > .d-flex {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .procedure-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+    }
+
+    .procedure-name {
+        font-size: 18px;
+    }
+
+    .procedure-price {
+        font-size: 14px;
+        padding: 6px 10px;
+    }
+
+    .card-body {
+        padding: 15px !important;
+    }
+
+        .card-body > .d-flex {
+            flex-wrap: wrap;
+        }
+
+    .input-group .btn-info {
+        padding: 10px 12px;
+    }
+
+    .input-group ::deep .btn-outline-secondary {
+        padding: 10px 12px;
+    }
+}

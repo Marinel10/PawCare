@@ -81,7 +81,7 @@
             }
 
             GetAppointmentDetailsResponseData? appointmentData =
-                await appointmentService.GetAppointmentDetailsAsync(id, userId);
+                await appointmentService.GetAppointmentDetailsAsync(id,userId);
 
             if (appointmentData == null)
             {
@@ -302,7 +302,7 @@
         private async Task<IEnumerable<ProcedureViewModel>> ProcedureDropdownsAsync()
         {
             IEnumerable<GetAllProceduresResponseData> proceduresData =
-                await procedureService.GetAllProceduresAsync();
+                await procedureService.GetAllProceduresForManagementAsync();
 
             IEnumerable<ProcedureViewModel> procedures = proceduresData
                 .Select(p => new ProcedureViewModel()

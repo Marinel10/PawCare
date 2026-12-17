@@ -1,19 +1,14 @@
 ﻿namespace PawCare.Services.Core.Services
 {
-    using System.Collections.Generic;
+    using Azure.Core;
+    using Contracts;
+    using Data.Pet.Request;
+    using Data.Pet.Response;
     using Microsoft.EntityFrameworkCore;
-
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
-
     using PawCare.Data.Repository.Contracts;
-
-
-    using Contracts;
-
-    using Data.Pet.Response;
-    using Data.Pet.Request;
-
+    using System.Collections.Generic;
     using static GCommon.Constants.ApplicationConstatns;
 
     public class PetService : IPetService
@@ -28,24 +23,44 @@
 
 
 
-        public async Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsAsync()
+        public async Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsForManagementAsync(string? searchTerm = null,bool? isDeleted = null)
         {
-            IEnumerable<GetAllPetsResponseData> allPetsResponse = await petRepository.AllWithDeletedAsNoTracking()
-                .Select(p => new GetAllPetsResponseData ()
-                {
-                    Id = p.Id,
-                    Name = p.Name,
-                    GenderName = p.Gender.ToString(),
-                    PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
-                    BirthDate = p.BirthDate,
-                    OwnerId = p.OwnerId,
-                    SpeciesName = p.Species.Name,
-                    BreedName = p.Breed.Name,
-                    IsDeleted = p.IsDeleted
-                })
-                .ToArrayAsync();
+            IQueryable<Pet> petsQuery = petRepository
+                .AllAsNoTracking()
+                .IgnoreQueryFilters();
 
-            return allPetsResponse;
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim();
+
+                petsQuery = petsQuery.Where(p =>
+                    p.Name.Contains(searchTerm) ||
+                    p.Owner.Email!.Contains(searchTerm));
+            }
+
+            if (isDeleted.HasValue)
+            {
+                petsQuery = petsQuery.Where(p =>
+                    p.IsDeleted == isDeleted.Value);
+            }
+
+            IEnumerable<GetAllPetsResponseData> pets =
+                await petsQuery
+                    .OrderBy(p => p.IsDeleted)
+                    .ThenBy(p => p.Name)
+                    .Select(p => new GetAllPetsResponseData()
+                    {
+                        Id = p.Id,
+                        Name = p.Name,
+                        PetImageUrl = p.PetImageUrl,
+                        OwnerId = p.OwnerId ?? "Unknown",
+                        OwnerEmail = p.Owner.Email ?? "Unknown",
+                        IsDeleted = p.IsDeleted
+                        
+                    })
+                    .ToArrayAsync();
+
+            return pets;
         }
 
 
@@ -104,13 +119,13 @@
 
 
 
-        public async Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId)
+        public async Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId, bool isAdmin)
         {
 
             GetPetDetailsResponseData? petDetailsAsync = await petRepository.AllAsNoTracking()
-                .Where(p => p.Id == petId
-                            && p.OwnerId == userId
-                            && !p.IsDeleted)
+                .Where(p => p.Id == petId &&
+                            (isAdmin || p.OwnerId == userId) &&
+                            !p.IsDeleted)
                 .Select(p => new GetPetDetailsResponseData
                 {
                     Id = p.Id,
@@ -143,13 +158,14 @@
 
 
 
-        public async Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId)
+        public async Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId, bool isAdmin)
         {
 
             GetPetForEditResponseData? petForEditResponseData = await petRepository.AllAsNoTracking()
-                .Where(p => p.Id == petId
-                            && p.OwnerId == userId
-                            && !p.IsDeleted)
+                .Where(p =>
+                         p.Id == petId &&
+                        (isAdmin || p.OwnerId == userId) &&
+                        !p.IsDeleted)
                 .Select(p => new GetPetForEditResponseData
                 {
                     Id = p.Id,
@@ -167,12 +183,12 @@
 
 
 
-        public async Task<bool> EditAsync(EditPetRequestData request)
+        public async Task<bool> EditAsync(EditPetRequestData request, bool isAdmin)
         {
             var pet = await petRepository.All()
                 .FirstOrDefaultAsync(p =>
-                    p.Id == request.Id &&
-                    p.OwnerId == request.OwnerId &&
+                     p.Id == request.Id &&
+                    (isAdmin || p.OwnerId == request.OwnerId) &&
                     !p.IsDeleted);
 
             if (pet == null)
@@ -192,12 +208,13 @@
             return true;
         }
 
-        public async Task<bool> DeleteAsync(int petId, string userId)
+        public async Task<bool> SoftDeleteAsync(int petId, string userId, bool isAdmin)
         {
             Pet? pet = await petRepository.All()
                 .FirstOrDefaultAsync(p =>
-                    p.Id == petId &&
-                    p.OwnerId == userId && !p.IsDeleted);
+                     p.Id == petId &&
+                    (isAdmin || p.OwnerId == userId) &&
+                    !p.IsDeleted);
 
             if (pet == null)
             {
@@ -205,6 +222,63 @@
             }
 
             petRepository.SoftDelete(pet);
+
+            await petRepository.SaveChangesAsync();
+
+            return true;
+        }
+
+        public async Task<bool> RestoreAsync(int petId, bool isAdmin)
+        {
+            Pet? pet = await petRepository.All()
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(p =>
+                    p.Id == petId &&
+                    p.IsDeleted);
+
+            if (pet == null || !isAdmin)
+            {
+                return false;
+            }
+
+
+            petRepository.Recover(pet);
+
+
+            try
+            {
+                await petRepository.SaveChangesAsync();
+
+                return true;
+            }
+            catch (DbUpdateException e)
+            {
+                Console.WriteLine(e);
+
+                return false;
+            }
+        }
+
+
+        public async Task<bool> HardDeleteAsync(int petId, bool isAdmin)
+        {
+            if (!isAdmin)
+            {
+                return false;
+            }
+
+            Pet? pet = await petRepository.All()
+                .IgnoreQueryFilters()
+                .FirstOrDefaultAsync(p =>
+                    p.Id == petId &&
+                    p.IsDeleted);
+
+            if (pet == null)
+            {
+                return false;
+            }
+
+            petRepository.Remove(pet);
 
             await petRepository.SaveChangesAsync();
 
