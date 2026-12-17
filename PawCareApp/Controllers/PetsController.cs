@@ -21,6 +21,8 @@
     using static PawCare.GCommon.Messages.ErrorMessages.Pet;
     using static PawCare.GCommon.Messages.SuccessMessages.Pet;
 
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
+
     [Authorize] 
     public class PetsController : BaseController
     {
@@ -199,8 +201,11 @@
                 return Challenge();
             }
 
+            bool isAdmin = User.IsInRole(AdminRoleName);
+
+
             GetPetDetailsResponseData? petData =
-                await petService.GetPetDetailsAsync(id, userId);
+                await petService.GetPetDetailsAsync(id, userId, isAdmin);
 
 
             if (petData == null)
@@ -243,14 +248,20 @@
         [HttpGet]
         public async Task<IActionResult> Edit(int id)
         {
-            if (!IsUserAuthenticated())
+            string? userId = GetUserId();
+
+            if (!IsUserAuthenticated() || userId == null)
             {
                 return Challenge();
             }
 
-            string? userId = GetUserId();
 
-            GetPetForEditResponseData? pet = await petService.GetPetForEditAsync(id, userId);
+            
+
+            bool isAdmin = User.IsInRole(AdminRoleName);
+
+            GetPetForEditResponseData? pet =
+                await petService.GetPetForEditAsync(id, userId, isAdmin);
 
             if (pet == null)
             {
@@ -285,6 +296,9 @@
             {
                 return Challenge();
             }
+
+
+           bool isAdmin = User.IsInRole(AdminRoleName);
 
 
             if (inputModel.BirthDate.HasValue && !ValidateBirthDate(inputModel.BirthDate))
@@ -331,7 +345,7 @@
                 BreedId = inputModel.BreedId
             };
 
-            bool isEdited = await petService.EditAsync(request);
+            bool isEdited = await petService.EditAsync(request,isAdmin);
 
             if (!isEdited)
             {
@@ -354,8 +368,11 @@
                 return Challenge();
             }
 
+            bool isAdmin = User.IsInRole(AdminRoleName);
+
+
             GetPetDetailsResponseData? petData =
-                await petService.GetPetDetailsAsync(id, userId);
+                await petService.GetPetDetailsAsync(id, userId,isAdmin);
 
             if (petData == null)
             {
@@ -389,7 +406,9 @@
                 return Challenge();
             }
 
-            bool isDeleted = await petService.DeleteAsync(id, userId);
+            bool isAdmin = User.IsInRole(AdminRoleName);
+
+            bool isDeleted = await petService.SoftDeleteAsync(id, userId, isAdmin);
 
             if (!isDeleted)
             {

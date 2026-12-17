@@ -5,9 +5,12 @@ namespace PawCare.Services.Data.Pet.Response
     {
         public int Id { get; set; }
 
+        public string Name { get; set; } = null!;
+
         public string OwnerId { get; set; } = null!;
 
-        public string Name { get; set; } = null!;
+        public string OwnerEmail { get; set; } = null!;
+
 
         public string? GenderName { get; set; }
 
@@ -24,7 +27,7 @@ namespace PawCare.Services.Data.Pet.Response
 
         public bool IsDeleted { get; set; } = false;
 
-
+        
 
     }
 }

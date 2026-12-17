@@ -89,6 +89,37 @@
             public const string UserDeletionFailed = "An error occurred while deleting the user.";
         }
 
+        public static class AppointmentManagement
+        {
+            public const string AppointmentCancellationFailed = "The appointment could not be cancelled.";
+        }
+
+        public static class PetManagement
+        {
+
+            public const string PetRestoreFailed =  "The pet could not be restored.";
+
+            public const string PetSoftDeleteErrorMessage = "The pet could not be deleted.";
+
+            public const string PetHardDeleteErrorMessage = "The pet could not be permanently deleted.";
+
+        }
+
+        public static class ProcedureManagemet
+        {
+            public const string ProcedureCreateErrorMessage = "The procedure could not be created.";
+
+            public const string ProcedureEditErrorMessage = "The procedure could not be updated.";
+
+            public const string ProcedureDeleteErrorMessage = "The procedure could not be deleted.";
+
+            public const string ProcedureNotFoundMessage =  "The procedure was not found.";
+
+            public const string ProcedureAlreadyExistsMessage = "A procedure with this name already exists.";
+
+            public const string ProcedureHasAppointmentsMessage = "The procedure cannot be deleted because it is associated with existing appointments.";
+        }
+
         public const string GeneralErrorMessage = "An unexpected error occurred. Please try again later.";
     }
 }

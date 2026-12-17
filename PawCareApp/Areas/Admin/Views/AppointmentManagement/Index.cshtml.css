@@ -1,0 +1,352 @@
+﻿/* =================================
+   PAWCARE CLINIC SCHEDULE
+   ================================= */
+
+.schedule-page {
+    background: linear-gradient( 135deg, #effaff 0%, #d8f3fc 50%, #f4fbfe 100% );
+    min-height: 100vh;
+    padding: 28px 16px 50px;
+    color: #102e3b;
+}
+
+.schedule-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+/* HEADER */
+
+.schedule-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.schedule-header-icon {
+    width: 52px;
+    height: 52px;
+    background: #d3eff8;
+    color: #35a9cb;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.schedule-header h1 {
+    font-size: 1.8rem;
+    font-weight: 750;
+    margin: 0 0 4px;
+    color: #102e3b;
+}
+
+.schedule-header p {
+    font-size: 0.85rem;
+    color: #64808a;
+    margin: 0;
+}
+
+
+/* GENERAL CARDS */
+
+.schedule-page .card {
+    border: none;
+    border-radius: 18px !important;
+    background: #ffffff;
+    box-shadow: 0 5px 20px rgba(34, 112, 140, 0.06) !important;
+}
+
+.schedule-page .card-body {
+    padding: 16px !important;
+}
+
+
+/* WEEK NAVIGATION */
+/* WEEK NAVIGATION */
+
+.schedule-week {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.schedule-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 4px;
+    background: #f0f8fa;
+    border-radius: 12px;
+    border: none;
+    color: #153c4c;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .schedule-day:hover {
+        background: #dceff6;
+        color: #259cbd;
+    }
+
+    .schedule-day.selected {
+        background: #59bad5;
+        color: #ffffff;
+    }
+
+.schedule-day-name {
+    font-size: 0.75rem;
+    color: #71858e;
+}
+
+.schedule-day-number {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-top: 3px;
+}
+
+.schedule-week a.schedule-day:hover {
+    background: #dceff6;
+    color: #259cbd;
+}
+
+.schedule-week a.schedule-day.selected {
+    background: #59bad5;
+    color: #ffffff;
+}
+
+.schedule-day.selected .schedule-day-name {
+    color: #ffffff;
+}
+
+
+/* STATISTICS */
+
+.schedule-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #ffffff;
+    padding: 14px 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(34, 112, 140, 0.06);
+}
+
+.schedule-stat-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.stat-blue {
+    background: #e4f5fc;
+    color: #35a9cb;
+}
+
+.stat-green {
+    background: #e4f5ed;
+    color: #198754;
+}
+
+.schedule-stat span {
+    font-size: 0.8rem;
+    color: #64808a;
+}
+
+.schedule-stat h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #102e3b;
+    margin: 2px 0 0;
+}
+
+
+/* DAILY APPOINTMENTS */
+
+.schedule-entry {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px !important;
+}
+
+.schedule-time {
+    min-width: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+    .schedule-time .fs-5 {
+        font-size: 1rem !important;
+    }
+
+    .schedule-time .small {
+        font-size: 0.75rem;
+    }
+
+.schedule-card {
+    flex: 1;
+    min-width: 0;
+    border-left: 4px solid var(--status-color) !important;
+}
+
+    .schedule-card .card-body {
+        padding: 12px 16px !important;
+    }
+
+    .schedule-card h5 {
+        font-size: 1rem;
+        color: #102e3b;
+    }
+
+    .schedule-card .fs-3 {
+        font-size: 1.2rem !important;
+    }
+
+    .schedule-card .p-3 {
+        padding: 10px !important;
+    }
+
+    .schedule-card .bg-success {
+        background-color: #e4f5fc !important;
+    }
+
+    .schedule-card .text-success {
+        color: #35a9cb !important;
+    }
+
+.schedule-status {
+    color: var(--status-color);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+
+/* STATUS COLORS */
+
+.schedule-confirmed {
+    --status-color: #35a9cb;
+}
+
+.schedule-pending {
+    --status-color: #d97706;
+}
+
+.schedule-completed {
+    --status-color: #198754;
+}
+
+.schedule-cancelled {
+    --status-color: #dc3545;
+}
+
+.schedule-default {
+    --status-color: #94a3b8;
+}
+
+
+/* ACTION BUTTONS */
+.schedule-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+    .schedule-actions .btn {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        border: none;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .schedule-actions .schedule-btn-details {
+        background-color: #e8f4fc;
+        color: #2587b8;
+    }
+
+    .schedule-actions .schedule-btn-reschedule {
+        background-color: #fff1df;
+        color: #b45309;
+    }
+
+    .schedule-actions .schedule-btn-cancel {
+        background-color: #fee2e2;
+        color: #dc2626;
+    }
+
+    .schedule-actions .schedule-btn-details:hover {
+        background-color: #35a9cb;
+        color: white;
+    }
+
+    .schedule-actions .schedule-btn-reschedule:hover {
+        background-color: #d97706;
+        color: white;
+    }
+
+    .schedule-actions .schedule-btn-cancel:hover {
+        background-color: #dc2626;
+        color: white;
+    }
+
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+
+    .schedule-page {
+        padding: 20px 10px;
+    }
+
+    .schedule-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .schedule-week {
+        gap: 4px;
+    }
+
+    .schedule-day {
+        min-height: 50px;
+        padding: 4px;
+        border-radius: 8px;
+    }
+
+    .schedule-stat {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .schedule-stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .schedule-entry {
+        gap: 8px;
+    }
+
+    .schedule-time {
+        min-width: 42px;
+    }
+
+    .schedule-actions {
+        justify-content: flex-start;
+    }
+}

@@ -10,7 +10,7 @@ namespace PawCare.GCommon.Constants
 
         public const string ApplicationHomePagePath = "/";
 
-
+        public const string DefaultReason = "Not added";
 
 
 

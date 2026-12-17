@@ -1,0 +1,48 @@
+﻿.details-page {
+    min-height: 100vh;
+    padding: 24px 16px 40px;
+    background: linear-gradient( 135deg, #effaff, #d8f3fc, #f4fbfe );
+    color: #102e3b;
+}
+
+.details-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.details-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e4f5fc;
+    color: #259cbd;
+    border-radius: 14px;
+    font-size: 1.5rem;
+}
+
+.details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    padding: 14px;
+    background: #f0f8fc;
+    border-radius: 12px;
+}
+
+    .details-info small {
+        color: #647d89;
+        font-size: 0.8rem;
+    }
+
+    .details-info i {
+        color: #259cbd;
+    }
+
+    .details-info strong {
+        color: #102e3b;
+        font-size: 0.95rem;
+        font-weight: 600;
+    }

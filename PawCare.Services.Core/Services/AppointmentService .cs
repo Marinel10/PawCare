@@ -19,6 +19,8 @@
     using Data.Appointment.Request;
 
 
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
+
 
     public class AppointmentService : IAppointmentService
     {
@@ -31,6 +33,63 @@
             this.appointmentRepository = appointmentRepository;
             this.petRepository = petRepository; 
             this.procedureRepository = procedureRepository;
+        }
+
+        public async Task<IEnumerable<GetAllAppointmentsResponseData>> GetAppointmentsAsync(DateTime? date = null)
+        {
+
+            // Automatically complete finished appointments
+            await appointmentRepository.All()
+                .Where(a =>
+                    a.Status == AppointmentStatus.Confirmed &&
+                    a.EndTime <= DateTime.Now)
+                .ExecuteUpdateAsync(setters => setters
+                    .SetProperty(a => a.Status, AppointmentStatus.Completed));
+
+
+
+            var appointmentsQuery = appointmentRepository
+                .AllAsNoTracking();
+
+
+            if (date.HasValue)
+            {
+                DateTime startOfDay = date.Value.Date;
+                DateTime endOfDay = startOfDay.AddDays(1);
+
+                appointmentsQuery = appointmentsQuery
+                    .Where(a =>
+                        a.StartTime >= startOfDay &&
+                        a.StartTime < endOfDay);
+            }
+
+
+
+            IEnumerable<GetAllAppointmentsResponseData> appointments =
+                await appointmentsQuery
+                    .OrderBy(a => a.Status)
+                    .ThenBy(a => a.StartTime)
+                    .Select(a => new GetAllAppointmentsResponseData()
+                    {
+                        Id = a.Id,
+                        PetId = a.PetId,
+                        PetName = a.Pet.Name,
+                        PetImageUrl = a.Pet.PetImageUrl,
+                        StartTime = a.StartTime,
+                        EndTime = a.EndTime,
+                        Reason = a.Reason,
+                        Status = a.Status.ToString(),
+
+                        ProcedureName = a.AppointmentProcedure
+                        .Select(ap => ap.Procedure.Name)
+                        .FirstOrDefault() ?? "Veterinary Examination"
+                    })
+                    .ToArrayAsync();
+
+
+
+
+            return appointments;
         }
 
         public async Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId)
@@ -75,29 +134,32 @@
             return appointments;
         }
 
-        public async Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId)
+        public async Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId, bool isAdmin = false)
         {
 
             GetAppointmentDetailsResponseData? appointmentData =
-                await appointmentRepository.AllAsNoTracking()
-                    .Where(a => a.Id == appointmentId &&
-                                a.Pet.OwnerId == userId)
-                    .Select(a => new GetAppointmentDetailsResponseData()
-                    {
-                        Id = a.Id,
-                        PetId = a.PetId,
-                        PetName = a.Pet.Name,
-                        StartTime = a.StartTime,
-                        EndTime = a.EndTime,
-                        CreatedOn = a.CreatedOn,
-                        Reason = a.Reason,
-                        Status = a.Status.ToString(),
+            await appointmentRepository.AllAsNoTracking()
+               .Where(a =>
+                   a.Id == appointmentId &&
+                   (isAdmin || a.Pet.OwnerId == userId))
+                       .Select(a => new GetAppointmentDetailsResponseData()
+                        {
+                            Id = a.Id,
+                            PetId = a.PetId,
+                            PetName = a.Pet.Name,
+                            StartTime = a.StartTime,
+                            EndTime = a.EndTime,
+                            CreatedOn = a.CreatedOn,
+                            Reason = a.Reason ?? DefaultReason,
+                            Status = a.Status.ToString(),
 
-                        ProcedureName = a.AppointmentProcedure
-                        .Select(appointmentProcedure => appointmentProcedure.Procedure.Name)
-                        .FirstOrDefault() ?? "Veterinary Examination"
-                    })
-                    .FirstOrDefaultAsync();
+                            OwnerEmail = a.Pet.Owner.Email ?? ":D ",
+
+                            ProcedureName = a.AppointmentProcedure
+                            .Select(appointmentProcedure => appointmentProcedure.Procedure.Name)
+                            .FirstOrDefault() ?? "Veterinary Examination"
+                        })
+                        .FirstOrDefaultAsync();
 
 
             return appointmentData;
@@ -277,15 +339,43 @@
             }
         }
 
+
+
+
         public async Task<bool> CancelAsync(int appointmentId, string userId)
         {
-            Appointment? appointment = await appointmentRepository.All()
-                .FirstOrDefaultAsync(a =>
+            if (string.IsNullOrWhiteSpace(userId))
+            {
+                return false;
+            }
+
+            return await CancelInternalAsync(appointmentId, userId);
+        }
+
+        public async Task<bool> CancelForManagementAsync(int appointmentId)
+        {
+            return await CancelInternalAsync(appointmentId, null);
+        }
+        
+        
+        private async Task<bool> CancelInternalAsync(int appointmentId, string? userId)
+        {
+            var appointmentQuery = appointmentRepository.All()
+                .Where(a =>
                     a.Id == appointmentId &&
-                    a.Pet.OwnerId == userId &&
                     !a.Pet.IsDeleted &&
+                    a.StartTime > DateTime.Now &&
                     a.Status != AppointmentStatus.Cancelled &&
                     a.Status != AppointmentStatus.Completed);
+
+            if (userId != null)
+            {
+                appointmentQuery = appointmentQuery
+                    .Where(a => a.Pet.OwnerId == userId);
+            }
+
+            Appointment? appointment = await appointmentQuery
+                .FirstOrDefaultAsync();
 
             if (appointment == null)
             {
@@ -303,6 +393,7 @@
             catch (DbUpdateException e)
             {
                 Console.WriteLine(e);
+
                 return false;
             }
         }
@@ -385,6 +476,8 @@
             return date.DayOfWeek != DayOfWeek.Saturday &&
                    date.DayOfWeek != DayOfWeek.Sunday;
         }
+
+
 
 
     }

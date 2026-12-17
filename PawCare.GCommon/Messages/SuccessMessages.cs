@@ -34,5 +34,36 @@
 
             public const string UserDeletedSuccessfully = "The user was successfully deleted.";
         }
+        
+        public static class AppointmentManagement
+        {
+            public const string AppointmentCancelledSuccessfully = "The appointment was successfully cancelled.";
+        }
+
+        public static class PetManagement
+        {
+
+            public const string PetRestoredSuccessfully = "The pet was successfully restored.";
+            
+
+            public const string PetSoftDeleteSuccessMessage = "The pet was deleted.";
+            
+
+            public const string PetHardDeleteSuccessMessage =  "The pet was permanently deleted.";
+           
+
+            
+        }
+
+        public static class ProcedureManagemet
+        {
+         
+            public const string ProcedureCreateSuccessMessage = "The procedure was successfully created.";
+
+            public const string ProcedureEditSuccessMessage = "The procedure was successfully updated.";
+
+            public const string ProcedureDeleteSuccessMessage = "The procedure was successfully deleted.";
+        }
+
     }
 }

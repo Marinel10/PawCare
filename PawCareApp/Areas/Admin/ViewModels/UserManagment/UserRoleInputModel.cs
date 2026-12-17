@@ -1,5 +1,4 @@
-﻿
-namespace PawCare.Areas.Admin.ViewModels
+﻿namespace PawCare.Areas.Admin.ViewModels.UserManagment
 {
 
     using System.ComponentModel.DataAnnotations;

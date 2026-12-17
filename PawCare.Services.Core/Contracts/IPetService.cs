@@ -5,22 +5,26 @@
 
     public interface IPetService
     {
-        Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsAsync();
+        Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsForManagementAsync(string? searchTerm = null, bool? isDeleted = null);
+        
 
         Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId);
 
         Task<bool> CreateAsync(AddPetRequestData request);
 
 
-        Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId);
+        Task<GetPetDetailsResponseData?> GetPetDetailsAsync(int petId, string userId, bool isAdmin);
 
-        Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId);
+        Task<GetPetForEditResponseData?> GetPetForEditAsync(int petId, string userId,bool isAdmin);
 
-        Task<bool> EditAsync(EditPetRequestData request);
+        Task<bool> EditAsync(EditPetRequestData request, bool isAdmin);
 
 
-        Task<bool> DeleteAsync(int petId, string userId);
+        Task<bool> SoftDeleteAsync(int petId, string userId, bool isAdmin);
 
+        Task<bool> RestoreAsync(int petId, bool isAdmin);
+
+        Task<bool> HardDeleteAsync(int petId, bool isAdmin);
 
     }
 }
