@@ -8,8 +8,11 @@
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
     using PawCare.Data.Repository.Contracts;
+    using PawCare.Services.Data.Appointment.Response;
+    using PawCare.Services.Data.Common;
     using System.Collections.Generic;
     using static GCommon.Constants.ApplicationConstatns;
+    using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
     public class PetService : IPetService
     {
@@ -23,8 +26,17 @@
 
 
 
-        public async Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsForManagementAsync(string? searchTerm = null,bool? isDeleted = null)
+        public async Task<PagedResult<GetAllPetsResponseData>>
+         GetAllPetsForManagementAsync(string? searchTerm = null,
+                     bool? isDeleted = null,
+                     int page = DefaultPageNumber,
+                     int pageSize = DefaultPageSize)
         {
+
+            page = Math.Max(DefaultPageNumber, page);
+            pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+
             IQueryable<Pet> petsQuery = petRepository
                 .AllAsNoTracking()
                 .IgnoreQueryFilters();
@@ -38,16 +50,27 @@
                     p.Owner.Email!.Contains(searchTerm));
             }
 
+            // Is deleted filter
             if (isDeleted.HasValue)
             {
                 petsQuery = petsQuery.Where(p =>
                     p.IsDeleted == isDeleted.Value);
             }
 
+            // Pagination
+            int totalCount = await petsQuery.CountAsync();
+
+            int totalPages = (int)Math.Ceiling(
+                (double)totalCount / pageSize);
+
+            page = Math.Min(Math.Max(1, page), Math.Max(1, totalPages));
+
             IEnumerable<GetAllPetsResponseData> pets =
                 await petsQuery
                     .OrderBy(p => p.IsDeleted)
                     .ThenBy(p => p.Name)
+                     .Skip((page - 1) * pageSize)
+                     .Take(pageSize)
                     .Select(p => new GetAllPetsResponseData()
                     {
                         Id = p.Id,
@@ -60,7 +83,13 @@
                     })
                     .ToArrayAsync();
 
-            return pets;
+            return new PagedResult<GetAllPetsResponseData>
+            {
+                Items = pets,
+                CurrentPage = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
 
 
@@ -98,7 +127,7 @@
                     IsDeleted = p.IsDeleted
                 })
                 .ToArrayAsync();
-    
+
 
             return pets;
         }

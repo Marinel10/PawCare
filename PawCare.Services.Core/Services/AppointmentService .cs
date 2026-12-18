@@ -1,24 +1,24 @@
 ﻿namespace PawCare.Services.Core.Services
 {
+    using Microsoft.EntityFrameworkCore;
 
     using System.Collections.Generic;
-    using Microsoft.EntityFrameworkCore;
 
 
     using PawCare.Data.Models;
     using PawCare.Data.Models.Enums;
-
     using PawCare.Data.Repository.Contracts;
-
-    using PawCare.GCommon.Constants;
 
 
     using Contracts;
+    using PawCare.Services.Data.Common;
 
-    using Data.Appointment.Response;
     using Data.Appointment.Request;
+    using Data.Appointment.Response;
 
 
+
+    using PawCare.GCommon.Constants;
     using static PawCare.GCommon.Constants.ApplicationConstatns;
 
 
@@ -92,12 +92,21 @@
             return appointments;
         }
 
-        public async Task<IEnumerable<GetAllAppointmentsResponseData>>
+        public async Task<PagedResult<GetAllAppointmentsResponseData>>
         GetUserAppointmentsAsync(string userId,
                     string? searchTerm = null,
                     AppointmentStatus? status = null,
-                    DateTime? date = null)
+                    DateTime? date = null,
+                    int page = DefaultPageNumber,
+                    int pageSize = DefaultPageSize)
         {
+
+            page = Math.Max(DefaultPageNumber, page);
+            pageSize = Math.Clamp(pageSize, 1, MaxPageSize);
+
+
+
+
             // Automatically complete finished appointments
             await appointmentRepository.All()
                 .Where(a =>
@@ -143,11 +152,25 @@
                     a.StartTime < endDate);
             }
 
+
+            // Pagination
+            int totalCount = await query.CountAsync();
+
+            int totalPages = (int)Math.Ceiling(
+                (double)totalCount / pageSize);
+
+
+            page = Math.Min(page, Math.Max(1, totalPages));
+
+
             IEnumerable<GetAllAppointmentsResponseData> appointments =
                 await query
                       .OrderBy(a => a.StartTime < DateTime.Now)
                       .ThenBy(a => a.StartTime >= DateTime.Now ? a.StartTime : (DateTime?)null)
                       .ThenByDescending(a => a.StartTime)
+                      .ThenBy(a => a.Id)
+                      .Skip((page - 1) * pageSize)
+                       .Take(pageSize)
                     .Select(a => new GetAllAppointmentsResponseData
                     {
                         Id = a.Id,
@@ -165,7 +188,13 @@
                     })
                     .ToArrayAsync();
 
-            return appointments;
+            return new PagedResult<GetAllAppointmentsResponseData>
+            {
+                Items = appointments,
+                CurrentPage = page,
+                PageSize = pageSize,
+                TotalCount = totalCount
+            };
         }
 
         public async Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId, bool isAdmin = false)

@@ -5,6 +5,7 @@
     using Microsoft.AspNetCore.Mvc.Rendering;
     using PawCare.Data.Models.Enums;
     using PawCare.Services.Core.Contracts;
+    using PawCare.Services.Data.Common;
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
     using PawCare.Services.Data.Pet.Response;
@@ -14,10 +15,12 @@
     using PawCare.ViewModels.Procedure;
     using PawCare.Web.Controllers;
     using System.Security.Claims;
+
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
     using static PawCare.GCommon.Constants.NotificationKeys;
-    
     using static PawCare.GCommon.Messages.ErrorMessages.Appointment;
     using static PawCare.GCommon.Messages.SuccessMessages.Appointment;
+
 
     [Authorize]
     public class AppointmentsController : BaseController
@@ -35,9 +38,10 @@
 
         [HttpGet]
         public async Task<IActionResult> Index(
-                     string? searchTerm = null,
-                     AppointmentStatus? status = null,
-                     DateTime? date = null)
+                       string? searchTerm = null,
+                        AppointmentStatus? status = null,
+                        DateTime? date = null,
+                        int page = DefaultPageNumber)
         {
             string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -51,12 +55,12 @@
                 return BadRequest(ModelState);
             }
 
-            IEnumerable<GetAllAppointmentsResponseData> appointments =
+            PagedResult<GetAllAppointmentsResponseData> result =
                 await appointmentService.GetUserAppointmentsAsync(
-                    userId, searchTerm, status, date);
+                    userId, searchTerm, status, date, page, DefaultPageSize);
 
 
-            if (appointments == null)
+            if (result == null)
             {
                 TempData["ErrorMessage"] = "Not found";
                 return NotFound();
@@ -64,7 +68,7 @@
 
 
 
-            IEnumerable<AppointmentViewModel> model = appointments
+            IEnumerable<AppointmentViewModel> model = result.Items
                 .Select(a => new AppointmentViewModel
                 {
                     Id = a.Id,
@@ -75,16 +79,23 @@
                     EndTime = a.EndTime,
                     Reason = a.Reason,
                     Status = a.Status,
+
                     ProcedureName = a.ProcedureName
                 })
                 .ToArray();
 
 
-
+            // Filters
             ViewBag.SearchTerm = searchTerm;
             ViewBag.Status = status;
             ViewBag.Date = date?.ToString("yyyy-MM-dd");
 
+
+            // Pagination
+            ViewBag.CurrentPage = result.CurrentPage;
+            ViewBag.TotalPages = result.TotalPages;
+            ViewBag.TotalCount = result.TotalCount;
+            ViewBag.PageSize = result.PageSize;
 
             return View(model);
         }

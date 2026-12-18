@@ -1,27 +1,22 @@
 ﻿    namespace PawCare.Controllers
 {
-    using Microsoft.AspNetCore.Mvc;
-    using PawCare.Web.Controllers;
     using Microsoft.AspNetCore.Authorization;
-
-    using System.Security.Claims;
-
-
+    using Microsoft.AspNetCore.Mvc;
     using PawCare.Services.Core.Contracts;
+    using PawCare.Services.Data.Common;
     using PawCare.Services.Data.Option;
     using PawCare.Services.Data.Pet.Request;
     using PawCare.Services.Data.Pet.Response;
-
     using PawCare.ViewModels.Breed;
     using PawCare.ViewModels.Pet;
     using PawCare.ViewModels.Species;
-
+    using PawCare.Web.Controllers;
+    using System.Security.Claims;
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
     using static PawCare.GCommon.Constants.NotificationKeys;
     using static PawCare.GCommon.Constants.ValidationConstants;
     using static PawCare.GCommon.Messages.ErrorMessages.Pet;
     using static PawCare.GCommon.Messages.SuccessMessages.Pet;
-
-    using static PawCare.GCommon.Constants.ApplicationConstatns;
 
     [Authorize] 
     public class PetsController : BaseController
@@ -73,7 +68,7 @@
                 })
                 .ToArray();
 
-           
+
 
             return View(pets);
         }

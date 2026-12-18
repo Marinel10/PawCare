@@ -1,6 +1,4 @@
-﻿using System;   
-
-namespace PawCare.GCommon.Constants
+﻿ namespace PawCare.GCommon.Constants
 {
     public static class ApplicationConstatns
     {
@@ -10,7 +8,18 @@ namespace PawCare.GCommon.Constants
 
         public const string ApplicationHomePagePath = "/";
 
+
+        //Error 
         public const string DefaultReason = "Not added";
+
+
+
+        // PaginationConstants
+        public const int DefaultPageNumber = 1;
+
+        public const int DefaultPageSize = 6;
+
+        public const int MaxPageSize = 50;
 
 
 

@@ -6,8 +6,10 @@
     using PawCare.Areas.Admin.ViewModels.PetManagement;
     using PawCare.GCommon.Messages;
     using PawCare.Services.Core.Contracts;
+    using PawCare.Services.Data.Common;
     using PawCare.Services.Data.Pet.Response;
     using System.Security.Claims;
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
     using static PawCare.GCommon.Constants.NotificationKeys;
     using static PawCare.GCommon.Messages.ErrorMessages.PetManagement;
     using static PawCare.GCommon.Messages.SuccessMessages.PetManagement;
@@ -22,27 +24,34 @@
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(string? searchTerm,bool? isDeleted)
+        public async Task<IActionResult> Index(string? searchTerm, bool? isDeleted, int page = DefaultPageNumber)
         {
-            IEnumerable<GetAllPetsResponseData> allPets =
-                await petService.GetAllPetsForManagementAsync();
 
-            IEnumerable<GetAllPetsResponseData> petsData =
-                await petService.GetAllPetsForManagementAsync(
-                    searchTerm, isDeleted);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+
+
+
+            PagedResult<GetAllPetsResponseData> petsData =
+                await petService.GetAllPetsForManagementAsync(searchTerm, isDeleted, page, DefaultPageSize);
+
 
             PetManagementIndexViewModel viewModel =
-                new PetManagementIndexViewModel()
+                new PetManagementIndexViewModel
                 {
                     SearchTerm = searchTerm,
                     IsDeleted = isDeleted,
 
-                    TotalPets = allPets.Count(),
-                    ActivePets = allPets.Count(p => !p.IsDeleted),
-                    DeletedPets = allPets.Count(p => p.IsDeleted),
+                    // Pagination
+                    CurrentPage = petsData.CurrentPage,
+                    PageSize = petsData.PageSize,
+                    TotalCount = petsData.TotalCount,
 
-                    Pets = petsData.Select(p =>
-                        new PetManagementEntryViewModel()
+                    // Pets
+                    Pets = petsData.Items
+                        .Select(p => new PetManagementEntryViewModel
                         {
                             Id = p.Id,
                             Name = p.Name,
