@@ -6,6 +6,10 @@
 [![SQL Server](https://img.shields.io/badge/Database-SQL_Server-CC2927?logo=microsoftsqlserver&logoColor=white)](https://learn.microsoft.com/sql/sql-server/)
 [![Bootstrap](https://img.shields.io/badge/UI-Bootstrap_5-7952B3?logo=bootstrap&logoColor=white)](https://getbootstrap.com/)
 
+## 🎬 Video Demo - https://youtu.be/22-TGHUU9zY
+
+Watch a complete demonstration of PawCare, including pet management,
+appointment booking, administration, search, filtering, and pagination.
 
 PawCare is a web application built with ASP.NET Core MVC for organizing veterinary visits, managing pet profiles, and maintaining a catalogue of veterinary procedures.
 
