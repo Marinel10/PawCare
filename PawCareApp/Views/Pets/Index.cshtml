@@ -74,6 +74,59 @@
     </form>
 
 
+    @if (!Model.Any())
+    {
+        <div class="pets-empty">
+
+            @if (!string.IsNullOrWhiteSpace(ViewBag.SearchTerm as string))
+            {
+                <div class="pets-empty-icon">
+                    <i class="bi bi-search"></i>
+                </div>
+
+                <h4>No pets found</h4>
+
+                <p>
+                    No pets match your search criteria.
+                    Try searching by another name, species or breed.
+                </p>
+
+                <a asp-controller="Pets"
+                   asp-action="Index"
+                   class="btn btn-paw">
+
+                    <i class="bi bi-x-circle me-2"></i>
+                    Clear search
+
+                </a>
+            }
+            else
+            {
+                <div class="pets-empty-icon">
+                    <i class="bi bi-heart-pulse"></i>
+                </div>
+
+                <h4>You don't have any pets yet!</h4>
+
+                <p>
+                    Add your first furry family member.
+                </p>
+
+                <a asp-controller="Pets"
+                   asp-action="Create"
+                   class="btn btn-paw">
+
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Pet
+
+                </a>
+            }
+
+        </div>
+    }
+
+
+
     <div class="row g-4">
         @foreach (var pet in @Model)
         {

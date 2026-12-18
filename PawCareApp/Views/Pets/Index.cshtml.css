@@ -1,0 +1,41 @@
+﻿/* Empty state */
+
+.pets-empty {
+    background: #ffffff;
+    border: 1px solid #e4edf1;
+    border-radius: 20px;
+    padding: 48px 24px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(38, 154, 181, 0.06);
+}
+
+.pets-empty-icon {
+    width: 85px;
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    background: #e0f3fa;
+    color: #269ab5;
+    border-radius: 22px;
+    font-size: 36px;
+}
+
+.pets-empty h4 {
+    color: #163441;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.pets-empty p {
+    color: #788b94;
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.pets-empty ::deep .btn-paw {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
