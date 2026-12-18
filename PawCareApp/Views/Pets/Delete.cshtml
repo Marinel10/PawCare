@@ -2,6 +2,21 @@
 
 @{
     ViewData["Title"] = "Delete Pet";
+
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div id="error-message"
+             data-message="@errorMessage"
+             hidden></div>
+    }
 }
 
 <div class="container py-5">
@@ -76,3 +91,11 @@
         </div>
     </div>
 </div>
+
+
+
+
+@section Scripts {
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+}

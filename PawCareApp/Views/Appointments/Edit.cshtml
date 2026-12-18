@@ -4,10 +4,17 @@
     ViewData["Title"] = "Edit Appointment";
 
 
-    if (TempData["SuccessMessage"] is string successMessage)
+    @if (TempData["SuccessMessage"] is string successMessage)
     {
         <div id="success-message"
              data-message="@successMessage"
+             hidden></div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div id="error-message"
+             data-message="@errorMessage"
              hidden></div>
     }
 }

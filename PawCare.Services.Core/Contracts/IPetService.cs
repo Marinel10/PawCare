@@ -6,9 +6,9 @@
     public interface IPetService
     {
         Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsForManagementAsync(string? searchTerm = null, bool? isDeleted = null);
-        
 
-        Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId);
+
+        Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId,string? searchTerm = null);
 
         Task<bool> CreateAsync(AddPetRequestData request);
 

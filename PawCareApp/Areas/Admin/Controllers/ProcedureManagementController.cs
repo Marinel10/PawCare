@@ -13,6 +13,7 @@
 
 
     using static PawCare.GCommon.Constants.NotificationKeys;
+    using static PawCare.GCommon.Messages.ErrorMessages;
     using static PawCare.GCommon.Messages.ErrorMessages.ProcedureManagemet;
     using static PawCare.GCommon.Messages.SuccessMessages.ProcedureManagemet;
 
@@ -33,6 +34,12 @@
 
             ViewBag.SearchTerm = searchTerm;
 
+            if (!procedures.Any())
+            {
+                TempData[ErrorMessage] = GeneralErrorNotFoundMessage;
+                return RedirectToAction(nameof(Index));
+            }
+
             return View(procedures);
         }
 
@@ -51,31 +58,31 @@
                 return View(request);
             }
 
-            bool result = await this.procedureService
+            bool result = await procedureService
                 .CreateAsync(request);
 
             if (!result)
             {
-    
+                TempData[ErrorMessage] = ProcedureCreateErrorMessage;
 
                 return View(request);
             }
 
-           
 
+            TempData[SuccessMessage] = ProcedureCreateSuccessMessage;
             return RedirectToAction(nameof(Index));
         }
 
         [HttpGet]
         public async Task<IActionResult> Details(int id)
         {
-            var procedure = await this.procedureService
+            var procedure = await procedureService
                 .GetProcedureDetailsAsync(id);
 
             if (procedure == null)
             {
-              
 
+                TempData[ErrorMessage] = ProcedureNotFoundMessage;
                 return RedirectToAction(nameof(Index));
             }
 
@@ -90,7 +97,7 @@
 
             if (procedure == null)
             {
-               
+                TempData[ErrorMessage] = ProcedureNotFoundMessage;
 
                 return RedirectToAction(nameof(Index));
             }
@@ -105,6 +112,30 @@
 
             return View(request);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(EditProcedureRequestData request)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(request);
+            }
+
+            bool result = await procedureService.EditAsync(request);
+
+            if (!result)
+            {
+                TempData[ErrorMessage] = ProcedureEditErrorMessage;
+
+                return View(request);
+            }
+
+            TempData[SuccessMessage] = ProcedureEditSuccessMessage;
+
+            return RedirectToAction(nameof(Index));
+        }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]

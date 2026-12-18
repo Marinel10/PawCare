@@ -1,4 +1,4 @@
-﻿namespace PawCare.Controllers
+﻿    namespace PawCare.Controllers
 {
     using Microsoft.AspNetCore.Mvc;
     using PawCare.Web.Controllers;
@@ -39,9 +39,9 @@
 
         
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchTerm = null)
         {
-            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            string? userId = GetUserId();
 
             if (string.IsNullOrEmpty(userId))
             {
@@ -49,7 +49,14 @@
             }
 
             IEnumerable<GetAllPetsResponseData> petsData =
-                await petService.GetUserPetsAsync(userId);
+                await petService.GetUserPetsAsync(userId, searchTerm);
+
+            if (petsData == null)
+            {
+                TempData["ErrorMessage"] = "Not found";
+                return NotFound();
+            }
+
 
             IEnumerable<PetViewModel> pets = petsData
                 .Select(p => new PetViewModel
@@ -65,6 +72,8 @@
                     IsDeleted = p.IsDeleted
                 })
                 .ToArray();
+
+           
 
             return View(pets);
         }

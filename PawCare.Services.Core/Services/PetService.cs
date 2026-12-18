@@ -65,23 +65,40 @@
 
 
 
-        public async Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId)
+        public async Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId, string? searchTerm = null)
         {
-            IEnumerable<GetAllPetsResponseData> pets = await petRepository.AllAsNoTracking()
-                .Where(p => p.OwnerId == userId && !p.IsDeleted)
+
+            var query = petRepository
+                .AllAsNoTracking()
+                .Where(p => p.OwnerId == userId && !p.IsDeleted);
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim().ToLower();
+
+                query = query.Where(p =>
+                    p.Name.ToLower().Contains(searchTerm));
+
+            }
+
+            IEnumerable<GetAllPetsResponseData> pets = await query
+                .OrderBy(p => p.Name)
                 .Select(p => new GetAllPetsResponseData
                 {
                     Id = p.Id,
                     Name = p.Name,
-                    GenderName = p.Gender.ToString(),
+                    GenderName = p.Gender.ToString() ?? "Gender ?",
                     PetImageUrl = p.PetImageUrl ?? DefaultGenderImage(p.Gender.ToString()),
                     BirthDate = p.BirthDate,
                     OwnerId = p.OwnerId,
+
                     SpeciesName = p.Species.Name,
+
                     BreedName = p.Breed != null ? p.Breed.Name : string.Empty,
                     IsDeleted = p.IsDeleted
                 })
                 .ToArrayAsync();
+    
 
             return pets;
         }

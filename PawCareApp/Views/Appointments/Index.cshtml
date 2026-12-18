@@ -5,24 +5,33 @@
 
     var appointments = Model.ToList();
 
-    var upcoming = appointments.Count(a =>
-        a.Status.ToString() == "Confirmed"
-        && a.StartTime > DateTime.Now);
+    bool hasFilters =
+        !string.IsNullOrWhiteSpace(ViewBag.SearchTerm as string) ||
+        ViewBag.Status != null ||
+        ViewBag.Date != null;
 
-    var completed = appointments.Count(a =>
-        a.Status.ToString() == "Completed");
-
-    var cancelled = appointments.Count(a =>
-        a.Status.ToString() == "Cancelled");
+    string? selectedStatus = ViewBag.Status?.ToString();
 
 
-    if (TempData["SuccessMessage"] is string successMessage)
+    @if (TempData["SuccessMessage"] is string successMessage)
     {
         <div id="success-message"
              data-message="@successMessage"
              hidden></div>
     }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div id="error-message"
+             data-message="@errorMessage"
+             hidden></div>
+    }
+
 }
+
+
+
+
 
 <section class="appointments-page container py-5">
     
@@ -51,104 +60,172 @@
             <i class="bi bi-plus-lg me-2"></i>
             Book Appointment
         </a>
-
     </div>
-   
-    @* STATISTICS  *@ 
-  
-    <div class="row g-3 mb-4">
-       
-        @* UPCOMING  *@ 
-        
-        <div class="col-md-4">
-            <div class="appointment-stat-card">
 
-                <div class="appointment-stat-icon upcoming-icon">
-                    <i class="bi bi-calendar2-week"></i>
+
+    <div class="appointment-filter-wrapper mb-4">
+
+        <form asp-controller="Appointments"
+              asp-action="Index"
+              method="get"
+              class="appointment-filter">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-7">
+                    <label class="form-label fw-semibold" for="searchTerm">
+                        Search
+                    </label>
+
+                    <input type="search"
+                           id="searchTerm"
+                           name="searchTerm"
+                           value="@ViewBag.SearchTerm"
+                           class="form-control"
+                           placeholder="Pet, procedure or reason..." />
                 </div>
 
-                <div>
-                    <span class="appointment-stat-label">
-                        Upcoming Visits
-                    </span>
+                <div class="col-md-3">
+                    <label class="form-label fw-semibold" for="date">
+                        Date
+                    </label>
 
+                    <input type="date"
+                           id="date"
+                           name="date"
+                           value="@ViewBag.Date"
+                           class="form-control" />
+                </div>
 
-                    @* Count  *@ 
-                    <h3>@upcoming</h3>
+                <div class="col-md-2 d-flex gap-2">
+
+                    <button type="submit"
+                            class="btn btn-search flex-grow-1">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                    <a asp-action="Index"
+                       class="btn btn-clear"
+                       aria-label="Clear filters">
+                        <i class="bi bi-x-circle"></i>
+                    </a>
+
                 </div>
 
             </div>
+
+
+        </form>
+
+    </div>
+
+    @* STATISTICS  *@ 
+  
+   <div class="row g-3 mb-4">
+
+
+        @* Confirmed *@
+
+        <div class="col-md-4">
+
+            <a asp-action="Index"
+               asp-route-status="@(selectedStatus == "Confirmed" ? "" : "Confirmed")"
+               asp-route-searchTerm="@ViewBag.SearchTerm"
+               asp-route-date="@ViewBag.Date"
+               class="appointment-stat-card upcoming
+          @(selectedStatus == "Confirmed" ? "active-filter" : "")">
+
+                <div class="stat-icon upcoming-icon">
+                    <i class="bi bi-calendar-week"></i>
+                </div>
+
+                <div>
+                    <strong>Upcoming Visits</strong>
+                </div>
+
+            </a>
+
         </div>
 
-        @* COMPLETED  *@ 
-        
-        <div class="col-md-4">
-            <div class="appointment-stat-card">
+        @* Completed *@
 
-                <div class="appointment-stat-icon completed-icon">
+        <div class="col-md-4">
+
+            <a asp-action="Index"
+               asp-route-status="@(selectedStatus == "Completed" ? "" : "Completed")"
+               asp-route-searchTerm="@ViewBag.SearchTerm"
+               asp-route-date="@ViewBag.Date"
+               class="appointment-stat-card completed
+          @(selectedStatus == "Completed" ? "active-filter" : "")">
+
+                <div class="stat-icon completed-icon">
                     <i class="bi bi-check-circle"></i>
                 </div>
 
                 <div>
-                    <span class="appointment-stat-label">
-                        Completed Visits
-                    </span>
-
-
-                    @* Count  *@ 
-                    <h3>@completed</h3>
+                    <strong>Completed Visits</strong>
                 </div>
 
-            </div>
+            </a>
+
         </div>
 
-        @* CANCELLED  *@ 
+        @* Cancelled *@
 
-      
         <div class="col-md-4">
-            <div class="appointment-stat-card">
 
-                <div class="appointment-stat-icon cancelled-icon">
+            <a asp-action="Index"
+               asp-route-status="@(selectedStatus == "Cancelled" ? "" : "Cancelled")"
+               asp-route-searchTerm="@ViewBag.SearchTerm"
+               asp-route-date="@ViewBag.Date"
+               class="appointment-stat-card cancelled
+          @(selectedStatus == "Cancelled" ? "active-filter" : "")">
+
+                <div class="stat-icon cancelled-icon">
                     <i class="bi bi-x-circle"></i>
                 </div>
 
                 <div>
-                    <span class="appointment-stat-label">
-                        Cancelled Visits
-                    </span>
-
-
-                    @* Count  *@ 
-                    <h3>@cancelled </h3>
+                    <strong>Cancelled Visits</strong>
                 </div>
 
-            </div>
-        </div>
+            </a>
 
+        </div>
     </div>
 
     @if (!appointments.Any())
     {
-
-        @* EMPTY STATE  *@
-      
         <div class="appointments-empty">
 
             <div class="appointments-empty-icon">
-                <i class="bi bi-calendar-heart"></i>
+                <i class="bi @(hasFilters ? "bi-search" : "bi-calendar-heart")"></i>
             </div>
 
-            <h3>No appointments yet!</h3>
+            @if (hasFilters)
+            {
+                <h3>No appointments found</h3>
 
-            <p>
-                Your furry friend's next visit
-                is just a click away.
-            </p>
+                <p>No appointments match your search criteria.</p>
 
-            <a asp-action="Create"
-               class="btn appointments-book-btn">
-                Book Your First Visit
-            </a>
+                <a asp-action="Index"
+                   class="btn appointments-book-btn">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Clear filters
+                </a>
+            }
+            else
+            {
+                <h3>No appointments yet!</h3>
+
+                <p>Your furry friend's next visit is just a click away.</p>
+
+                <a asp-action="Create"
+                   class="btn appointments-book-btn">
+                    Book Your First Visit
+                </a>
+            }
 
         </div>
     }
@@ -189,31 +266,18 @@
 
 
                             <div class="appointment-card-bottom">
-
                                 @{
-
-                                    string status = "";
-                                    if (appointment.Status.ToString().ToLower() == "cancelled")
+                                    string statusClass = appointment.Status.ToString().ToLower() switch
                                     {
-                                        status = "status-cancelled";
-                                    }
-                                    else if (appointment.Status.ToString().ToLower() == "completed")
-                                    {
-                                        status = "status-completed";
-                                    }
-                                    else if (appointment.Status.ToString().ToLower() == "confirmed")
-                                    {
-                                        status = "status-confirmed";
-                                    }
-                                    else if(appointment.Status.ToString().ToLower() == "pending")
-                                    {
-                                        status = "status-pending";
-                                    }
+                                        "cancelled" => "status-cancelled",
+                                        "completed" => "status-completed",
+                                        "confirmed" => "status-confirmed",
+                                        "pending" => "status-pending",
+                                        _ => string.Empty
+                                    };
                                 }
 
-
-                                @* Appointment Status *@ 
-                                <span class="appointment-card-status @status">
+                                <span class="appointment-card-status @statusClass">
                                     @appointment.Status
                                 </span>
 

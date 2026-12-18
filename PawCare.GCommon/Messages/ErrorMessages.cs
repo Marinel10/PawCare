@@ -121,5 +121,8 @@
         }
 
         public const string GeneralErrorMessage = "An unexpected error occurred. Please try again later.";
+
+
+        public const string GeneralErrorNotFoundMessage = "Not found";
     }
 }
