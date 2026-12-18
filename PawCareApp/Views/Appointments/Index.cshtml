@@ -13,7 +13,13 @@
 
     string? selectedStatus = ViewBag.Status?.ToString();
 
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 0;
+    int totalCount = ViewBag.TotalCount ?? 0;
+    int pageSize = ViewBag.PageSize ?? 6;
 
+    int firstPage = Math.Max(1, currentPage - 2);
+    int lastPage = Math.Min(totalPages, currentPage + 2);
 
     @if (TempData["SuccessMessage"] is string successMessage)
     {
@@ -119,6 +125,8 @@
 
             <input type="hidden" name="page" value="1" />
 
+            <input type="hidden" name="status" value="@selectedStatus" />
+
         </form>
 
     </div>
@@ -136,6 +144,7 @@
                asp-route-status="@(selectedStatus == "Confirmed" ? "" : "Confirmed")"
                asp-route-searchTerm="@ViewBag.SearchTerm"
                asp-route-date="@ViewBag.Date"
+               asp-route-page="1"
                class="appointment-stat-card upcoming
           @(selectedStatus == "Confirmed" ? "active-filter" : "")">
 
@@ -159,6 +168,7 @@
                asp-route-status="@(selectedStatus == "Completed" ? "" : "Completed")"
                asp-route-searchTerm="@ViewBag.SearchTerm"
                asp-route-date="@ViewBag.Date"
+               asp-route-page="1"
                class="appointment-stat-card completed
           @(selectedStatus == "Completed" ? "active-filter" : "")">
 
@@ -182,6 +192,7 @@
                asp-route-status="@(selectedStatus == "Cancelled" ? "" : "Cancelled")"
                asp-route-searchTerm="@ViewBag.SearchTerm"
                asp-route-date="@ViewBag.Date"
+               asp-route-page="1"
                class="appointment-stat-card cancelled
           @(selectedStatus == "Cancelled" ? "active-filter" : "")">
 
@@ -331,6 +342,86 @@
 
 
 
+
+
+    @if (totalPages > 1)
+    {
+        <nav class="appointments-pagination"
+             aria-label="Appointments pagination">
+
+            <span class="pagination-info">
+                Showing
+                @((currentPage - 1) * pageSize + 1)
+                -
+                @Math.Min(currentPage * pageSize, totalCount)
+                of @totalCount appointments
+            </span>
+
+            <ul class="pagination mb-0">
+
+                @* Previous page *@
+
+                @if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a asp-action="Index"
+                           asp-route-page="@(currentPage - 1)"
+                           asp-route-searchTerm="@ViewBag.SearchTerm"
+                           asp-route-status="@ViewBag.Status"
+                           asp-route-date="@ViewBag.Date"
+                           class="page-link"
+                           aria-label="Previous page">
+
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+                }
+
+                @* Page numbers *@
+
+                @for (int i = firstPage; i <= lastPage; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+
+                        <a asp-action="Index"
+                           asp-route-page="@i"
+                           asp-route-searchTerm="@ViewBag.SearchTerm"
+                           asp-route-status="@ViewBag.Status"
+                           asp-route-date="@ViewBag.Date"
+                           class="page-link"
+                           aria-current="@(i == currentPage ? "page" : null)">
+
+                            @i
+
+                        </a>
+
+                    </li>
+                }
+
+                @* Next page *@
+
+                @if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+
+                        <a asp-action="Index"
+                           asp-route-page="@(currentPage + 1)"
+                           asp-route-searchTerm="@ViewBag.SearchTerm"
+                           asp-route-status="@ViewBag.Status"
+                           asp-route-date="@ViewBag.Date"
+                           class="page-link"
+                           aria-label="Next page">
+
+                            <i class="bi bi-chevron-right"></i>
+
+                        </a>
+
+                    </li>
+                }
+
+            </ul>
+        </nav>
+    }
 
 
 
