@@ -1,7 +1,9 @@
 ﻿
+using PawCare.Services.Data.Common;
+
 namespace PawCare.Services.Data.Pet.Response
 {
-    public class GetAllPetsResponseData
+    public class GetAllPetsResponseData 
     {
         public int Id { get; set; }
 

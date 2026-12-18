@@ -91,6 +91,23 @@
         color: white;
     }
 
+.filter-card ::deep .pet-clear-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background: #edf4f7;
+    color: #64748b;
+    border: 1px solid #ED9595;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+    .filter-card ::deep .pet-clear-btn:hover {
+        background: #ED9595;
+        color: #163441;
+    }
+
 /* PET CARD */
 
 .pet-management-card {
@@ -120,26 +137,53 @@
     color: #259cbd;
     font-size: 1.8rem;
 }
+/* Status filter cards */
 
-/* STATUS */
+.pet-management-container ::deep a.pet-stat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 90px;
+    padding: 20px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    color: #163441;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
 
-.pet-status {
-    padding: 5px 10px;
-    border-radius: 7px;
-    font-size: 0.75rem;
+.pet-management-container ::deep .pet-stat i {
+    font-size: 30px;
+}
+
+.pet-management-container ::deep .pet-stat strong {
+    font-size: 17px;
     font-weight: 600;
 }
 
-.pet-active {
-    background: #dcfce7;
-    color: #15803d;
+.pet-management-container ::deep .pet-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 }
 
-.pet-deleted {
-    background: #fee2e2;
-    color: #dc2626;
+.pet-management-container ::deep .all-pets.active-filter {
+    border-color: #269ab5;
+    background: #e8f7fc;
 }
 
+.pet-management-container ::deep .active-pets.active-filter {
+    border-color: #22a976;
+    background: #e8f8ef;
+}
+
+.pet-management-container ::deep .deleted-pets.active-filter {
+    border-color: #dc3545;
+    background: #fff0f0;
+}
 /* ACTIONS */
 
 .pet-actions {
@@ -207,6 +251,66 @@
         background: #15803d;
         color: white;
     }
+
+
+
+/* Pagination */
+
+.management-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e8eef1;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-top: 24px;
+}
+
+.pagination-info {
+    color: #788b94;
+    font-size: 14px;
+}
+
+.management-pagination .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.management-pagination ::deep .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    background: #edf6f9;
+    color: #269ab5;
+    border: none;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+    .management-pagination ::deep .page-link:hover {
+        background: #dceff5;
+        color: #197f98;
+    }
+
+.management-pagination ::deep .page-item.active .page-link {
+    background: #269ab5;
+    color: #ffffff;
+}
+
+@media (max-width: 576px) {
+    .management-pagination {
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+
 
 /* MOBILE */
 

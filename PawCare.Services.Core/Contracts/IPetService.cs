@@ -1,11 +1,16 @@
 ﻿namespace PawCare.Services.Core.Contracts
 {
-    using PawCare.Services.Data.Pet.Response;
+    using PawCare.Data.Models.Enums;
+    using PawCare.Services.Data.Common;
     using PawCare.Services.Data.Pet.Request;
+    using PawCare.Services.Data.Pet.Response;
+
+    using static PawCare.GCommon.Constants.ApplicationConstatns;
 
     public interface IPetService
     {
-        Task<IEnumerable<GetAllPetsResponseData>> GetAllPetsForManagementAsync(string? searchTerm = null, bool? isDeleted = null);
+        Task<PagedResult<GetAllPetsResponseData>>
+         GetAllPetsForManagementAsync(string? searchTerm = null, bool? isDeleted = null, int page = DefaultPageNumber, int pageSize = DefaultPageSize);
 
 
         Task<IEnumerable<GetAllPetsResponseData>> GetUserPetsAsync(string userId,string? searchTerm = null);

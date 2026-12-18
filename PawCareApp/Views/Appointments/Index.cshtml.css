@@ -421,6 +421,7 @@
 
     /* CANCELLED - RED */
 
+
     .appointments-page .time-cancelled {
         background: linear-gradient(145deg, #ffd2d2, #f58f96);
         color: #85232c;
@@ -442,6 +443,9 @@
             font-weight: 700;
             opacity: 0.85;
         }
+
+
+
 
     /* =========================================
    EMPTY STATE
@@ -477,6 +481,83 @@
         color: #78909c;
         margin-bottom: 22px;
     }
+
+
+
+
+
+
+/* =========================================
+   Pagination
+========================================= */
+
+
+
+.appointments-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e8eef1;
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin-top: 30px;
+}
+
+.pagination-info {
+    color: #788b94;
+    font-size: 14px;
+}
+
+    .pagination-info strong {
+        color: #163441;
+    }
+
+.appointments-pagination .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.appointments-pagination ::deep .page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    background: #edf6f9;
+    color: #269ab5;
+    font-weight: 600;
+    border: none;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+
+    .appointments-pagination ::deep .page-link:hover {
+        background: #dceff5;
+        color: #197f98;
+    }
+
+.appointments-pagination ::deep .page-item.active .page-link {
+    background: #269ab5;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(38, 154, 181, 0.2);
+}
+
+@media (max-width: 576px) {
+    .appointments-pagination {
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
 
 /* =========================================
    RESPONSIVE
