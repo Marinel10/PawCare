@@ -1,30 +1,23 @@
 ﻿namespace PawCare.Controllers
 {
-    using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Authorization;
+    using Microsoft.AspNetCore.Mvc;
     using Microsoft.AspNetCore.Mvc.Rendering;
-
+    using PawCare.Data.Models.Enums;
     using PawCare.Services.Core.Contracts;
-
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
-
     using PawCare.Services.Data.Pet.Response;
-
     using PawCare.Services.Data.Procedure.Response;
-
-
     using PawCare.ViewModels.Appointment;
     using PawCare.ViewModels.Pet;
     using PawCare.ViewModels.Procedure;
-
+    using PawCare.Web.Controllers;
+    using System.Security.Claims;
+    using static PawCare.GCommon.Constants.NotificationKeys;
     
     using static PawCare.GCommon.Messages.ErrorMessages.Appointment;
     using static PawCare.GCommon.Messages.SuccessMessages.Appointment;
-    using static PawCare.GCommon.Constants.NotificationKeys;
-
-
-    using PawCare.Web.Controllers;
 
     [Authorize]
     public class AppointmentsController : BaseController
@@ -41,19 +34,38 @@
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(
+                     string? searchTerm = null,
+                     AppointmentStatus? status = null,
+                     DateTime? date = null)
         {
-            string? userId = GetUserId();
-            if (string.IsNullOrEmpty(userId))
+            string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
             {
                 return Challenge();
             }
 
-            IEnumerable<GetAllAppointmentsResponseData> appointmentsData =
-                await appointmentService.GetUserAppointmentsAsync(userId);
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
 
-            IEnumerable<AppointmentViewModel> appointments = appointmentsData
-                .Select(a => new AppointmentViewModel()
+            IEnumerable<GetAllAppointmentsResponseData> appointments =
+                await appointmentService.GetUserAppointmentsAsync(
+                    userId, searchTerm, status, date);
+
+
+            if (appointments == null)
+            {
+                TempData["ErrorMessage"] = "Not found";
+                return NotFound();
+            }
+
+
+
+            IEnumerable<AppointmentViewModel> model = appointments
+                .Select(a => new AppointmentViewModel
                 {
                     Id = a.Id,
                     PetId = a.PetId,
@@ -63,12 +75,18 @@
                     EndTime = a.EndTime,
                     Reason = a.Reason,
                     Status = a.Status,
-
-                    ProcedureName = a.ProcedureName 
+                    ProcedureName = a.ProcedureName
                 })
                 .ToArray();
 
-            return View(appointments);
+
+
+            ViewBag.SearchTerm = searchTerm;
+            ViewBag.Status = status;
+            ViewBag.Date = date?.ToString("yyyy-MM-dd");
+
+
+            return View(model);
         }
 
         [HttpGet]

@@ -1,5 +1,6 @@
 ﻿namespace PawCare.Services.Core.Contracts
 {
+    using PawCare.Data.Models.Enums;
 
     using PawCare.Services.Data.Appointment.Request;
     using PawCare.Services.Data.Appointment.Response;
@@ -8,7 +9,7 @@
     {
         Task<IEnumerable<GetAllAppointmentsResponseData>>GetAppointmentsAsync(DateTime? date = null);
 
-        Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId);
+        Task<IEnumerable<GetAllAppointmentsResponseData>>GetUserAppointmentsAsync(string userId, string? searchTerm = null, AppointmentStatus? status = null,DateTime? date = null);
 
         Task<GetAppointmentDetailsResponseData?> GetAppointmentDetailsAsync(int appointmentId, string userId, bool isAdmin = false);
 

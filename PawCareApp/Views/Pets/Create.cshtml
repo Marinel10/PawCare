@@ -3,10 +3,18 @@
 @{
     ViewData["Title"] = "Add Pet";
 
-    if (TempData["SuccessMessage"] is string successMessage)
+
+    @if (TempData["SuccessMessage"] is string successMessage)
     {
         <div id="success-message"
              data-message="@successMessage"
+             hidden></div>
+    }
+
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div id="error-message"
+             data-message="@errorMessage"
              hidden></div>
     }
 
@@ -157,6 +165,13 @@
     <script src="~/js/pet-breeds.js"
             asp-append-version="true"></script>
 
+    <script src="~/js/notifications.js"
+            asp-append-version="true"></script>
+}
+
+
+
+@section Scripts {
     <script src="~/js/notifications.js"
             asp-append-version="true"></script>
 }

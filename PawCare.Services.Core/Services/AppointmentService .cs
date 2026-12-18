@@ -92,9 +92,12 @@
             return appointments;
         }
 
-        public async Task<IEnumerable<GetAllAppointmentsResponseData>> GetUserAppointmentsAsync(string userId)
+        public async Task<IEnumerable<GetAllAppointmentsResponseData>>
+        GetUserAppointmentsAsync(string userId,
+                    string? searchTerm = null,
+                    AppointmentStatus? status = null,
+                    DateTime? date = null)
         {
-
             // Automatically complete finished appointments
             await appointmentRepository.All()
                 .Where(a =>
@@ -103,15 +106,49 @@
                     a.EndTime <= DateTime.Now)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(a => a.Status, AppointmentStatus.Completed));
-           
 
+            var query = appointmentRepository
+                .AllAsNoTracking()
+                .Where(a => a.Pet.OwnerId == userId);
+
+            // Search filter
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                searchTerm = searchTerm.Trim().ToLower();
+
+                query = query.Where(a =>
+                    a.Pet.Name.ToLower().Contains(searchTerm) ||
+
+                    (a.Reason != null &&
+                     a.Reason.ToLower().Contains(searchTerm)) ||
+
+                    a.AppointmentProcedure.Any(ap =>
+                        ap.Procedure.Name.ToLower().Contains(searchTerm)));
+            }
+
+            // Status filter
+            if (status.HasValue)
+            {
+                query = query.Where(a => a.Status == status.Value);
+            }
+
+            // Date filter
+            if (date.HasValue)
+            {
+                DateTime startDate = date.Value.Date;
+                DateTime endDate = startDate.AddDays(1);
+
+                query = query.Where(a =>
+                    a.StartTime >= startDate &&
+                    a.StartTime < endDate);
+            }
 
             IEnumerable<GetAllAppointmentsResponseData> appointments =
-                await appointmentRepository.AllAsNoTracking()
-                    .Where(a => a.Pet.OwnerId == userId)
-                    .OrderBy(a => a.Status)
-                    .ThenBy(a => a.StartTime)
-                    .Select(a => new GetAllAppointmentsResponseData()
+                await query
+                      .OrderBy(a => a.StartTime < DateTime.Now)
+                      .ThenBy(a => a.StartTime >= DateTime.Now ? a.StartTime : (DateTime?)null)
+                      .ThenByDescending(a => a.StartTime)
+                    .Select(a => new GetAllAppointmentsResponseData
                     {
                         Id = a.Id,
                         PetId = a.PetId,
@@ -123,13 +160,10 @@
                         Status = a.Status.ToString(),
 
                         ProcedureName = a.AppointmentProcedure
-                        .Select(ap => ap.Procedure.Name)
-                        .FirstOrDefault() ?? "Veterinary Examination"
+                            .Select(ap => ap.Procedure.Name)
+                            .FirstOrDefault() ?? "Veterinary Examination"
                     })
                     .ToArrayAsync();
-
-
-
 
             return appointments;
         }

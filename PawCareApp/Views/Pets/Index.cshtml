@@ -5,14 +5,19 @@
     ViewData["Title"] = "My Pets";
 
 
-}
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div id="success-message"
+             data-message="@successMessage"
+             hidden></div>
+    }
 
-
-@if (TempData["SuccessMessage"] is string successMessage)
-{
-    <div id="success-message"
-         data-message="@successMessage"
-         hidden></div>
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <div id="error-message"
+             data-message="@errorMessage"
+             hidden></div>
+    }
 }
 
 
@@ -36,6 +41,38 @@
             Add Pet
         </a>
     </div>
+
+    <form 
+          asp-controller="Pets"
+          asp-action="Index"
+          method="get"
+          class="search-form mb-4">
+
+        <div class="input-group">
+
+            <span class="input-group-text">
+                <i class="bi bi-search"></i>
+            </span>
+
+            <input type="search"
+                   name="searchTerm"
+                   value="@ViewBag.SearchTerm"
+                   class="form-control"
+                   placeholder="Search by name, species or breed..." />
+
+            <button type="submit" class="btn btn-search">
+                Search
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-clear">
+                <i class="bi bi-x-circle me-1"></i>
+                Clear
+            </a>
+
+        </div>
+    </form>
+
 
     <div class="row g-4">
         @foreach (var pet in @Model)

@@ -62,72 +62,142 @@
             transform: translateY(-2px);
         }
 
+ /* =========================================
+   SURCH AND FILTER
+========================================= */
+
+.appointment-filter-wrapper {
+    background: #ffffff;
+    padding: 16px 20px;
+    border-radius: 14px;
+    border: 1px solid #dce8ed;
+    box-shadow: 0 3px 12px rgba(38, 154, 181, 0.06);
+}
+
+    .appointment-filter-wrapper .form-label {
+        color: #163441;
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .appointment-filter-wrapper .form-control {
+        height: 42px;
+        border: 1px solid #dce8ed;
+        border-radius: 9px;
+    }
+
+        .appointment-filter-wrapper .form-control:focus {
+            border-color: #269ab5;
+            box-shadow: 0 0 0 3px rgba(38, 154, 181, 0.12);
+        }
+
+    .appointment-filter-wrapper .btn-search {
+        background: #269ab5;
+        color: #ffffff;
+        border: none;
+        border-radius: 9px;
+        height: 42px;
+        white-space: nowrap;
+    }
+
+        .appointment-filter-wrapper .btn-search:hover {
+            background: #21859d;
+        }
+
+    .appointment-filter-wrapper ::deep .btn-clear {
+        background: #f0f6f9;
+        color: #64748b;
+        border-radius: 9px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
     /* =========================================
    STATISTICS
 ========================================= */
 
-    .appointments-page .appointment-stat-card {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        min-height: 135px;
-        padding: 24px;
-        background: #ffffff;
-        border: 1px solid #e5f0f5;
-        border-radius: 22px;
-        box-shadow: 0 8px 25px rgba(27,81,104,0.05);
-        transition: all 0.2s ease;
+.appointments-page ::deep .appointment-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #ffffff;
+    border: 2px solid #edf1f3;
+    border-radius: 20px;
+    padding: 26px;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    .appointments-page ::deep .appointment-stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     }
 
-        .appointments-page .appointment-stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(27,81,104,0.10);
-        }
+.appointments-page ::deep .upcoming:hover,
+.appointments-page ::deep .upcoming.active-filter {
+    border-color: #269ab5;
+    background: #f0faff;
+}
 
-    .appointments-page .appointment-stat-icon {
-        width: 60px;
-        height: 60px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 18px;
-        font-size: 27px;
-    }
+.appointments-page ::deep .completed:hover,
+.appointments-page ::deep .completed.active-filter {
+    border-color: #22a976;
+    background: #f0fdf7;
+}
 
-    /* UPCOMING */
+.appointments-page ::deep .cancelled:hover,
+.appointments-page ::deep .cancelled.active-filter {
+    border-color: #ef4444;
+    background: #fff5f5;
+}
 
-    .appointments-page .upcoming-icon {
-        background: #e3f7ff;
-        color: #29a9dc;
-    }
+.appointments-page ::deep .active-filter {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
 
-    /* COMPLETED */
 
-    .appointments-page .completed-icon {
-        background: #e8f8ef;
-        color: #17a765;
-    }
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
 
-    /* CANCELLED */
+.upcoming-icon {
+    background: #e0f5fa;
+    color: #269ab5;
+}
 
-    .appointments-page .cancelled-icon {
-        background: #fff0f0;
-        color: #ef4444;
-    }
+.completed-icon {
+    background: #e6f7ef;
+    color: #22a976;
+}
 
-    .appointments-page .appointment-stat-label {
-        font-size: 13px;
-        color: #8199a5;
-    }
+.cancelled-icon {
+    background: #fdf0f0;
+    color: #ef4444;
+}
 
-    .appointments-page .appointment-stat-card h3 {
-        font-size: 32px;
-        font-weight: 800;
-        color: #092635;
-        margin: 5px 0 0;
-    }
+.stat-content span {
+    font-size: 14px;
+    color: #84969e;
+}
 
+.stat-content h3 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #102f40;
+    margin: 4px 0 0;
+}
     /* =========================================
    APPOINTMENT HISTORY HEADER
 ========================================= */
