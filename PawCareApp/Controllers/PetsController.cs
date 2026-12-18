@@ -46,10 +46,9 @@
             IEnumerable<GetAllPetsResponseData> petsData =
                 await petService.GetUserPetsAsync(userId, searchTerm);
 
-            if (petsData == null)
+            if (!string.IsNullOrWhiteSpace(searchTerm) && !petsData.Any())
             {
-                TempData["ErrorMessage"] = "Not found";
-                return NotFound();
+                TempData[ErrorMessage] = PetNotFoundMessage;
             }
 
 
@@ -68,7 +67,7 @@
                 })
                 .ToArray();
 
-
+            ViewBag.SearchTerm = searchTerm;
 
             return View(pets);
         }
